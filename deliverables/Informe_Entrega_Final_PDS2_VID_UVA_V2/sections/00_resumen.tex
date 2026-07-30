@@ -1,0 +1,6 @@
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Este trabajo presenta un software multicámara para clasificar hojas de vid como bacterianas, con mildiu, con oídio, saludables o capturas sin hoja. La solución integra una aplicación de escritorio desarrollada con PySide6, firmwares para plataformas ESP32-S3, una interfaz web local y modelos convolucionales adaptados a diferentes niveles de cómputo. La base unificada contiene 2937 imágenes agrupadas por espécimen y procedencia, evitando que vistas relacionadas aparezcan simultáneamente en entrenamiento y validación. El modelo embebido MobileNetV2 int8 alcanzó 87,15 \% de exactitud y 87,17 \% de macro F1, con una inferencia cercana a 1,6 s en la ESP32-S3-EYE. El modelo EfficientNetV2-B0 para computadora obtuvo 94,71 \% de exactitud y 94,70 \% de macro F1. El sistema incorpora región de interés, control de calidad, trazabilidad e inferencia local sin dependencia de servicios en la nube.
+
+Palabras clave: procesamiento digital de imágenes; vid; ESP32-S3; TinyML; MobileNetV2; EfficientNetV2.

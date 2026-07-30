@@ -1,0 +1,102 @@
+\chapter{Implementación}
+\label{ch:implementacion}
+
+\section{Entorno de desarrollo}
+
+El procesamiento y entrenamiento se desarrollan con Python, TensorFlow/Keras, NumPy, Pillow, pandas, scikit-learn y Jupyter. La aplicación de escritorio usa PySide6. Los firmwares se construyen con ESP-IDF 6.0.2, C/C++, TensorFlow Lite Micro y ESP-NN 1.2.3.
+
+Jupyter funciona como documento reproducible para auditoría, visualización y entrenamiento. Los módulos Python concentran funciones comunes; de esta manera, el notebook explica el proceso sin convertirse en la única implementación.
+
+\section{Firmware ESP32-S3-EYE}
+
+\subsection{Modelo incorporado}
+
+El archivo TFLite se convierte a un arreglo binario de solo lectura y se enlaza con el firmware. Al iniciar, TFLite Micro valida el esquema, registra operadores, reserva una arena en PSRAM y asigna tensores. No se carga el modelo desde una computadora durante el uso.
+
+El modelo embebido V1 pesa \num{1772432} bytes. La aplicación física EYE ocupa \num{3181392} bytes de una partición de \num{6291456}, dejando \num{3110064} bytes. La arena medida usa aproximadamente \SI{910}{\kilo\byte}; se reserva margen para alineación y operadores.
+
+\subsection{Captura e inferencia}
+
+La cámara se configura en RGB565, \(240\times240\), XCLK \SI{20}{\mega\hertz}. La ROI se lee de configuración, se limita a bordes válidos y se redimensiona. La tarea de inferencia no trabaja sobre el búfer que se está modificando por la captura. Se emplean copias o exclusión mutua para preservar coherencia.
+
+La salida int8 se descuantiza:
+\begin{equation}
+p_i=s_{\mathrm{out}}(q_i-z_{\mathrm{out}}).
+\end{equation}
+Luego se ordena, calcula el margen y publica JSON.
+
+\subsection{Pantalla e iluminación}
+
+La LCD ya no muestra el video. Presenta blanco uniforme y controla brillo por PWM. Esto permite iluminar la muestra sin mirar una pantalla pequeña. La computadora muestra el encuadre completo y controla el brillo entre 0 y \(100\,\%\).
+
+\subsection{Transmisión}
+
+La placa crea la red \texttt{VID-ESP32-EYE}. El flujo MJPEG tiene un objetivo de 5--8 FPS, suficiente para enfocar y posicionar una hoja. La inferencia, que tarda alrededor de \SI{1.6}{\second}, se ejecuta en una tarea separada para reducir congelamientos.
+
+\section{Aplicación de computadora}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{interface_laptop.png}
+\caption{Interfaz de computadora para adquisición, inferencia y registro.}
+\label{fig:laptop-ui}
+\end{figure}
+
+La interfaz sigue una familia visual botánica, con verde estructural, superficies claras y colores constantes por clase. Conserva los flujos funcionales y añade selector de modelos. Las operaciones largas se ejecutan en trabajadores:
+\begin{itemize}
+  \item recepción de MJPEG;
+  \item consultas de estado y predicción;
+  \item inferencia local;
+  \item guardado y actualización de historial.
+\end{itemize}
+
+Las barras de probabilidad se animan después de obtener la respuesta; la animación no retrasa la captura. El exterior de la ROI se oscurece solo en pantalla. La imagen guardada conserva los píxeles originales.
+
+\subsection{Paridad}
+
+El modo paridad descarga el RGB565 exacto empleado por la EYE, aplica el mismo preprocesamiento y ejecuta el mismo TFLite en la laptop. Se comparan:
+\begin{itemize}
+  \item tensor de entrada;
+  \item clase superior;
+  \item cuatro o cinco salidas int8;
+  \item diferencia máxima.
+\end{itemize}
+
+Una entrada idéntica y salidas distintas indican una diferencia entre kernels o configuración de inferencia; entradas distintas indican un problema previo de color, byte order, ROI o resize.
+
+\section{Registro de capturas}
+
+Los archivos se guardan en estructura separada para fotograma, ROI y tensor. El CSV contiene:
+\begin{itemize}
+  \item fecha, sesión, operador y ambiente;
+  \item frame ID, archivo y espécimen;
+  \item etiqueta real, cara y orientación;
+  \item predicción EYE y laptop;
+  \item probabilidades, confianza y margen;
+  \item brillo, contraste, nitidez, sombras y sobreexposición;
+  \item ROI, sensor, brillo LCD, firmware y hash de modelo.
+\end{itemize}
+
+La aplicación solicita confirmación si se intenta guardar el mismo \texttt{frame\_id} repetidamente. Así se evita inflar la base con copias idénticas.
+
+\section{Firmware ESP32-S3 N16R8}
+
+El firmware crea \texttt{VID-IPHONE-AI} y aloja una interfaz local. El archivo de aplicación ocupa \num{2738656} bytes en una partición de \num{8388608}, dejando \num{5649952} bytes. La arena usa aproximadamente \SI{910}{\kilo\byte}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\textwidth]{interface_mobile.png}
+\caption{Interfaz móvil alojada en el ESP32-S3.}
+\label{fig:mobile-ui}
+\end{figure}
+
+La web conserva cuatro acciones: Cámara, Fototeca, Analizar hoja y Nueva imagen. Los recursos son locales; no usa CDN ni fuentes externas. El lienzo real es \(160\times160\), aunque se amplía visualmente con CSS. La ampliación no interpola el tensor enviado.
+
+\section{Versionado y recuperación}
+
+Los firmwares funcionales y modelos anteriores se conservan con SHA-256. Cada perfil genera un binario y un archivo de información de compilación. Antes de flashear se confirma placa y puerto, porque el firmware de la EYE no debe escribirse en la tarjeta genérica.
+
+\begin{warningbox}[Flasheo]
+El puerto COM es asignado por Windows y puede cambiar entre placas o conexiones. Debe cerrarse todo monitor serial que lo esté utilizando y confirmarse el modelo de tarjeta antes de ejecutar la herramienta de flasheo.
+\end{warningbox}
+

@@ -1,0 +1,206 @@
+% !TeX program = xelatex
+\documentclass[12pt,oneside]{report}
+
+\usepackage[a4paper,top=2.6cm,bottom=2.4cm,left=2.8cm,right=2.5cm,headheight=25pt]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Aptos}{\setmainfont{Aptos}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{Cascadia Mono}{\setmonofont{Cascadia Mono}}{\setmonofont{Consolas}}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\AtBeginDocument{\renewcommand{\%}{\char`\%}}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures/}{images/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-separator={\,},detect-all}
+\DeclareSIUnit\inch{in}
+\usepackage{xcolor}
+\definecolor{viddark}{HTML}{123B2C}
+\definecolor{vidgreen}{HTML}{23845E}
+\definecolor{vidsoft}{HTML}{DDEBE2}
+\definecolor{vidpaper}{HTML}{F3F6F2}
+\definecolor{vidgray}{HTML}{66746C}
+\definecolor{vidborder}{HTML}{D7E1DA}
+\definecolor{bacterial}{HTML}{C9563C}
+\definecolor{downy}{HTML}{768B3E}
+\definecolor{powdery}{HTML}{C28A24}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sistema embebido multicamara para reconocimiento de enfermedades en hojas de vid},
+  pdfauthor={Autor del proyecto},
+  pdfsubject={Procesamiento Digital de Senales 2},
+  pdfkeywords={vid, ESP32-S3, TinyML, procesamiento digital de imagenes, MobileNetV2}
+}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newcommand{\ProjectTitle}{Sistema embebido multicámara para la detección de enfermedades en hojas de vid mediante procesamiento digital de imágenes e inteligencia artificial}
+\newcommand{\AuthorName}{%
+	\shortstack[l]{%
+		Camino Marchand Javier Alejandro\\
+		Crisanto Checa Justy Jair\\
+		Iman Castillo Meyker Yashuo\\
+		Lozada Nima Swala Cassandra\\
+		Macalupu Silva Deyvi Daniel\\
+		Robles Fabrizio Matheus\\
+		Vazques Tafur Joyser Amable\\
+		Villalobos Diaz Alfredo}}
+
+\newcommand{\ProfessorName}{Mg. Ing. Yonatan Roosebelt Carmen Aguirre}
+
+\newcommand{\UniversityName}{Universidad Nacional de Piura}
+
+\newcommand{\FacultyName}{%
+	\shortstack[c]{%
+		Facultad de Ciencias\\
+		Escuela Profesional de Ingeniería Electrónica y Telecomunicaciones}}
+\newcommand{\CourseName}{Procesamiento Digital de Señales 2}
+\newcommand{\ProjectVersion}{VID-UVA V1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{vidgray}\ProjectVersion}
+\fancyhead[R]{\small\color{vidgray}\CourseName}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{vidborder}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{viddark}}
+  {\filleft\Large\chaptername\ \thechapter}
+  {0.4ex}
+  {\titlerule\vspace{1ex}\LARGE}
+  [\vspace{0.6ex}\titlerule]
+\titleformat{\section}{\Large\bfseries\color{viddark}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{vidgreen}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{viddark}}{\thesubsubsection}{0.7em}{}
+
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlist{nosep,leftmargin=1.6em}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newtcolorbox{keybox}[1][]{
+  colback=vidsoft,
+  colframe=vidgreen,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+  title=#1,
+  coltitle=viddark,
+  fonttitle=\bfseries
+}
+\newtcolorbox{warningbox}[1][]{
+  colback=powdery!10,
+  colframe=powdery,
+  boxrule=0.8pt,
+  arc=2mm,
+  left=4mm,right=4mm,top=2.5mm,bottom=2.5mm,
+  title=#1,
+  coltitle=viddark,
+  fonttitle=\bfseries
+}
+
+\lstdefinestyle{vidcode}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{vidpaper},
+  frame=single,
+  rulecolor=\color{vidborder},
+  breaklines=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{vidgray},
+  keywordstyle=\color{vidgreen}\bfseries,
+  commentstyle=\color{vidgray},
+  stringstyle=\color{bacterial}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\pagecolor{vidpaper}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[viddark] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
+  \fill[vidgreen] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.35cm]current page.north east);
+  \draw[vidgreen,line width=2pt] ([xshift=1.7cm,yshift=1.7cm]current page.south west)
+    -- ([xshift=-1.7cm,yshift=1.7cm]current page.south east);
+\end{tikzpicture}
+\color{white}
+\vspace*{0.6cm}
+\begin{center}
+{\Large\bfseries \UniversityName\par}
+\vspace{0.35cm}
+{\large \FacultyName\par}
+\vspace{2.3cm}
+\color{viddark}
+{\Huge\bfseries \ProjectTitle\par}
+\vspace{0.6cm}
+{\Large Informe técnico integral\par}
+\vspace{0.35cm}
+{\large \ProjectVersion\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Autor:} & \AuthorName\\[0.25cm]
+\textbf{Curso:} & \CourseName\\[0.25cm]
+\textbf{Docente:} & \ProfessorName\\[0.25cm]
+\textbf{Lugar:} & Piura, Perú\\[0.25cm]
+\textbf{Fecha:} & Julio de 2026
+\end{tabular}
+\vfill
+{\small Clasificación visual de mancha bacteriana, mildiu, oídio, hojas saludables y capturas sin hoja}
+\end{center}
+\end{titlepage}
+\nopagecolor
+
+\pagenumbering{roman}
+\input{sections/00_resumen}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01_introduccion}
+\input{sections/02_fundamentos}
+\input{sections/03_hardware}
+\input{sections/04_arquitectura}
+\input{sections/05_base_datos}
+\input{sections/06_procesamiento}
+\input{sections/07_modelos}
+\input{sections/08_entrenamiento}
+\input{sections/09_implementacion}
+\input{sections/10_resultados}
+\input{sections/11_discusion}
+\input{sections/12_conclusiones}
+\input{sections/13_reproducibilidad}
+
+\appendix
+\input{sections/A_formulacion}
+\input{sections/B_configuracion}
+
+\input{sections/referencias}
+
+\end{document}

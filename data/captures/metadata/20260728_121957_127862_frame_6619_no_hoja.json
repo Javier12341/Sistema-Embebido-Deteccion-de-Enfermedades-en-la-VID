@@ -1,0 +1,202 @@
+{
+  "registro": {
+    "fecha": "2026-07-28T12:19:57",
+    "frame_id": "6619",
+    "archivo": "images\\20260728_121957_127862_frame_6619_no_hoja.png",
+    "archivo_rgb565": "rgb565\\20260728_121957_127862_frame_6619_no_hoja.rgb565",
+    "archivo_roi": "roi_images\\20260728_121957_127862_frame_6619_no_hoja_roi.png",
+    "archivo_roi_rgb565": "roi_rgb565\\20260728_121957_127862_frame_6619_no_hoja_roi.rgb565",
+    "archivo_tensor_esp": "tensors\\esp32\\20260728_121957_127862_frame_6619_no_hoja.int8",
+    "archivo_tensor_laptop": "tensors\\laptop\\20260728_121957_127862_frame_6619_no_hoja.int8",
+    "archivo_metadatos": "metadata\\20260728_121957_127862_frame_6619_no_hoja.json",
+    "etiqueta_real": "no_hoja",
+    "fuente": "otra",
+    "source_image_id": "fondo_uniforme",
+    "specimen_id": "roi_fondo_01",
+    "prediccion_esp": "bacteriana",
+    "confianza_esp": "0.99609375",
+    "prediccion_laptop": "bacteriana",
+    "confianza_laptop": "0.99609375",
+    "coincidencia": "si",
+    "cuatro_probabilidades_esp": "{\"bacteriana\": 0.99609375, \"mildiu\": 0, \"oidio\": 0, \"saludables\": 0}",
+    "cuatro_probabilidades_laptop": "{\"bacteriana\": 0.99609375, \"mildiu\": 0.0, \"oidio\": 0.0, \"saludables\": 0.0}",
+    "brillo": "169.4569",
+    "contraste": "17.5760",
+    "nitidez": "27.1684",
+    "sombras": "0.0000",
+    "sobreexposicion": "0.0000",
+    "brillo_lcd": "45",
+    "latencia_esp_ms": "11959",
+    "diferencia_int8_maxima": "0",
+    "entrada_identica": "si",
+    "valores_entrada_diferentes": "0",
+    "diferencia_int8_entrada_maxima": "0",
+    "fnv1a_rgb565": "1ac899c7",
+    "fnv1a_roi_rgb565": "101cd202",
+    "fnv1a_tensor_esp": "161d022b",
+    "fnv1a_tensor_laptop": "161d022b",
+    "fnv1a_tensor_firmware": "161d022b",
+    "calidad_valida": "no",
+    "puntaje_calidad": "70.83",
+    "motivos_calidad": "imagen desenfocada",
+    "roi_enabled": "si",
+    "roi_x": "40",
+    "roi_y": "55",
+    "roi_width": "160",
+    "roi_height": "160",
+    "camera_format": "RGB565-LE",
+    "sensor_settings": "{\"available_controls\": 0, \"camera_format\": \"RGB565-LE\", \"controls\": {\"auto_white_balance\": {\"supported\": false}, \"autogain\": {\"supported\": false}, \"brightness\": {\"supported\": false}, \"contrast\": {\"supported\": false}, \"exposure_absolute\": {\"supported\": false}, \"exposure_auto\": {\"supported\": false}, \"gain\": {\"supported\": false}, \"saturation\": {\"supported\": false}}, \"height\": 240, \"width\": 240, \"xclk_hz\": 20000000}",
+    "firmware_version": "grape-ai-wifi-1.2.1-roi",
+    "model_sha256": "a442e16bafce5f98eb3909dc82455508e5821474b92633d75501591b0b6bd77c",
+    "laptop_backend": "tensorflow_builtin_without_default_delegates",
+    "notas": "campana=ROI_V1; prueba=01; apoyo=bajo_fijo"
+  },
+  "prediccion_esp32": {
+    "valid": true,
+    "running": false,
+    "request_id": 4,
+    "frame_id": 6619,
+    "best_index": 0,
+    "class_name": "bacteriana",
+    "confidence": 0.99609375,
+    "margin": 0.99609375,
+    "latency_ms": 11959,
+    "completed_at_ms": 296802,
+    "frame_fnv1a": "1ac899c7",
+    "input_fnv1a": "161d022b",
+    "roi": {
+      "enabled": true,
+      "x": 40,
+      "y": 55,
+      "width": 160,
+      "height": 160
+    },
+    "probabilities": {
+      "bacteriana": 0.99609375,
+      "mildiu": 0,
+      "oidio": 0,
+      "saludables": 0
+    },
+    "raw_scores_int8": {
+      "bacteriana": 127,
+      "mildiu": -128,
+      "oidio": -128,
+      "saludables": -128
+    }
+  },
+  "prediccion_laptop": {
+    "best_label": "bacteriana",
+    "confidence": 0.99609375,
+    "margin": 0.99609375,
+    "scores": {
+      "bacteriana": 0.99609375,
+      "mildiu": 0.0,
+      "oidio": 0.0,
+      "saludables": 0.0
+    },
+    "raw_scores": {
+      "bacteriana": 127,
+      "mildiu": -128,
+      "oidio": -128,
+      "saludables": -128
+    },
+    "inconclusive": false,
+    "diagnosis": "bacteriana"
+  },
+  "comparacion": {
+    "same_class": true,
+    "raw_differences": {
+      "bacteriana": 0,
+      "mildiu": 0,
+      "oidio": 0,
+      "saludables": 0
+    },
+    "max_raw_difference": 0,
+    "input_exact": true,
+    "input_different_values": 0,
+    "input_max_difference": 0,
+    "input_mean_difference": 0.0,
+    "esp_input_fnv1a": "161d022b",
+    "laptop_input_fnv1a": "161d022b",
+    "firmware_input_fnv1a": "161d022b",
+    "firmware_hash_matches_download": true
+  },
+  "calidad": {
+    "brightness": 169.4569091796875,
+    "contrast": 17.575965881347656,
+    "sharpness": 27.168407440185547,
+    "shadows": 0.0,
+    "overexposed": 0.0,
+    "light_status": "adecuada",
+    "focus_status": "baja",
+    "valid": false,
+    "quality_score": 70.8296012878418,
+    "reasons": [
+      "imagen desenfocada"
+    ],
+    "recommendations": [
+      "mantenga la placa inmovil y ajuste la distancia"
+    ]
+  },
+  "roi": {
+    "enabled": true,
+    "x": 40,
+    "y": 55,
+    "width": 160,
+    "height": 160
+  },
+  "dispositivo": {
+    "device": "ESP32-S3-EYE",
+    "firmware": "grape-ai-wifi-1.2.1-roi",
+    "model_size_bytes": 2743600,
+    "settings": {
+      "auto_inference": false,
+      "inference_interval_ms": 4000,
+      "preview_fps": 8,
+      "jpeg_quality": 65,
+      "light_enabled": true,
+      "light_brightness": 45,
+      "roi": {
+        "enabled": true,
+        "x": 40,
+        "y": 55,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "sensor": {
+      "camera_format": "RGB565-LE",
+      "width": 240,
+      "height": 240,
+      "xclk_hz": 20000000,
+      "controls": {
+        "brightness": {
+          "supported": false
+        },
+        "contrast": {
+          "supported": false
+        },
+        "saturation": {
+          "supported": false
+        },
+        "auto_white_balance": {
+          "supported": false
+        },
+        "autogain": {
+          "supported": false
+        },
+        "gain": {
+          "supported": false
+        },
+        "exposure_auto": {
+          "supported": false
+        },
+        "exposure_absolute": {
+          "supported": false
+        }
+      },
+      "available_controls": 0
+    }
+  },
+  "model_sha256": "a442e16bafce5f98eb3909dc82455508e5821474b92633d75501591b0b6bd77c"
+}

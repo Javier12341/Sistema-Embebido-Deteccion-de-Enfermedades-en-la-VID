@@ -1,0 +1,43 @@
+{
+  "baseline_id": "legacy_v1",
+  "created_at": "2026-07-29T08:33:47.889684+00:00",
+  "immutable_by_policy": true,
+  "files": [
+    {
+      "source": "models/grape_leaf_mobilenetv2_int8.tflite",
+      "size_bytes": 2743600,
+      "sha256": "A442E16BAFCE5F98EB3909DC82455508E5821474B92633D75501591B0B6BD77C",
+      "snapshot": "baselines/legacy_v1/models/grape_leaf_mobilenetv2_int8.tflite"
+    },
+    {
+      "source": "models/grape_leaf_mobilenetv2_float32.tflite",
+      "size_bytes": 8913832,
+      "sha256": "59469FEF5969BA1FB79EE36F6F8E92129A5109FB02793FB6C1EBF83D12592EB3",
+      "snapshot": "baselines/legacy_v1/models/grape_leaf_mobilenetv2_float32.tflite"
+    },
+    {
+      "source": "models/best_initial_model.keras",
+      "size_bytes": 9701009,
+      "sha256": "49C8A31B27625668DE540886302D804CD9F218F2009290C9CFF513B5753D38A1",
+      "snapshot": "baselines/legacy_v1/models/best_initial_model.keras"
+    },
+    {
+      "source": "models/best_finetuned_model.keras",
+      "size_bytes": 24631221,
+      "sha256": "761CA69DA92606CCFF2733A89B0F2AF78FD65517BCAC1BAECA0AF97CD4A6A7DD",
+      "snapshot": "baselines/legacy_v1/models/best_finetuned_model.keras"
+    },
+    {
+      "source": "models/final_model.keras",
+      "size_bytes": 24631221,
+      "sha256": "99AB7B8D893251D58FE7EB13A3431FA6ACA1401CB99BCDE9C71D43EA9349DE45",
+      "snapshot": "baselines/legacy_v1/models/final_model.keras"
+    },
+    {
+      "source": "models/inference_model.keras",
+      "size_bytes": 9634867,
+      "sha256": "A633067C7C808CD036BBEACB9D8743B8D0C29BC1033757A4F83545B3A6789C5E",
+      "snapshot": "baselines/legacy_v1/models/inference_model.keras"
+    }
+  ]
+}

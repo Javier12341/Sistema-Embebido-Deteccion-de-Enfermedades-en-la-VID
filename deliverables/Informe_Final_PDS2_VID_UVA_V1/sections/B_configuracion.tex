@@ -1,0 +1,103 @@
+\chapter{Configuración técnica de referencia}
+\label{app:configuracion}
+
+\section{Redes locales}
+
+\begin{table}[H]
+\centering
+\caption{Parámetros de acceso en la versión documentada.}
+\begin{tabularx}{\textwidth}{L{3.5cm}L{4.1cm}L{3.4cm}Y}
+\toprule
+\textbf{Plataforma} & \textbf{SSID} & \textbf{Dirección} & \textbf{Clave inicial}\\
+\midrule
+ESP32-S3-EYE & \texttt{VID-ESP32-EYE} & \texttt{192.168.4.1} & \texttt{uva-esp32}\\
+ESP32-S3 N16R8 & \texttt{VID-IPHONE-AI} & \texttt{192.168.4.1} & \texttt{vid-uva-2026}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estas claves son de demostración y deben cambiarse si el sistema se instala de manera permanente.
+
+\section{Configuración EYE}
+
+\begin{table}[H]
+\centering
+\caption{Perfil de adquisición de referencia.}
+\begin{tabularx}{\textwidth}{L{5cm}Y}
+\toprule
+\textbf{Parámetro} & \textbf{Valor}\\
+\midrule
+Formato de cámara & RGB565\\
+Resolución de captura & \(240\times240\)\\
+XCLK & \SI{20}{\mega\hertz}\\
+ROI inicial & \(x=32,\ y=40,\ w=176,\ h=176\)\\
+Entrada embebida principal & \(160\times160\times3\), int8\\
+Intervalo automático & \SI{4}{\second}\\
+Vista previa & JPEG, objetivo 5--8 FPS\\
+Umbral de confianza & \(60\,\%\)\\
+Umbral de margen & \(15\,\%\)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Orden de etiquetas}
+
+\begin{enumerate}
+  \item bacteriana;
+  \item mildiu;
+  \item oídio;
+  \item saludables;
+  \item no hoja.
+\end{enumerate}
+
+El modelo legacy contiene únicamente las primeras cuatro. El orden debe verificarse contra el registro antes de interpretar la salida.
+
+\section{Registro recomendado}
+
+\begin{lstlisting}[style=vidcode,caption={Ejemplo de identificación de una captura.}]
+operador: EQ02
+sesion_id: S_20260728_EQ02
+ambiente_id: CAJA_LED_L1_NEUTRA
+specimen_id: SAL_003
+clase_real: saludables
+cara: enves
+orientacion: 90
+dispositivo: ESP32-S3-EYE
+roi: 32,40,176,176
+notas: hoja completa, enfocada, sin reflejo directo
+\end{lstlisting}
+
+\section{Hashes principales}
+
+\begin{longtable}{L{4.0cm}L{3.2cm}L{7.0cm}}
+\caption{Identificadores de integridad.}\\
+\toprule
+\textbf{Artefacto} & \textbf{ID} & \textbf{SHA-256}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Artefacto} & \textbf{ID} & \textbf{SHA-256}\\
+\midrule
+\endhead
+Manifiesto & multicámara V1 &
+\parbox[t]{7cm}{\scriptsize\ttfamily c1d3765624789b84baeb5e98233082f1\\c62a938591226052a07245de5ab16e7a}\\
+Modelo anterior & legacy\_v1 &
+\parbox[t]{7cm}{\scriptsize\ttfamily A442E16BAFCE5F98EB3909DC82455508\\E5821474B92633D75501591B0B6BD77C}\\
+Modelo embebido & embedded\_v1 &
+\parbox[t]{7cm}{\scriptsize\ttfamily 4D03F8FA4FB5E382AB162DD294AC7D60\\986EB5AD6021CDAC3C1F05B7560DEBC3}\\
+Modelo laptop & laptop\_robust\_v1 &
+\parbox[t]{7cm}{\scriptsize\ttfamily AD62196BD19991CC9C8A37461186A9C0\\211505DE80CBFCA005334E0D20C24ABC}\\
+\bottomrule
+\end{longtable}
+
+\section{Protocolo mínimo de captura}
+
+\begin{enumerate}
+  \item Limpiar el fondo y encender la iluminación fija.
+  \item Esperar estabilización de exposición.
+  \item Colocar una sola hoja dentro de la ROI.
+  \item Confirmar que ocupa 65--\(90\,\%\) y que las nervaduras están enfocadas.
+  \item Registrar clase, espécimen, cara y orientación.
+  \item Capturar una vez; si se repite una posición, conservar solo la imagen útil o marcar la repetición.
+  \item No mover la cámara ni cambiar luz dentro de una sesión sin generar un nuevo \texttt{ambiente\_id}.
+\end{enumerate}

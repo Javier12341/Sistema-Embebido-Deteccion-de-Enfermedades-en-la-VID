@@ -1,0 +1,221 @@
+\section{Descripción del software}
+\label{sec:descripcion-del-software}
+
+\subsection{Arquitectura global}
+\label{subsec:arquitectura-global}
+
+El software se organiza en cinco etapas: adquisición, preprocesamiento, inferencia, presentación y registro. La adquisición puede proceder de la cámara OV2640 integrada en la ESP32-S3-EYE, de una fotografía tomada o seleccionada en un iPhone 13, o de una imagen local en la computadora. La etapa de preprocesamiento transforma todas estas entradas a un tensor compatible con el modelo asignado a cada plataforma.
+
+La ESP32-S3-EYE ejecuta una versión MobileNetV2 cuantizada. Esta placa integra un ESP32-S3, memoria externa, cámara y pantalla en una plataforma orientada a visión embebida \cite{espressif_eye_guide}. El iPhone no realiza la inferencia: prepara una imagen y la envía a una ESP32-S3 N16R8, que ejecuta el modelo int8 y devuelve las probabilidades. La computadora utiliza EfficientNetV2-B0 en float32 para obtener una versión de mayor capacidad y también puede cargar el mismo archivo TFLite del firmware para pruebas de paridad.
+
+La salida de los modelos se convierte mediante Softmax en una distribución de probabilidades. El software aplica un umbral y reglas de calidad para producir un diagnóstico operativo, después presenta la clase, la confianza, el margen, la latencia y la evidencia relacionada.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\textwidth,trim=0 45 0 0,clip]{figures/architecture_multicamera.png}
+\caption{Arquitectura lógica multicámara del software.}
+\label{fig:figura-1}
+\end{figure}
+
+\subsection{Componentes del software}
+\label{subsec:componentes-del-software}
+
+\begin{table}[htbp]
+\centering
+\caption{Componentes principales del software.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}YY@{}}
+\toprule
+\textbf{Componente} & \textbf{Tecnología principal} & \textbf{Función} \\
+\midrule
+Aplicación de computadora & Python, PySide6, NumPy, Pillow, Requests & Vista en vivo, imagen local, inferencia, comparación, historial y registro. \\
+Firmware ESP32-S3-EYE & ESP-IDF, esp-camera, TensorFlow Lite Micro & Captura OV2640, ROI, inferencia int8, MJPEG y API HTTP. \\
+Firmware ESP32-S3 N16R8 & ESP-IDF, servidor HTTP, TFLite Micro & Punto de acceso, página web, recepción de imágenes e inferencia. \\
+Interfaz móvil & HTML, CSS y JavaScript integrados & Captura o selección desde iPhone y envío del tensor al ESP32. \\
+Entrenamiento & Python, TensorFlow/Keras, scikit-learn & Preparación del dataset, validación agrupada, entrenamiento y conversión. \\
+Registro de datos & CSV, JSON, PNG, RGB565, hashes SHA-256 & Trazabilidad de capturas, modelos, sesiones y resultados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Construcción y trazabilidad del dataset}
+\label{subsec:construccion-y-trazabilidad-del-dataset}
+
+La base se define como un único conjunto documental descrito mediante un manifiesto maestro. Aunque los archivos se almacenan en diferentes carpetas, cada imagen conserva una etiqueta normalizada, su dispositivo de adquisición, el identificador de sesión, el espécimen, la orientación y el grupo utilizado para la división.
+
+La sección pública deriva de Niphad Grape Leaf Disease Dataset (NGLD), publicado con licencia CC BY 4.0 y anotado en cuatro clases \cite{dharrao2025ngld}. Después de la auditoría, normalización de etiquetas y eliminación de duplicados exactos, se conservaron 2393 imágenes públicas utilizables. La sección propia aporta 544 capturas: 282 proceden de la ESP32-S3-EYE y 262 del iPhone 13. La base total contiene 2937 imágenes organizadas en 2138 grupos de origen. La clase no hoja se construyó con caja vacía, objetos, fondos y escenas no aptas, de modo que el sistema no esté obligado a asignar una enfermedad cuando la entrada no contiene una muestra.
+
+La unidad de separación no es el archivo individual, sino el grupo de origen. Todas las vistas de una misma hoja se mantienen en una única partición mediante StratifiedGroupKFold con cinco divisiones y semilla 42 \cite{sklearn_grouped}. La aumentación se aplica después de dividir y únicamente sobre entrenamiento, evitando que una transformación de una imagen de validación aparezca durante el aprendizaje.
+
+\begin{table}[htbp]
+\centering
+\caption{Composición de la base unificada por clase y dominio.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}YYYY@{}}
+\toprule
+\textbf{Clase} & \textbf{Pública} & \textbf{ESP32-S3-EYE} & \textbf{iPhone 13} & \textbf{Total} \\
+\midrule
+Bacteriana & 100 & 60 & 67 & 227 \\
+Mildiu & 966 & 54 & 54 & 1074 \\
+Oídio & 400 & 54 & 34 & 488 \\
+Saludables & 927 & 62 & 56 & 1045 \\
+No hoja & 0 & 52 & 51 & 103 \\
+Total & 2393 & 282 & 262 & 2937 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/dataset_composition.pdf}
+\caption{Distribución de la base unificada por clase y procedencia.}
+\label{fig:figura-2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/sample_grid.pdf}
+\caption{Ejemplos representativos de clases y dominios de adquisición.}
+\label{fig:figura-3}
+\end{figure}
+
+\subsection{Cadena de procesamiento digital de imágenes}
+\label{subsec:cadena-de-procesamiento-digital-de-imagenes}
+
+El preprocesamiento debe coincidir entre entrenamiento e inferencia. La cadena general es: captura, decodificación, selección de ROI, redimensionamiento, conversión RGB, cuantización y ejecución del modelo. Una diferencia de orden de canales, recorte o escala puede producir una variación mayor que el cambio de arquitectura.
+
+La ESP32-S3-EYE entrega fotogramas RGB565 de 240 $\times$ 240 píxeles mediante el controlador de cámara de Espressif \cite{espressif_camera}. El perfil de referencia utiliza una ROI configurable de 176 $\times$ 176 píxeles, ubicada inicialmente en x = 32 e y = 40, que se redimensiona a 160 $\times$ 160 para el modelo embebido. El fotograma completo se conserva para la vista previa, mientras que solo la región efectiva ingresa a la inferencia. El recorte y el redimensionamiento se implementan como transformaciones geométricas reproducibles \cite{opencv_geometry}.
+
+RGB565 utiliza cinco bits para rojo, seis para verde y cinco para azul. El firmware expande cada componente a ocho bits y construye una entrada RGB888. Para el modelo int8 se aplica la escala y el punto cero definidos en los metadatos. En la versión documentada, la transformación de entrada es aproximadamente q = píxel\_uint8 - 128.
+
+En el flujo del iPhone, el navegador crea un lienzo RGB con el tamaño requerido y envía 76 800 bytes cuando la entrada es 160 $\times$ 160 $\times$ 3. El microcontrolador recibe esos valores, los cuantiza e invoca TensorFlow Lite Micro. De esta manera, el teléfono funciona como sensor y cliente, mientras la decisión permanece en la plataforma embebida.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/roi_schematic.pdf}
+\caption{Selección y transformación de la región de interés.}
+\label{fig:figura-4}
+\end{figure}
+
+\subsection{Modelos de inteligencia artificial}
+\label{subsec:modelos-de-inteligencia-artificial}
+
+Se desarrollaron versiones distintas porque las plataformas tienen presupuestos de memoria y tiempo diferentes. El catálogo verificable se resume en la Tabla 3.
+
+\begin{table}[htbp]
+\centering
+\caption{Modelos desarrollados y plataforma objetivo.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}YYYY@{}}
+\toprule
+\textbf{Versión} & \textbf{Arquitectura} & \textbf{Entrada} & \textbf{Formato} & \textbf{Uso} \\
+\midrule
+Legacy V1 & MobileNetV2 & 160 $\times$ 160 & int8 & Compatibilidad con cuatro clases públicas. \\
+EYE compacto V1 & MobileNetV2 $\alpha$ = 0,35 & 128 $\times$ 128 & int8 & Alternativa de menor costo para la ESP32-S3-EYE. \\
+Embebido V1 & MobileNetV2 $\alpha$ = 0,75 & 160 $\times$ 160 & int8 & Modelo principal para ESP32-S3. \\
+Referencia float & MobileNetV2 $\alpha$ = 0,75 & 160 $\times$ 160 & float32 & Medición previa a cuantización. \\
+Laptop robusto V1 & EfficientNetV2-B0 & 224 $\times$ 224 & float32 & Inferencia de mayor capacidad en computadora. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+MobileNetV2 utiliza convoluciones separables en profundidad, bloques residuales invertidos y cuellos de botella lineales \cite{sandler2018mobilenetv2}. La variante $\alpha$ = 0,75 equilibra capacidad y costo para la ESP32-S3. La versión $\alpha$ = 0,35 reduce canales y resolución, sacrificando desempeño para disminuir operaciones.
+
+EfficientNetV2-B0 se reserva para la computadora, donde pueden utilizarse imágenes de 224 $\times$ 224 y aritmética float32 \cite{tan2021efficientnetv2}. El objetivo de esta versión no es reemplazar el modelo embebido, sino proporcionar una referencia robusta cuando existen más recursos.
+
+La salida contiene cinco logits en el orden bacteriana, mildiu, oídio, saludables y no hoja. Este orden se almacena junto con el hash del modelo para impedir que una aplicación interprete un índice con una etiqueta diferente. El entrenamiento utiliza transferencia de aprendizaje y ajuste fino sobre el conjunto unificado; después, la versión embebida se convierte a TFLite int8 con un conjunto representativo.
+
+\subsection{Aplicación de computadora}
+\label{subsec:aplicacion-de-computadora}
+
+La aplicación PySide6 ofrece tres modos: ESP32 en vivo, imagen local e historial. En el primer modo presenta la transmisión MJPEG, el ROI, el diagnóstico embebido, el diagnóstico de referencia y controles de captura. En el segundo permite clasificar archivos con el modelo seleccionado. En el tercero consulta imágenes, etiquetas, probabilidades, latencia y metadatos.
+
+Las operaciones de red e inferencia se ejecutan fuera del hilo principal para evitar que la interfaz se bloquee. La aplicación puede solicitar el fotograma exacto utilizado por la IA, su ROI y el tensor int8. Esta capacidad permite verificar paridad: una comparación válida debe utilizar el mismo frame\_id, el mismo modelo y el mismo orden de etiquetas.
+
+El registro guarda la imagen completa, la ROI, el tensor cuantizado cuando está disponible y una fila con clase real, cámara, versión de firmware, hash del modelo, probabilidades, calidad y tiempo. Esta trazabilidad facilita reconstruir qué entrada produjo cada decisión.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/interface_laptop.png}
+\caption{Aplicación de computadora para adquisición, inferencia y registro.}
+\label{fig:figura-5}
+\end{figure}
+
+\subsection{Interfaz web móvil}
+\label{subsec:interfaz-web-movil}
+
+La ESP32-S3 N16R8 utiliza un módulo ESP32-S3-WROOM-1 con 16 MB de memoria flash y 8 MB de PSRAM, dentro de las variantes documentadas por el fabricante \cite{espressif_wroom_datasheet}. El microcontrolador de doble núcleo incorpora extensiones vectoriales que favorecen cargas de procesamiento de señales y aprendizaje embebido \cite{espressif_s3_datasheet}. El firmware crea una red SoftAP mediante el controlador Wi-Fi de ESP-IDF \cite{espressif_wifi} y aloja una página web autónoma con el servidor HTTP oficial \cite{espressif_http}. El teléfono se conecta directamente, abre la dirección local, toma o selecciona una fotografía y genera el recorte. El flujo no requiere Internet y la inferencia no se ejecuta en el teléfono.
+
+La página contiene HTML, CSS, JavaScript e iconos dentro del firmware. Después de preparar la imagen, envía el tensor mediante HTTP POST. La ESP32 ejecuta TensorFlow Lite Micro y responde con JSON, incluyendo probabilidades, clase, confianza y latencia. Esta separación permite sustituir el iPhone por otro cliente web compatible sin modificar el modelo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.44\textwidth]{figures/interface_mobile.png}
+\caption{Interfaz móvil alojada en la ESP32-S3.}
+\label{fig:figura-6}
+\end{figure}
+
+\subsection{Funcionalidades principales}
+\label{subsec:funcionalidades-principales}
+
+\begin{itemize}
+\item Vista previa de la cámara y reconexión automática.
+\item ROI real configurable y redimensionamiento reproducible.
+\item Inferencia manual o periódica en ESP32-S3-EYE.
+\item Clasificación de imágenes locales en computadora.
+\item Captura o selección de fotografías desde un teléfono.
+\item Presentación de clase, confianza, margen y probabilidades.
+\item Rechazo de capturas sin hoja o con calidad insuficiente.
+\item Historial con evidencia, metadatos y versión de modelo.
+\item Comparación entre la salida embebida y la salida de referencia.
+\item Restauración de firmwares y modelos mediante artefactos versionados.
+\end{itemize}
+
+\subsection{Metodología propuesta}
+\label{subsec:metodologia-propuesta}
+
+\begin{enumerate}
+\item Auditar las imágenes públicas, normalizar etiquetas y eliminar duplicados exactos.
+\item Capturar hojas propias con la ESP32-S3-EYE y el iPhone bajo un protocolo de iluminación, orientación y registro.
+\item Construir un manifiesto único y asignar un grupo de origen a cada espécimen o imagen pública.
+\item Dividir mediante validación agrupada antes de aplicar aumentación.
+\item Entrenar modelos acordes con el presupuesto de cada plataforma.
+\item Convertir la versión embebida a TFLite int8 y conservar metadatos de escala, punto cero, entrada y etiquetas.
+\item Integrar el modelo en los firmwares y exponer servicios de estado, inferencia e imagen.
+\item Verificar el software mediante pruebas de datos, clasificación, recursos, estabilidad y trazabilidad.
+\item Discutir los resultados por clase y dominio, no únicamente mediante exactitud global.
+\end{enumerate}
+
+\subsection{Entorno de desarrollo y versiones}
+\label{subsec:entorno-de-desarrollo-y-versiones}
+
+El desarrollo se realizó en Windows 10 Pro 22H2, compilación 19045, utilizando Visual Studio Code, Jupyter Notebook y TeXstudio como herramientas de programación, análisis y documentación. La Tabla~\ref{tab:entorno-versiones} registra las versiones principales necesarias para reproducir el software. Los paquetes de Python se conservan además en un archivo de dependencias con versiones fijadas.
+
+\begin{table}[htbp]
+\centering
+\caption{Entorno y versiones principales del proyecto.}
+\label{tab:entorno-versiones}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}Y@{}}
+\toprule
+\textbf{Componente} & \textbf{Versión utilizada} \\
+\midrule
+Sistema operativo & Windows 10 Pro 22H2, compilación 19045 \\
+Python & 3.11.9 \\
+TensorFlow / Keras & 2.21.0 / 3.15.0 \\
+NumPy / Pillow & 2.4.6 / 12.3.0 \\
+scikit-learn & 1.9.0 \\
+PySide6 & 6.11.1 \\
+Requests & 2.34.2 \\
+Matplotlib / Seaborn & 3.11.1 / 0.13.2 \\
+ESP-IDF & 6.0.2 \\
+TensorFlow Lite Micro / ESP-NN & 1.3.7 / 1.2.3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La compilación embebida se realiza con perfiles separados para ESP32-S3-EYE y ESP32-S3 N16R8. Esta separación evita cargar un firmware en una placa con mapa de memoria o periféricos diferentes. Para cada versión publicada se registran el binario, el archivo de particiones, el hash SHA-256 del modelo y la información de compilación.

@@ -1,0 +1,754 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{mohanty2016plant}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3d5cef4b839058d910a96eb89dd891df}{%
+           family={Mohanty},
+           familyi={M\bibinitperiod},
+           given={Sharada\bibnamedelima P.},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=73548d83308fe701f7b5640229166fa9}{%
+           family={Hughes},
+           familyi={H\bibinitperiod},
+           given={David\bibnamedelima P.},
+           giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=932172cbce9830fa1763c426c7088452}{%
+           family={Salathé},
+           familyi={S\bibinitperiod},
+           given={Marcel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{fullhash}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{fullhashraw}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{bibnamehash}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{authorbibnamehash}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{authornamehash}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{authorfullhash}{bed9ff7df5fae19ced31aab749a7cd68}
+      \strng{authorfullhashraw}{bed9ff7df5fae19ced31aab749a7cd68}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in Plant Science}
+      \field{title}{Using Deep Learning for Image-Based Plant Disease Detection}
+      \field{volume}{7}
+      \field{year}{2016}
+      \field{pages}{1419}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3389/fpls.2016.01419
+      \endverb
+      \verb{urlraw}
+      \verb https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full
+      \endverb
+      \verb{url}
+      \verb https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full
+      \endverb
+    \endentry
+    \entry{gonzalez2018dip}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=07713b8c79fe78ffaf9ab728a5f3ce88}{%
+           family={Gonzalez},
+           familyi={G\bibinitperiod},
+           given={Rafael\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=f7e4f4ce32d8e1ac04f7ee5eefcabe8f}{%
+           family={Woods},
+           familyi={W\bibinitperiod},
+           given={Richard\bibnamedelima E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Pearson}%
+      }
+      \strng{namehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{fullhash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{fullhashraw}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{bibnamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorbibnamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authornamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorfullhash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorfullhashraw}{629c2754a63b62c1f205866b8ab085f9}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4}
+      \field{isbn}{9780133356724}
+      \field{title}{Digital Image Processing}
+      \field{year}{2018}
+    \endentry
+    \entry{sandler2018mobilenetv2}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=8f90fd131c2bbfde4d0e9fdd7ed4ea8b}{%
+           family={Sandler},
+           familyi={S\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+        {{hash=315c4166fc1f7cb66324a7f0d82827cd}{%
+           family={Howard},
+           familyi={H\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d767e8e4d733bcf728bcdf2c193462f7}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Menglong},
+           giveni={M\bibinitperiod}}}%
+        {{hash=48f4090a93cf9f445057a9d6defe7973}{%
+           family={Zhmoginov},
+           familyi={Z\bibinitperiod},
+           given={Andrey},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9dddfcfd529634a150ee38ee5c0203d7}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Liang-Chieh},
+           giveni={L\bibinithyphendelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{70179dd377b16c4cfcc0748ef0bd028a}
+      \strng{fullhash}{8d58d04315a5e1c06300772330b235d7}
+      \strng{fullhashraw}{8d58d04315a5e1c06300772330b235d7}
+      \strng{bibnamehash}{8d58d04315a5e1c06300772330b235d7}
+      \strng{authorbibnamehash}{8d58d04315a5e1c06300772330b235d7}
+      \strng{authornamehash}{70179dd377b16c4cfcc0748ef0bd028a}
+      \strng{authorfullhash}{8d58d04315a5e1c06300772330b235d7}
+      \strng{authorfullhashraw}{8d58d04315a5e1c06300772330b235d7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}
+      \field{title}{{MobileNetV2}: Inverted Residuals and Linear Bottlenecks}
+      \field{year}{2018}
+      \field{pages}{4510\bibrangedash 4520}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/CVPR.2018.00474
+      \endverb
+      \verb{urlraw}
+      \verb https://openaccess.thecvf.com/content_cvpr_2018/html/Sandler_MobileNetV2_Inverted_Residuals_CVPR_2018_paper.html
+      \endverb
+      \verb{url}
+      \verb https://openaccess.thecvf.com/content_cvpr_2018/html/Sandler_MobileNetV2_Inverted_Residuals_CVPR_2018_paper.html
+      \endverb
+    \endentry
+    \entry{tan2021efficientnetv2}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=1e7d6abb8225099acc71f672b9ec336e}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Mingxing},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c636f146591d51579a8119b777394878}{%
+           family={Le},
+           familyi={L\bibinitperiod},
+           given={Quoc\bibnamedelima V.},
+           giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+      }
+      \strng{namehash}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{fullhash}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{fullhashraw}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{bibnamehash}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{authorbibnamehash}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{authornamehash}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{authorfullhash}{d029e8131f7a0bef056d7edc726f1529}
+      \strng{authorfullhashraw}{d029e8131f7a0bef056d7edc726f1529}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 38th International Conference on Machine Learning}
+      \field{series}{Proceedings of Machine Learning Research}
+      \field{title}{{EfficientNetV2}: Smaller Models and Faster Training}
+      \field{volume}{139}
+      \field{year}{2021}
+      \field{pages}{10096\bibrangedash 10106}
+      \range{pages}{11}
+      \verb{urlraw}
+      \verb https://proceedings.mlr.press/v139/tan21a.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.mlr.press/v139/tan21a.html
+      \endverb
+    \endentry
+    \entry{david2021tflm}{article}{}{}
+      \name{author}{12}{}{%
+        {{hash=4e3c0ccb0a13534de2377bdf014159a2}{%
+           family={David},
+           familyi={D\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=9f9b1ab4032faef165150e04ac308523}{%
+           family={Duke},
+           familyi={D\bibinitperiod},
+           given={Jared},
+           giveni={J\bibinitperiod}}}%
+        {{hash=56dcdbab5cde8149c7c540ac60673ee1}{%
+           family={Jain},
+           familyi={J\bibinitperiod},
+           given={Advait},
+           giveni={A\bibinitperiod}}}%
+        {{hash=ffa72a5331db6a0a5696041c81fd2086}{%
+           family={Reddi},
+           familyi={R\bibinitperiod},
+           given={Vijay\bibnamedelima Janapa},
+           giveni={V\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=5785d58adcbb28bfdf5e05189d29bbb8}{%
+           family={Jeffries},
+           familyi={J\bibinitperiod},
+           given={Nat},
+           giveni={N\bibinitperiod}}}%
+        {{hash=2bb35bf59aaca26e59bbdb0d0192f3b3}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=da3b450d56c9101da4245a901c0a96db}{%
+           family={Kreeger},
+           familyi={K\bibinitperiod},
+           given={Nick},
+           giveni={N\bibinitperiod}}}%
+        {{hash=dbef375ee021aca91dfb8b44bc66d75e}{%
+           family={Nappier},
+           familyi={N\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+        {{hash=ee7fb3443f62443b238a9a08db9eafc3}{%
+           family={Natraj},
+           familyi={N\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4585b61dba18c94446803b45a5afa958}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Tiezhen},
+           giveni={T\bibinitperiod}}}%
+        {{hash=cfc28a19549f0d8ff117cf79be90d213}{%
+           family={Warden},
+           familyi={W\bibinitperiod},
+           given={Pete},
+           giveni={P\bibinitperiod}}}%
+        {{hash=dceb911106fa19eb2beaecced5b07304}{%
+           family={Rhodes},
+           familyi={R\bibinitperiod},
+           given={Rocky},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{23b8303039ff6be5aed7171829cebc32}
+      \strng{fullhash}{a4a597ca78afda79493f1b8eff5373f0}
+      \strng{fullhashraw}{a4a597ca78afda79493f1b8eff5373f0}
+      \strng{bibnamehash}{a4a597ca78afda79493f1b8eff5373f0}
+      \strng{authorbibnamehash}{a4a597ca78afda79493f1b8eff5373f0}
+      \strng{authornamehash}{23b8303039ff6be5aed7171829cebc32}
+      \strng{authorfullhash}{a4a597ca78afda79493f1b8eff5373f0}
+      \strng{authorfullhashraw}{a4a597ca78afda79493f1b8eff5373f0}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of Machine Learning and Systems}
+      \field{title}{TensorFlow Lite Micro: Embedded Machine Learning on {TinyML} Systems}
+      \field{volume}{3}
+      \field{year}{2021}
+      \field{pages}{800\bibrangedash 811}
+      \range{pages}{12}
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2010.08678
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2010.08678
+      \endverb
+    \endentry
+    \entry{tensorflow_quant}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eb8315fa403565baa6b5c5151f43b221}{%
+           family={{Google TensorFlow Team}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{fullhash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{fullhashraw}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{bibnamehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authorbibnamehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authornamehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authorfullhash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authorfullhashraw}{eb8315fa403565baa6b5c5151f43b221}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Post-training Integer Quantization}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.tensorflow.org/lite/performance/post_training_integer_quant
+      \endverb
+      \verb{url}
+      \verb https://www.tensorflow.org/lite/performance/post_training_integer_quant
+      \endverb
+    \endentry
+    \entry{tensorflow_rep_dataset}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eb8315fa403565baa6b5c5151f43b221}{%
+           family={{Google TensorFlow Team}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{fullhash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{fullhashraw}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{bibnamehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authorbibnamehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authornamehash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authorfullhash}{eb8315fa403565baa6b5c5151f43b221}
+      \strng{authorfullhashraw}{eb8315fa403565baa6b5c5151f43b221}
+      \field{extraname}{2}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{\texttt{tf.lite.RepresentativeDataset}}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.tensorflow.org/api_docs/python/tf/lite/RepresentativeDataset
+      \endverb
+      \verb{url}
+      \verb https://www.tensorflow.org/api_docs/python/tf/lite/RepresentativeDataset
+      \endverb
+    \endentry
+    \entry{cornell_downy}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=aa1875048a99e3aa1eab4954bee31a7d}{%
+           family={{Cornell Integrated Pest Management}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{fullhash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{fullhashraw}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{bibnamehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authorbibnamehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authornamehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authorfullhash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authorfullhashraw}{aa1875048a99e3aa1eab4954bee31a7d}
+      \field{extraname}{1}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Grapevine Downy Mildew (\textit{Plasmopara viticola}) Fact Sheet}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cals.cornell.edu/integrated-pest-management/grapevine-downy-mildew-plasmopara-viticola-fruit-fact-sheet
+      \endverb
+      \verb{url}
+      \verb https://cals.cornell.edu/integrated-pest-management/grapevine-downy-mildew-plasmopara-viticola-fruit-fact-sheet
+      \endverb
+    \endentry
+    \entry{cornell_powdery}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=aa1875048a99e3aa1eab4954bee31a7d}{%
+           family={{Cornell Integrated Pest Management}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{fullhash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{fullhashraw}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{bibnamehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authorbibnamehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authornamehash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authorfullhash}{aa1875048a99e3aa1eab4954bee31a7d}
+      \strng{authorfullhashraw}{aa1875048a99e3aa1eab4954bee31a7d}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Grapevine Powdery Mildew (\textit{Erysiphe necator}) Fact Sheet}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cals.cornell.edu/integrated-pest-management/outreach-education/fact-sheets/grapevine-powdery-mildew-erysiphe-necator-fruit-fact-sheet
+      \endverb
+      \verb{url}
+      \verb https://cals.cornell.edu/integrated-pest-management/outreach-education/fact-sheets/grapevine-powdery-mildew-erysiphe-necator-fruit-fact-sheet
+      \endverb
+    \endentry
+    \entry{nhb_bacterial}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ace883c7c168518237519fab0b60f2dc}{%
+           family={{National Horticulture Board}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{ace883c7c168518237519fab0b60f2dc}
+      \strng{fullhash}{ace883c7c168518237519fab0b60f2dc}
+      \strng{fullhashraw}{ace883c7c168518237519fab0b60f2dc}
+      \strng{bibnamehash}{ace883c7c168518237519fab0b60f2dc}
+      \strng{authorbibnamehash}{ace883c7c168518237519fab0b60f2dc}
+      \strng{authornamehash}{ace883c7c168518237519fab0b60f2dc}
+      \strng{authorfullhash}{ace883c7c168518237519fab0b60f2dc}
+      \strng{authorfullhashraw}{ace883c7c168518237519fab0b60f2dc}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Grape: Bacterial Leaf Spot}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2001}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://nhb.gov.in/bulletin_files/fruits/grape/gra002.pdf
+      \endverb
+      \verb{url}
+      \verb https://nhb.gov.in/bulletin_files/fruits/grape/gra002.pdf
+      \endverb
+    \endentry
+    \entry{espressif_eye_guide}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32-S3-EYE} Getting Started Guide}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/espressif/esp-who/blob/master/docs/en/get-started/ESP32-S3-EYE_Getting_Started_Guide.md
+      \endverb
+      \verb{url}
+      \verb https://github.com/espressif/esp-who/blob/master/docs/en/get-started/ESP32-S3-EYE_Getting_Started_Guide.md
+      \endverb
+    \endentry
+    \entry{dharrao2025ngld}{dataset}{}{}
+      \name{author}{4}{}{%
+        {{hash=edffe6732a999d1bd08a9ad7158858b2}{%
+           family={Dharrao},
+           familyi={D\bibinitperiod},
+           given={Madhuri},
+           giveni={M\bibinitperiod}}}%
+        {{hash=1d0d41f1a3964e19fcb91eab8aa3724e}{%
+           family={Dharrao},
+           familyi={D\bibinitperiod},
+           given={Deepak},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0de8147277ac6cac14a2b8ba729313bf}{%
+           family={Sonawane},
+           familyi={S\bibinitperiod},
+           given={Rakesh},
+           giveni={R\bibinitperiod}}}%
+        {{hash=28a851be4c45ea8ab29a9a8278464ecc}{%
+           family={Zade},
+           familyi={Z\bibinitperiod},
+           given={Nilima},
+           giveni={N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Mendeley Data}%
+      }
+      \strng{namehash}{60d5761e41e6edd56d57f9216df7b8c3}
+      \strng{fullhash}{0ef0465061f19510de8c1d38d1270f0b}
+      \strng{fullhashraw}{0ef0465061f19510de8c1d38d1270f0b}
+      \strng{bibnamehash}{0ef0465061f19510de8c1d38d1270f0b}
+      \strng{authorbibnamehash}{0ef0465061f19510de8c1d38d1270f0b}
+      \strng{authornamehash}{60d5761e41e6edd56d57f9216df7b8c3}
+      \strng{authorfullhash}{0ef0465061f19510de8c1d38d1270f0b}
+      \strng{authorfullhashraw}{0ef0465061f19510de8c1d38d1270f0b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Niphad Grape Leaf Disease Dataset ({NGLD})}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{version}{4}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.17632/8nnd2ypcv3.4
+      \endverb
+      \verb{urlraw}
+      \verb https://data.mendeley.com/datasets/8nnd2ypcv3/4
+      \endverb
+      \verb{url}
+      \verb https://data.mendeley.com/datasets/8nnd2ypcv3/4
+      \endverb
+    \endentry
+    \entry{sklearn_grouped}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e033fba571eb5c80fe02f754d76bc675}{%
+           family={{Scikit-learn Developers}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{fullhash}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{fullhashraw}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{bibnamehash}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{authorbibnamehash}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{authornamehash}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{authorfullhash}{e033fba571eb5c80fe02f754d76bc675}
+      \strng{authorfullhashraw}{e033fba571eb5c80fe02f754d76bc675}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{\texttt{StratifiedGroupKFold}}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://scikit-learn.org/stable/modules/cross_validation.html#stratifiedgroupkfold
+      \endverb
+      \verb{url}
+      \verb https://scikit-learn.org/stable/modules/cross_validation.html#stratifiedgroupkfold
+      \endverb
+    \endentry
+    \entry{espressif_camera}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32} Camera Driver}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/espressif/esp32-camera
+      \endverb
+      \verb{url}
+      \verb https://github.com/espressif/esp32-camera
+      \endverb
+    \endentry
+    \entry{opencv_geometry}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=5bd3dfdc302c8d0660444d98cf3baa60}{%
+           family={{OpenCV Team}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{fullhash}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{fullhashraw}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{bibnamehash}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{authorbibnamehash}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{authornamehash}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{authorfullhash}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \strng{authorfullhashraw}{5bd3dfdc302c8d0660444d98cf3baa60}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Geometric Transformations of Images}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html
+      \endverb
+      \verb{url}
+      \verb https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html
+      \endverb
+    \endentry
+    \entry{espressif_wroom_datasheet}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32-S3-WROOM-1} and {ESP32-S3-WROOM-1U} Datasheet}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+      \endverb
+    \endentry
+    \entry{espressif_s3_datasheet}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32-S3} Series Datasheet}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf
+      \endverb
+    \endentry
+    \entry{espressif_wifi}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{5}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{Wi-Fi} Driver: {ESP-IDF} Programming Guide for {ESP32-S3}}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/wifi.html
+      \endverb
+      \verb{url}
+      \verb https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/wifi.html
+      \endverb
+    \endentry
+    \entry{espressif_http}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{HTTP} Server: {ESP-IDF} Programming Guide for {ESP32-S3}}
+      \field{urlday}{29}
+      \field{urlmonth}{7}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_http_server.html
+      \endverb
+      \verb{url}
+      \verb https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_http_server.html
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

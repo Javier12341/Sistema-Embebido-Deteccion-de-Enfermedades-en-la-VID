@@ -1,0 +1,197 @@
+{
+  "registro": {
+    "fecha": "2026-07-28T02:58:17",
+    "frame_id": "5198",
+    "archivo": "images\\20260728_025817_697434_frame_5198_saludables.png",
+    "archivo_rgb565": "rgb565\\20260728_025817_697434_frame_5198_saludables.rgb565",
+    "archivo_roi": "roi_images\\20260728_025817_697434_frame_5198_saludables_roi.png",
+    "archivo_roi_rgb565": "roi_rgb565\\20260728_025817_697434_frame_5198_saludables_roi.rgb565",
+    "archivo_tensor_esp": "tensors\\esp32\\20260728_025817_697434_frame_5198_saludables.int8",
+    "archivo_tensor_laptop": "tensors\\laptop\\20260728_025817_697434_frame_5198_saludables.int8",
+    "archivo_metadatos": "metadata\\20260728_025817_697434_frame_5198_saludables.json",
+    "etiqueta_real": "saludables",
+    "fuente": "hoja_real",
+    "source_image_id": "",
+    "specimen_id": "",
+    "prediccion_esp": "oidio",
+    "confianza_esp": "0.73828125",
+    "prediccion_laptop": "oidio",
+    "confianza_laptop": "0.59375000",
+    "coincidencia": "si",
+    "cuatro_probabilidades_esp": "{\"bacteriana\": 0.26171875, \"mildiu\": 0, \"oidio\": 0.73828125, \"saludables\": 0}",
+    "cuatro_probabilidades_laptop": "{\"bacteriana\": 0.40234375, \"mildiu\": 0.0, \"oidio\": 0.59375, \"saludables\": 0.0}",
+    "brillo": "124.3841",
+    "contraste": "53.5820",
+    "nitidez": "925.9949",
+    "sombras": "0.5004",
+    "sobreexposicion": "0.2905",
+    "brillo_lcd": "0",
+    "latencia_esp_ms": "11207",
+    "diferencia_int8_maxima": "37",
+    "entrada_identica": "si",
+    "valores_entrada_diferentes": "0",
+    "diferencia_int8_entrada_maxima": "0",
+    "fnv1a_rgb565": "d02ad2ce",
+    "fnv1a_roi_rgb565": "2e5413c5",
+    "fnv1a_tensor_esp": "d8bd0735",
+    "fnv1a_tensor_laptop": "d8bd0735",
+    "fnv1a_tensor_firmware": "d8bd0735",
+    "calidad_valida": "si",
+    "puntaje_calidad": "98.28",
+    "motivos_calidad": "",
+    "roi_enabled": "si",
+    "roi_x": "32",
+    "roi_y": "40",
+    "roi_width": "176",
+    "roi_height": "176",
+    "camera_format": "RGB565-LE",
+    "sensor_settings": "{\"available_controls\": 0, \"camera_format\": \"RGB565-LE\", \"controls\": {\"auto_white_balance\": {\"supported\": false}, \"autogain\": {\"supported\": false}, \"brightness\": {\"supported\": false}, \"contrast\": {\"supported\": false}, \"exposure_absolute\": {\"supported\": false}, \"exposure_auto\": {\"supported\": false}, \"gain\": {\"supported\": false}, \"saturation\": {\"supported\": false}}, \"height\": 240, \"width\": 240, \"xclk_hz\": 20000000}",
+    "firmware_version": "grape-ai-wifi-1.2.0-roi",
+    "model_sha256": "a442e16bafce5f98eb3909dc82455508e5821474b92633d75501591b0b6bd77c",
+    "notas": ""
+  },
+  "prediccion_esp32": {
+    "valid": true,
+    "running": false,
+    "request_id": 15,
+    "frame_id": 5198,
+    "best_index": 2,
+    "class_name": "oidio",
+    "confidence": 0.73828125,
+    "margin": 0.4765625,
+    "latency_ms": 11207,
+    "completed_at_ms": 233964,
+    "frame_fnv1a": "d02ad2ce",
+    "input_fnv1a": "d8bd0735",
+    "roi": {
+      "enabled": true,
+      "x": 32,
+      "y": 40,
+      "width": 176,
+      "height": 176
+    },
+    "probabilities": {
+      "bacteriana": 0.26171875,
+      "mildiu": 0,
+      "oidio": 0.73828125,
+      "saludables": 0
+    },
+    "raw_scores_int8": {
+      "bacteriana": -61,
+      "mildiu": -128,
+      "oidio": 61,
+      "saludables": -128
+    }
+  },
+  "prediccion_laptop": {
+    "best_label": "oidio",
+    "confidence": 0.59375,
+    "margin": 0.19140625,
+    "scores": {
+      "bacteriana": 0.40234375,
+      "mildiu": 0.0,
+      "oidio": 0.59375,
+      "saludables": 0.0
+    },
+    "raw_scores": {
+      "bacteriana": -25,
+      "mildiu": -128,
+      "oidio": 24,
+      "saludables": -128
+    },
+    "inconclusive": true,
+    "diagnosis": "no_concluyente"
+  },
+  "comparacion": {
+    "same_class": true,
+    "raw_differences": {
+      "bacteriana": 36,
+      "mildiu": 0,
+      "oidio": 37,
+      "saludables": 0
+    },
+    "max_raw_difference": 37,
+    "input_exact": true,
+    "input_different_values": 0,
+    "input_max_difference": 0,
+    "input_mean_difference": 0.0,
+    "esp_input_fnv1a": "d8bd0735",
+    "laptop_input_fnv1a": "d8bd0735",
+    "firmware_input_fnv1a": "d8bd0735",
+    "firmware_hash_matches_download": true
+  },
+  "calidad": {
+    "brightness": 124.38408660888672,
+    "contrast": 53.5820426940918,
+    "sharpness": 925.994873046875,
+    "shadows": 0.5003873966942148,
+    "overexposed": 0.290547520661157,
+    "light_status": "adecuada",
+    "focus_status": "buena",
+    "valid": true,
+    "quality_score": 98.28120359940962,
+    "reasons": [],
+    "recommendations": []
+  },
+  "roi": {
+    "enabled": true,
+    "x": 32,
+    "y": 40,
+    "width": 176,
+    "height": 176
+  },
+  "dispositivo": {
+    "device": "ESP32-S3-EYE",
+    "firmware": "grape-ai-wifi-1.2.0-roi",
+    "model_size_bytes": 2743600,
+    "settings": {
+      "auto_inference": true,
+      "inference_interval_ms": 4000,
+      "preview_fps": 10,
+      "jpeg_quality": 65,
+      "light_enabled": false,
+      "light_brightness": 45,
+      "roi": {
+        "enabled": true,
+        "x": 32,
+        "y": 40,
+        "width": 176,
+        "height": 176
+      }
+    },
+    "sensor": {
+      "camera_format": "RGB565-LE",
+      "width": 240,
+      "height": 240,
+      "xclk_hz": 20000000,
+      "controls": {
+        "brightness": {
+          "supported": false
+        },
+        "contrast": {
+          "supported": false
+        },
+        "saturation": {
+          "supported": false
+        },
+        "auto_white_balance": {
+          "supported": false
+        },
+        "autogain": {
+          "supported": false
+        },
+        "gain": {
+          "supported": false
+        },
+        "exposure_auto": {
+          "supported": false
+        },
+        "exposure_absolute": {
+          "supported": false
+        }
+      },
+      "available_controls": 0
+    }
+  },
+  "model_sha256": "a442e16bafce5f98eb3909dc82455508e5821474b92633d75501591b0b6bd77c"
+}

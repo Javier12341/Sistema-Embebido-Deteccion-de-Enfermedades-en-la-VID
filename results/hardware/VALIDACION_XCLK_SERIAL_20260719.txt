@@ -1,0 +1,36 @@
+ESP32-S3-EYE firmware validation
+Date: 2026-07-19
+Port: COM9
+
+App version: 1.1.1
+Camera sensor: OV2640
+Sensor PID: 0x26
+XCLK configured by project module: 20000000 Hz
+Capture format: RGB565
+Capture dimensions: 240x240
+XCLK mismatch warning present: no
+
+Observed automatic inference frames:
+- t=7397 ms, frame=47, inference=1944 ms
+- t=13514 ms, frame=194, inference=1942 ms
+- t=19631 ms, frame=341, inference=1942 ms
+
+Measured capture cadence:
+(341 - 47) / ((19631 - 7397) / 1000) = 24.03 fps
+
+Boot result:
+- Camera initialized
+- Video stream initialized
+- TFLite Micro initialized
+- SoftAP and HTTP API initialized
+- No reset or abort observed
+
+Final continuous test:
+- Duration: 62 seconds
+- Automatic inferences: 10
+- Capture cadence: 23.88 fps
+- Inference latency: min 1943 ms, max 1946 ms, mean 1944.5 ms
+- Error logs: 0
+- Panics: 0
+- Aborts: 0
+- Resets after initial controlled boot: 0

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-29",
+  "labels_5class": [
+    "bacteriana",
+    "mildiu",
+    "oidio",
+    "saludables",
+    "no_hoja"
+  ],
+  "models": [
+    {
+      "model_id": "legacy_v1",
+      "display_name": "Legacy 4 clases",
+      "version": "1.0.0",
+      "status": "published",
+      "architecture": "MobileNetV2",
+      "backend": "tflite",
+      "target": "parity_esp32",
+      "domain": "dataset_original",
+      "path": "models/grape_leaf_mobilenetv2_int8.tflite",
+      "sha256": "A442E16BAFCE5F98EB3909DC82455508E5821474B92633D75501591B0B6BD77C",
+      "input_shape": [160, 160, 3],
+      "input_dtype": "int8",
+      "quantization": "full_int8",
+      "preprocessing": "embedded_0_255",
+      "labels": ["bacteriana", "mildiu", "oidio", "saludables"],
+      "dataset_id": "legacy_clean_v1",
+      "metrics": {
+        "test_accuracy": 0.9723,
+        "test_macro_f1": 0.9544,
+        "scope": "historical_4class"
+      }
+    },
+    {
+      "model_id": "multicam_eye_v1",
+      "display_name": "EYE compacto V1",
+      "version": "1.0.0",
+      "status": "published",
+      "architecture": "MobileNetV2 alpha 0.35",
+      "backend": "tflite",
+      "target": "esp32_s3_eye",
+      "domain": "balanced_multidomain",
+      "path": "models/releases/multicam_eye_v1/model_int8.tflite",
+      "sha256": "E5CDD80A74B8EF7153A1F00C2BB1173AD09E643437DAB1DDCF2694ADBA9D1584",
+      "input_shape": [128, 128, 3],
+      "input_dtype": "int8",
+      "quantization": "full_int8",
+      "preprocessing": "embedded_0_255",
+      "labels": ["bacteriana", "mildiu", "oidio", "saludables", "no_hoja"],
+      "dataset_id": "multicamera_master_v1",
+      "metrics": {
+        "validation_scope": "five_fold_grouped_cross_validation",
+        "combined_accuracy": 0.8042,
+        "combined_macro_f1": 0.7952,
+        "model_bytes": 649856
+      }
+    },
+    {
+      "model_id": "multicam_s3_v1",
+      "display_name": "Embebido multicámara V1",
+      "version": "1.0.0",
+      "status": "published",
+      "architecture": "MobileNetV2 alpha 0.75",
+      "backend": "tflite",
+      "target": "esp32_s3_n16r8",
+      "domain": "balanced_multidomain",
+      "path": "models/releases/multicam_s3_v1/model_int8.tflite",
+      "sha256": "4D03F8FA4FB5E382AB162DD294AC7D60986EB5AD6021CDAC3C1F05B7560DEBC3",
+      "input_shape": [160, 160, 3],
+      "input_dtype": "int8",
+      "quantization": "full_int8",
+      "preprocessing": "embedded_0_255",
+      "labels": ["bacteriana", "mildiu", "oidio", "saludables", "no_hoja"],
+      "dataset_id": "multicamera_master_v1",
+      "metrics": {
+        "validation_scope": "five_fold_grouped_cross_validation",
+        "combined_accuracy": 0.8715,
+        "combined_macro_f1": 0.8716984099592038,
+        "esp32_s3_eye_macro_f1": 0.7514507403560462,
+        "iphone_macro_f1": 0.6995818483356684,
+        "model_bytes": 1772432,
+        "tensor_arena_used_bytes": 909692,
+        "eye_inference_ms_observed": "1591-1607"
+      }
+    },
+    {
+      "model_id": "multicam_laptop_v1",
+      "display_name": "Laptop robusto V1",
+      "version": "1.0.0",
+      "status": "published",
+      "architecture": "EfficientNetV2-B0",
+      "backend": "keras",
+      "target": "laptop",
+      "domain": "balanced_multidomain",
+      "path": "models/releases/multicam_laptop_v1/model.keras",
+      "sha256": "AD62196BD19991CC9C8A37461186A9C0211505DE80CBFCA005334E0D20C24ABC",
+      "input_shape": [224, 224, 3],
+      "input_dtype": "float32",
+      "quantization": "none",
+      "preprocessing": "embedded_0_255",
+      "labels": ["bacteriana", "mildiu", "oidio", "saludables", "no_hoja"],
+      "dataset_id": "multicamera_master_v1",
+      "metrics": {
+        "validation_scope": "grouped_holdout_fold_0",
+        "combined_accuracy": 0.947098976109215,
+        "combined_macro_f1": 0.9469520731369471,
+        "legacy_macro_f1": 0.9523980253252825,
+        "esp32_s3_eye_macro_f1": 0.901799,
+        "iphone_macro_f1": 0.70458
+      }
+    }
+  ]
+}

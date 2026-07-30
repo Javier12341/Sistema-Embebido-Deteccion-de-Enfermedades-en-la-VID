@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+pillow>=10
+scikit-learn>=1.5
+tensorflow==2.21.0
+tensorflow-model-optimization==0.8.1
+tf-keras==2.21.0

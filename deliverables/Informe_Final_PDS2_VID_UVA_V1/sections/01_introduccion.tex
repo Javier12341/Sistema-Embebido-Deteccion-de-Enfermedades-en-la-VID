@@ -1,0 +1,66 @@
+\chapter{Introducción}
+\label{ch:introduccion}
+
+\section{Contexto}
+
+La inspección visual de una hoja es una de las primeras acciones para reconocer alteraciones en una planta. En la vid, cambios de color, manchas, necrosis y crecimiento superficial pueden estar asociados con problemas como mildiu, oídio o mancha bacteriana. El diagnóstico definitivo corresponde a personal agronómico y puede requerir información adicional; sin embargo, un clasificador de imágenes puede actuar como herramienta de tamizaje, orientar una revisión y documentar muestras de manera uniforme.
+
+El problema tecnológico consiste en trasladar una tarea que normalmente se ejecuta en una computadora hacia un dispositivo pequeño, portátil y de bajo consumo. Para ello se debe resolver una cadena completa: adquirir una imagen, controlar su encuadre, transformar el formato de la cámara, seleccionar una región útil, ajustar la resolución, ejecutar una red neuronal y presentar un resultado interpretable. Cada etapa modifica o condiciona la información que recibe el modelo.
+
+Este trabajo se desarrolla en el marco del curso de Procesamiento Digital de Señales 2. Por tanto, no se limita a entrenar una red neuronal. Integra representación digital de color, transformaciones geométricas, análisis de histogramas, filtrado espacial, convolución, cuantización, segmentación conceptual de la región de interés y evaluación estadística. La red convolucional puede entenderse como una extensión aprendida del filtrado: sus núcleos no son seleccionados manualmente, sino ajustados mediante optimización a partir de ejemplos.
+
+\section{Planteamiento del problema}
+
+Las imágenes públicas de enfermedades vegetales suelen capturarse con fondos, cámaras e iluminaciones relativamente controladas. Una cámara embebida introduce otro dominio: menor profundidad de color, respuesta espectral diferente, enfoque fijo, exposición automática, compresión de vista previa y variaciones producidas por el recinto de adquisición. Incluso una red con alta exactitud en la base original puede fallar al observar una hoja real con otro sensor.
+
+Este fenómeno se denomina \emph{cambio de dominio}. Mohanty \emph{et al.} reportaron \(99{,}35\,\%\) de exactitud en imágenes controladas de enfermedades vegetales, pero solo \(31{,}4\,\%\) al probar con imágenes externas confiables obtenidas en línea \cite{mohanty2016plant}. La diferencia ilustra que una métrica interna alta no garantiza desempeño de campo.
+
+En consecuencia, la pregunta central es:
+
+\begin{quote}
+\itshape
+¿Cómo diseñar y verificar un sistema de procesamiento digital de imágenes capaz de clasificar enfermedades de hojas de vid en una computadora y en plataformas ESP32-S3, considerando las limitaciones de memoria, tiempo de inferencia, color y variabilidad de adquisición?
+\end{quote}
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar un sistema multicámara de procesamiento digital de imágenes e inteligencia artificial para clasificar hojas de vid como bacterianas, con mildiu, con oídio, saludables o capturas sin hoja, con versiones ejecutables en computadora, ESP32-S3-EYE y ESP32-S3 N16R8.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+  \item Construir una base de datos unificada, trazable y dividida por grupos de origen, integrando una sección pública y una sección de adquisición propia.
+  \item Implementar preprocesamiento reproducible: conversión de color, selección real de región de interés, redimensionamiento y cuantización.
+  \item Entrenar y evaluar arquitecturas acordes con los recursos de cada plataforma.
+  \item Integrar el clasificador en ESP-IDF mediante TensorFlow Lite Micro y verificar su consumo de memoria, tamaño y latencia.
+  \item Desarrollar interfaces para computadora y teléfono que permitan capturar, analizar, comparar y registrar imágenes.
+  \item Evaluar el desempeño con exactitud, precisión, recall, macro F1, matrices de confusión y métricas separadas por dominio de cámara.
+\end{enumerate}
+
+\section{Alcance}
+
+La solución realiza \textbf{clasificación de una imagen completa o de una región cuadrada}; no localiza múltiples lesiones ni reemplaza una evaluación fitopatológica. Las etiquetas representan categorías operativas de la base. En particular, el término ``bacteriana'' agrupa las imágenes catalogadas como \emph{Bacterial Rot} o mancha bacteriana en las fuentes empleadas; no determina por sí mismo el agente causal.
+
+Las imágenes impresas se utilizaron durante el desarrollo para verificar el flujo de cámara, color e inferencia. La evaluación más representativa se construyó posteriormente con hojas reales clasificadas previamente y capturadas en un ambiente controlado. La base disponible contiene un número importante de imágenes, pero el número de plantas y hojas físicas independientes sigue siendo menor que el deseable para una conclusión agronómica general.
+
+\section{Contribuciones}
+
+\begin{itemize}
+  \item Una base de datos única de \num{2937} imágenes con procedencia, clase, cámara y agrupación de espécimen.
+  \item Un catálogo de modelos que conserva la versión anterior y añade versiones de cinco clases para tres niveles de cómputo.
+  \item Un firmware de cámara e inferencia para ESP32-S3-EYE con ROI real, transmisión MJPEG y registro sincronizado por identificador de fotograma.
+  \item Un firmware autónomo para ESP32-S3 N16R8 que recibe fotografías de un iPhone por una página web local y ejecuta la inferencia dentro del microcontrolador.
+  \item Una aplicación PySide6 que permite diagnóstico local, diagnóstico embebido, paridad, control de captura e historial.
+  \item Una metodología de evaluación agrupada que evita que diferentes vistas de la misma hoja aparezcan simultáneamente en entrenamiento y validación.
+\end{itemize}
+
+\begin{warningbox}[Interpretación responsable]
+El resultado es un apoyo automatizado a la inspección. Una confianza alta expresa la preferencia del modelo entre las clases aprendidas; no equivale a certeza clínica o agronómica. El sistema debe utilizarse junto con observación de síntomas, procedencia de la muestra y, cuando corresponda, confirmación de un especialista.
+\end{warningbox}
+
+\section{Organización del informe}
+
+El \cref{ch:fundamentos} presenta los fundamentos de enfermedades, imágenes digitales y redes convolucionales. Los \cref{ch:hardware,ch:arquitectura} describen el hardware y la arquitectura. Los \cref{ch:datos,ch:procesamiento} documentan la base y el preprocesamiento. Los \cref{ch:modelos,ch:entrenamiento} explican los modelos y su entrenamiento. El \cref{ch:implementacion} desarrolla la integración, y los \cref{ch:resultados,ch:discusion} presentan resultados y análisis. Finalmente, se establecen conclusiones y procedimientos de reproducibilidad.
+

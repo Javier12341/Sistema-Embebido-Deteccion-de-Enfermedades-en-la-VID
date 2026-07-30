@@ -1,0 +1,8 @@
+dependencies:
+  espressif/cjson:
+    version: "^1.7.19"
+  esp32_s3_eye:
+    version: '*'
+  espressif/esp-tflite-micro:
+    version: '^1.3.7'
+description: Grape leaf disease inference demo for ESP32-S3-EYE

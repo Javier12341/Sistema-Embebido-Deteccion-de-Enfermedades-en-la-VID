@@ -1,0 +1,11 @@
+{
+  "method": "difference hash 64-bit",
+  "hamming_threshold": 2,
+  "cross_split_candidate_pairs": 154,
+  "affected_unique_images": 300,
+  "candidate_pairs_by_class": {
+    "oidio": 5,
+    "saludables": 149
+  },
+  "interpretation": "Son candidatos para revision, no duplicados confirmados automaticamente."
+}

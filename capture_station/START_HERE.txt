@@ -1,0 +1,25 @@
+VID CAPTURE STATION
+===================
+
+1. Ejecute install.bat una sola vez con acceso a Internet.
+   En la computadora principal puede usar run_with_vid_env.bat.
+2. Conecte la laptop a la red Wi-Fi VID-ESP32-EYE.
+3. Ejecute run.bat.
+4. Confirme el estado CONECTADO y que aparezca el video.
+5. Registre operador, sesion, ambiente, planta y especimen.
+6. Centre la hoja en la vista ROI ampliado.
+7. Pulse Capturar frame.
+8. Revise la calidad y pulse Guardar registro.
+
+Los recortes para entrenamiento quedan en:
+
+data\captures\images\roi
+
+El CSV principal queda en:
+
+data\captures\captures.csv
+
+No necesita TensorFlow ni el modelo de inteligencia artificial.
+
+IMPORTANTE: flash_firmware.bat es solo para una ESP32-S3-EYE.
+No lo ejecute sobre el ESP32-S3 generico conectado como COM13.

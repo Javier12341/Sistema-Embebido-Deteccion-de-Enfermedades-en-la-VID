@@ -1,0 +1,24 @@
+{
+  "image_size": 160,
+  "batch_size": 16,
+  "initial_epochs": 25,
+  "fine_tune_epochs": 15,
+  "learning_rate_initial": 0.001,
+  "learning_rate_fine_tune": 0.0001,
+  "dropout": 0.25,
+  "fine_tune_from_layer": 100,
+  "random_seed": 42,
+  "model_name": "mobilenetv2_vid",
+  "labels": [
+    "bacteriana",
+    "mildiu",
+    "oidio",
+    "saludables"
+  ],
+  "notes": [
+    "Usar 160x160 para mantener compatibilidad con una futura version embebida.",
+    "Usar class_weight porque el dataset esta desbalanceado.",
+    "No usar aumentacion en validacion ni en prueba.",
+    "El conjunto test no debe usarse para ajustar hiperparametros."
+  ]
+}

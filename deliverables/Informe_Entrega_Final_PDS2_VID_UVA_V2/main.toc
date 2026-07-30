@@ -1,0 +1,40 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Resumen}{\es@scroman {i}}{Doc-Start}%
+\contentsline {section}{\numberline {1}Motivación y relevancia}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Problemas y motivación de la investigación}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Principales contribuciones}{1}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Revisión de literatura}{2}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Descripción del software}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Arquitectura global}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Componentes del software}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Construcción y trazabilidad del dataset}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Cadena de procesamiento digital de imágenes}{7}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Modelos de inteligencia artificial}{7}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Aplicación de computadora}{9}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Interfaz web móvil}{9}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Funcionalidades principales}{10}{subsection.2.8}%
+\contentsline {subsection}{\numberline {2.9}Metodología propuesta}{10}{subsection.2.9}%
+\contentsline {subsection}{\numberline {2.10}Entorno de desarrollo y versiones}{12}{subsection.2.10}%
+\contentsline {section}{\numberline {3}Pruebas del software}{13}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Prueba de integridad y separación agrupada}{13}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Prueba de inferencia embebida en ESP32-S3-EYE}{13}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Prueba de aplicación de escritorio y trazabilidad}{13}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Prueba del flujo iPhone-ESP32-S3}{14}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Prueba de estabilidad continua}{14}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Resultados y discusiones}{14}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Resultados globales de clasificación}{14}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Desempeño por clase}{16}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Modelo robusto de computadora}{17}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Efecto de la cuantización}{18}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Recursos computacionales y latencia}{18}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Influencia de la iluminación y el color}{19}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Región de interés y clase no hoja}{19}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Generalización, dominio y cantidad de muestras}{19}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}Verificación funcional del software}{20}{subsection.4.9}%
+\contentsline {subsection}{\numberline {4.10}Comparación por plataforma y escenario de uso}{20}{subsection.4.10}%
+\contentsline {subsection}{\numberline {4.11}Confianza, margen y calibración}{21}{subsection.4.11}%
+\contentsline {subsection}{\numberline {4.12}Tamaño de entrada y conservación de información}{22}{subsection.4.12}%
+\contentsline {subsection}{\numberline {4.13}Reproducibilidad, mantenimiento e impacto del software}{22}{subsection.4.13}%
+\contentsline {subsection}{\numberline {4.14}Limitaciones y mejoras prioritarias}{23}{subsection.4.14}%
+\contentsline {section}{\numberline {5}Conclusiones}{23}{section.5}%
+\contentsline {section}{Referencias bibliográficas}{25}{Item.19}%

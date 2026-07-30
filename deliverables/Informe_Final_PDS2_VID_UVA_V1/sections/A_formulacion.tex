@@ -1,0 +1,69 @@
+\chapter{Formulación matemática complementaria}
+\label{app:formulacion}
+
+\section{Matriz de confusión}
+
+Para \(K\) clases, \(C_{ij}\) cuenta muestras de clase real \(i\) predichas como \(j\). Para la clase \(i\):
+\begin{align}
+VP_i &= C_{ii},\\
+FN_i &= \sum_{j\neq i}C_{ij},\\
+FP_i &= \sum_{j\neq i}C_{ji},\\
+VN_i &= \sum_{a\neq i}\sum_{b\neq i}C_{ab}.
+\end{align}
+
+La exactitud es
+\begin{equation}
+\operatorname{Acc}=\frac{\sum_iC_{ii}}{\sum_i\sum_j C_{ij}}.
+\end{equation}
+
+\section{Macro F1}
+
+\begin{equation}
+F1_{\mathrm{macro}}=\frac{1}{K}\sum_{i=1}^{K}
+2\frac{P_iR_i}{P_i+R_i}.
+\end{equation}
+Si una clase no tiene predicciones, se define su precisión de acuerdo con la convención de evaluación y se registra la advertencia. Macro F1 da igual importancia a bacteriana y mildiu aunque sus conteos sean diferentes.
+
+\section{Calibración}
+
+Se divide el intervalo de confianza en \(M\) bins \(B_m\). El ECE es
+\begin{equation}
+\operatorname{ECE}=\sum_{m=1}^{M}\frac{|B_m|}{n}
+\left|\operatorname{acc}(B_m)-\operatorname{conf}(B_m)\right|.
+\end{equation}
+Una red puede tener alta exactitud y mala calibración. El umbral de no concluyente depende de confianza, por lo que la calibración es relevante.
+
+\section{Complejidad de convolución}
+
+Para una convolución estándar con kernel \(D_k\times D_k\), \(M\) canales de entrada, \(N\) de salida y mapa \(D_f\times D_f\):
+\begin{equation}
+\operatorname{MAC}_{\mathrm{std}}=D_k^2MND_f^2.
+\end{equation}
+En una separable:
+\begin{equation}
+\operatorname{MAC}_{\mathrm{sep}}=D_k^2MD_f^2+MND_f^2.
+\end{equation}
+La razón aproximada es
+\begin{equation}
+\frac{\operatorname{MAC}_{\mathrm{sep}}}{\operatorname{MAC}_{\mathrm{std}}}
+=\frac{1}{N}+\frac{1}{D_k^2}.
+\end{equation}
+Esta reducción sustenta MobileNetV2 en hardware embebido.
+
+\section{Interpolación y muestreo}
+
+Al reducir resolución, frecuencias espaciales por encima del nuevo límite de Nyquist pueden producir aliasing. La interpolación bilineal introduce un suavizado moderado, pero una reducción fuerte puede eliminar lesiones pequeñas. El tamaño de entrada debe elegirse con evaluación, no solo por disponibilidad de memoria.
+
+\section{Cuantización afín}
+
+La representación de un valor real \(r\) es
+\begin{equation}
+r\approx s(q-z).
+\end{equation}
+Para una multiplicación-acumulación:
+\begin{equation}
+\sum_n r_{x,n}r_{w,n}
+\approx s_xs_w\sum_n(q_{x,n}-z_x)(q_{w,n}-z_w).
+\end{equation}
+El acumulador suele utilizar más bits para evitar desbordamiento; después se requantiza al rango de la siguiente activación.
+

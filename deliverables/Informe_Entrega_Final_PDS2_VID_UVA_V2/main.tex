@@ -1,0 +1,140 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{left=2.54cm,right=2.54cm,top=2.3cm,bottom=2.05cm}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{url}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  giveninits=true,
+  maxbibnames=99,
+  doi=true,
+  url=true
+]{biblatex}
+\addbibresource{references.bib}
+
+\definecolor{vidgreen}{HTML}{173F31}
+\definecolor{vidgray}{HTML}{4F5D56}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\setlist{itemsep=0.25em,topsep=0.45em}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\graphicspath{{figures/}}
+
+\titleformat{\section}
+  {\Large\bfseries\color{vidgreen}}
+  {\thesection.}{0.55em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{vidgreen}}
+  {\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{vidgray}}
+  {\thesubsubsection}{0.55em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Procesamiento Digital de Señales 2}
+\fancyhead[R]{\small VID-UVA}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+  pdftitle={Sistema embebido multicámara para la detección de enfermedades en hojas de vid},
+  pdfauthor={Grupo VID-UVA},
+  pdfsubject={Procesamiento Digital de Señales 2},
+  pdfkeywords={vid, ESP32-S3, TinyML, procesamiento digital de imágenes}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries Universidad Nacional de Piura\par}
+\vspace{0.35cm}
+{\large Facultad de Ciencias\par}
+\vspace{0.15cm}
+{\large Escuela Profesional de Ingeniería Electrónica y Telecomunicaciones\par}
+
+\vspace{2.0cm}
+
+{\LARGE\bfseries\color{vidgreen}
+Sistema embebido multicámara para la detección de enfermedades en hojas de vid mediante procesamiento digital de imágenes e inteligencia artificial\par}
+
+\vspace{0.8cm}
+{\Large Informe de trabajo final\par}
+\vspace{0.25cm}
+{\large Curso: Procesamiento Digital de Señales 2\par}
+
+\vfill
+
+\begin{minipage}{0.78\textwidth}
+\textbf{Integrantes:}\par
+\vspace{0.25cm}
+Camino Marchand, Javier Alejandro\par
+Crisanto Checa, Justy Jair\par
+Iman Castillo, Meyker Yashuo\par
+Lozada Nima, Swala Cassandra\par
+Macalupu Silva, Deyvi Daniel\par
+Robles, Fabrizio Matheus\par
+Vazques Tafur, Joyser Amable\par
+Villalobos Diaz, Alfredo\par
+
+\vspace{0.55cm}
+\textbf{Docente:} Mg. Ing. Yonatan Roosebelt Carmen Aguirre\par
+\end{minipage}
+
+\vfill
+{\large Piura, Perú\par}
+{\large Julio de 2026\par}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{sections/00_resumen}
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\input{sections/01_motivacion}
+\input{sections/02_descripcion}
+\input{sections/03_pruebas}
+\input{sections/04_resultados}
+\input{sections/05_conclusiones}
+
+\clearpage
+\printbibliography[heading=bibintoc,title={Referencias bibliográficas}]
+
+\end{document}

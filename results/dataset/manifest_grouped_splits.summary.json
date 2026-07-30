@@ -1,0 +1,32 @@
+{
+  "method": "difference hash 64-bit + union-find",
+  "hamming_threshold": 2,
+  "seed": 42,
+  "images": 2393,
+  "visual_groups": 2074,
+  "groups_with_multiple_images": 307,
+  "largest_group": 4,
+  "split_counts": {
+    "train": {
+      "bacteriana": 70,
+      "mildiu": 676,
+      "oidio": 280,
+      "saludables": 649
+    },
+    "val": {
+      "bacteriana": 15,
+      "mildiu": 145,
+      "oidio": 60,
+      "saludables": 139
+    },
+    "test": {
+      "bacteriana": 15,
+      "mildiu": 145,
+      "oidio": 60,
+      "saludables": 139
+    }
+  },
+  "group_leakage": 0,
+  "materialized": true,
+  "output_dir": "C:\\VID_AI\\data\\grouped_splits"
+}

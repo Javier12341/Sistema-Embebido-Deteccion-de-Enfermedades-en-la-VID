@@ -1,0 +1,35 @@
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\small
+
+Este informe presenta el diseño, implementación y validación de un sistema multicámara para clasificar enfermedades en hojas de vid en condiciones de uso local en Piura. La solución integra procesamiento digital de imágenes, redes neuronales convolucionales y computación embebida sobre ESP32-S3. Reconoce mancha bacteriana, mildiu, oídio, hojas saludables y capturas sin hoja; esta quinta clase evita forzar un diagnóstico cuando no existe una muestra válida.
+
+La base de datos se define como un único conjunto documental con dos secciones de procedencia: imágenes públicas de Internet y capturas propias obtenidas con la cámara OV2640 de la ESP32-S3-EYE y un iPhone 13. El manifiesto maestro contiene \num{2937} imágenes utilizables en \num{2138} grupos de origen: \num{2393} imágenes públicas y \num{544} propias. La separación de entrenamiento y evaluación se realiza por hoja o imagen de origen, manteniendo las vistas relacionadas de un espécimen en una sola partición.
+
+Se obtuvieron tres versiones verificables: MobileNetV2 \(\alpha=0{,}35\), \(128\times128\) e int8 para ESP32-S3-EYE; MobileNetV2 \(\alpha=0{,}75\), \(160\times160\) e int8 como versión embebida de mayor capacidad; y EfficientNetV2-B0, \(224\times224\) y float32 para computadora. El modelo embebido seleccionado alcanzó \(87{,}15\,\%\) de exactitud y \(87{,}17\,\%\) de macro F1 mediante validación cruzada agrupada de cinco particiones. El modelo de computadora obtuvo \(94{,}71\,\%\) y \(94{,}70\,\%\), respectivamente, en validación agrupada. En la ESP32-S3-EYE se observó una arena de tensores cercana a \SI{910}{\kilo\byte} y una inferencia de aproximadamente \SI{1.6}{\second}.
+
+El sistema incorpora interfaz PySide6, vista previa por Wi-Fi, región de interés real, registro trazable de capturas y una interfaz web autónoma para el flujo iPhone--ESP32-S3. Los resultados confirman la factibilidad de la clasificación visual en hardware de bajo consumo. Las versiones son funcionales y verificables, y pueden mejorar al ampliar la diversidad de hojas reales, cámaras e iluminación.
+
+\begin{keybox}[Resultado central]
+\centering
+\begin{tabularx}{0.94\textwidth}{>{\bfseries\color{viddark}}L{3.7cm}Y}
+Base unificada & \num{2937} imágenes, \num{2138} grupos de origen y tres dominios de cámara.\\
+Plataformas & ESP32-S3-EYE, ESP32-S3 N16R8 y computadora.\\
+Clases nuevas & Bacteriana, mildiu, oídio, saludables y no hoja.\\
+Mejor resultado embebido & Macro F1 \(=87{,}17\,\%\), int8, validación cruzada agrupada.\\
+Mejor resultado en laptop & Macro F1 \(=94{,}70\,\%\), float32, validación agrupada.\\
+\end{tabularx}
+\end{keybox}
+
+\noindent\textbf{Palabras clave:} procesamiento digital de imágenes, vid, ESP32-S3, TinyML, MobileNetV2, EfficientNetV2, cuantización int8, clasificación multicámara.
+
+\normalsize
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This report presents the design, implementation, and validation of a multi-camera grapevine leaf disease classification system intended for local use in Piura, Peru. The solution combines digital image processing, convolutional neural networks, and embedded computing on ESP32-S3 platforms. A unified database comprises public Internet images and self-acquired samples captured with an ESP32-S3-EYE OV2640 camera and an iPhone 13. Its master manifest contains \num{2937} usable images grouped into \num{2138} source groups.
+
+Three verifiable inference versions were produced: a compact MobileNetV2 \(0.35\) model for the ESP32-S3-EYE, a MobileNetV2 \(0.75\) int8 model for embedded deployment, and an EfficientNetV2-B0 float32 model for laptop inference. The selected embedded model achieved \(87.15\,\%\) accuracy and \(87.17\,\%\) macro F1 under five-fold grouped cross-validation. The laptop model achieved \(94.71\,\%\) accuracy and \(94.70\,\%\) macro F1 on a grouped validation fold. A real region of interest, Wi-Fi preview, traceable capture storage, and a standalone iPhone web interface complete the acquisition and inference workflow.
+
+\noindent\textbf{Keywords:} digital image processing, grapevine, ESP32-S3, TinyML, MobileNetV2, EfficientNetV2, int8 quantization, multi-camera classification.

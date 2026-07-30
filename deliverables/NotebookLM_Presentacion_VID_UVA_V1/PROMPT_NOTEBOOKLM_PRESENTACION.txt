@@ -1,0 +1,31 @@
+GENERA AHORA, DIRECTAMENTE EN STUDIO, UNA PRESENTACION COMPLETA DE 28 DIAPOSITIVAS. No respondas con un esquema ni expliques lo que haras: crea el artefacto listo para exponer. Usa "Diapositivas del presentador", español, formato 16:9 y duracion de 18 a 22 minutos.
+
+PROYECTO
+"Sistema embebido multicamara para la deteccion de enfermedades en hojas de vid mediante procesamiento digital de imagenes e inteligencia artificial". Trabajo final de Procesamiento Digital de Señales 2, Universidad Nacional de Piura. Usa en la portada los datos institucionales, docente e integrantes del informe y los logos proporcionados.
+
+FUENTES Y RIGOR
+Toma el informe como fuente principal, "02_DATOS_CLAVE_VERIFICADOS" para cifras y "03_GUION_DE_28_DIAPOSITIVAS" para el orden. No inventes datos ni cambies clases, hardware o resultados. Habla de UNA base de datos unificada, formada por imagenes publicas y capturas propias multicamara. Presenta los modelos como versiones funcionales y verificables, mejorables con mas hojas reales. No menciones asistentes ni plataformas generativas.
+
+MENSAJE CENTRAL
+Demuestra una cadena completa de PDS2:
+captura -> color -> ROI -> redimensionamiento -> cuantizacion -> inferencia -> decision -> registro.
+Relaciona el proyecto con representacion digital, transformaciones geometricas, histogramas, color, filtros, convolucion, segmentacion, morfologia y procesamiento embebido.
+
+ORDEN OBLIGATORIO, UNA DIAPOSITIVA POR PUNTO
+1 portada; 2 problema en hojas de vid de Piura; 3 aporte de PDS2; 4 objetivo, cinco clases y alcance; 5 arquitectura multicamara; 6 ESP32-S3-EYE; 7 ESP32-S3 N16R8 + iPhone; 8 ambiente y adquisicion; 9 base unificada; 10 composicion por clase y dominio; 11 auditoria y division agrupada; 12 cadena PDS; 13 RGB565 frente a int8; 14 ROI y resize; 15 iluminacion, histograma y color; 16 aumentacion; 17 modelos segun plataforma; 18 Legacy V1; 19 modelo EYE; 20 modelo ESP32-S3; 21 modelo laptop; 22 metricas y matrices; 23 comparacion global; 24 recall y confusiones; 25 memoria y latencia; 26 interfaces; 27 demostracion y uso responsable; 28 conclusiones y siguiente avance.
+
+DATOS ESENCIALES
+- Base: 2937 imagenes, 2138 grupos; 2393 publicas y 544 propias (282 EYE, 262 iPhone).
+- Clases: bacteriana, mildiu, oidio, saludables y no hoja.
+- EYE: MobileNetV2 alpha 0.35, 128x128 int8; accuracy 80.42%, macro F1 79.52%; 1.59-1.61 s y arena aproximada de 910 kB.
+- ESP32-S3: MobileNetV2 alpha 0.75, 160x160 int8; accuracy 87.15%, macro F1 87.17%.
+- Laptop: EfficientNetV2-B0, 224x224 float32; accuracy 94.71%, macro F1 94.70%; aproximadamente 48 ms.
+- Legacy V1: resultado historico de cuatro clases; accuracy 97.23%, macro F1 95.44%. No compararlo como si usara el mismo protocolo.
+
+DISEÑO
+Crea una presentacion cientifica botanica moderna y sobria. Fondo blanco o verde muy claro, estructura #123B2C y acento #23845E. Usa las fotografias, graficas, matrices, diagramas, interfaces y logos suministrados; no inventes imagenes genericas de IA. Alterna composiciones: fotografia amplia, diagrama, comparacion, grafica y matriz. Evita morado dominante, degradados intensos, dashboards comerciales, tarjetas repetidas y parrafos largos. Maximo aproximado de 40 palabras visibles por diapositiva. Titulos informativos, una idea central y un recurso visual dominante. No deformes logos ni graficas.
+
+RESULTADOS Y CIERRE
+Usa macro F1 y recall para explicar el desbalance. Señala que no hoja rechaza capturas invalidas, que iluminacion y dominio afectan la generalizacion y que mas vistas no equivalen a mas hojas biologicas. Explica limitaciones como mejoras medibles, sin ocultarlas ni convertirlas en fracaso. Cierra con tres ideas: integracion PDS2-CNN-embebidos; versiones funcionales para EYE, S3 y laptop; y necesidad de mas especimenes reales diversos.
+
+GENERA LA PRESENTACION AHORA EN STUDIO. NO DEVUELVAS UN ESQUEMA TEXTUAL.

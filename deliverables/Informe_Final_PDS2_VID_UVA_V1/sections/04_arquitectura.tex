@@ -1,0 +1,108 @@
+\chapter{Arquitectura del sistema}
+\label{ch:arquitectura}
+
+\section{Visión general}
+
+La solución se organiza en adquisición, preprocesamiento, inferencia, presentación y registro. La misma definición de clases se conserva en las plataformas nuevas, pero la resolución y arquitectura se adaptan al presupuesto de cómputo.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+node distance=7mm and 8mm,
+block/.style={draw=vidborder,fill=white,rounded corners=2pt,minimum height=10mm,
+  text width=29mm,align=center,font=\small},
+source/.style={block,fill=vidsoft},
+model/.style={block,fill=vidgreen!10,draw=vidgreen},
+arrow/.style={-{Latex[length=2mm]},thick,draw=vidgreen}
+]
+\node[source] (eye) {OV2640\\ESP32-S3-EYE};
+\node[source,below=of eye] (phone) {iPhone 13\\cámara/fototeca};
+\node[source,below=of phone] (local) {Imagen local\\computadora};
+\node[block,right=of eye,yshift=-10mm] (prep) {ROI, RGB, resize\\y cuantización};
+\node[model,right=of prep,yshift=8mm] (tiny) {MobileNetV2\\int8};
+\node[model,right=of prep,yshift=-8mm] (robust) {EfficientNetV2\\float32};
+\node[block,right=of tiny,yshift=-8mm] (out) {Softmax, umbral\\y diagnóstico};
+\node[block,right=of out] (ui) {Interfaz, historial\\y evidencia};
+\draw[arrow] (eye) -- (prep);
+\draw[arrow] (phone) -| (prep);
+\draw[arrow] (local) -| (prep);
+\draw[arrow] (prep) -- (tiny);
+\draw[arrow] (prep) -- (robust);
+\draw[arrow] (tiny) -- (out);
+\draw[arrow] (robust) -- (out);
+\draw[arrow] (out) -- (ui);
+\end{tikzpicture}%
+}
+\caption{Arquitectura lógica multicámara.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Flujo en ESP32-S3-EYE}
+
+La cámara produce fotogramas RGB565 de \(240\times240\). Una región de interés selecciona el área donde se coloca la hoja. El fotograma completo sirve para la vista previa; la ROI exacta se redimensiona y se entrega al modelo. La separación evita que LEDs, paredes de la caja o elementos externos entren a la inferencia.
+
+Las tareas principales son:
+\begin{enumerate}
+  \item \textbf{Captura:} actualiza el último fotograma válido.
+  \item \textbf{Vista previa:} convierte o codifica una copia a JPEG y la transmite.
+  \item \textbf{Inferencia:} toma un fotograma estable, aplica ROI y ejecuta TFLite Micro.
+  \item \textbf{Servidor HTTP:} expone estado, configuración, predicción y datos de imagen.
+\end{enumerate}
+
+La inferencia se ejecuta periódicamente o bajo demanda. Un identificador \texttt{frame\_id} enlaza el resultado con la imagen analizada. Esto es fundamental: comparar una predicción con un fotograma posterior produciría una falsa discrepancia.
+
+\section{Flujo iPhone--ESP32-S3}
+
+El ESP32-S3 N16R8 crea una red SoftAP y aloja una página web. El teléfono se conecta directamente, abre \(192.168.4.1\), toma o selecciona una fotografía y prepara el recorte. El flujo no requiere Internet:
+
+\begin{equation*}
+\text{iPhone}\rightarrow\text{RGB }160\times160
+\rightarrow\text{HTTP POST}\rightarrow\text{ESP32-S3}
+\rightarrow\text{TFLM}\rightarrow\text{JSON}.
+\end{equation*}
+
+La página incluye HTML, CSS, JavaScript e iconos dentro del firmware. La decisión se calcula en el microcontrolador. Esta arquitectura permite sustituir el teléfono por otro cliente compatible sin cambiar el modelo.
+
+\section{Flujo en computadora}
+
+La aplicación de computadora ofrece tres modos:
+\begin{itemize}
+  \item \textbf{ESP32 en vivo:} vista MJPEG, control de ROI, análisis, paridad y registro.
+  \item \textbf{Imagen local:} clasificación de archivos con el modelo seleccionado.
+  \item \textbf{Historial:} consulta de capturas, etiquetas y resultados.
+\end{itemize}
+
+El catálogo permite seleccionar \emph{Legacy 4 clases}, \emph{Modelo robusto multicámara} o \emph{Modelo de paridad ESP32}. El primero preserva compatibilidad; el segundo prioriza desempeño en la computadora; el tercero carga exactamente el TFLite int8 del firmware.
+
+\section{Comunicaciones}
+
+El modo SoftAP evita depender de un router. El controlador Wi-Fi del ESP32-S3 admite operación como punto de acceso \cite{espressif_wifi}, y el servidor HTTP de ESP-IDF permite registrar manejadores URI \cite{espressif_http}. Para la EYE se emplean servicios como:
+
+\begin{table}[H]
+\centering
+\caption{Servicios HTTP principales de la ESP32-S3-EYE.}
+\label{tab:endpoints}
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.8cm}L{1.7cm}Y@{}}
+\toprule
+\textbf{Ruta} & \textbf{Método} & \textbf{Función}\\
+\midrule
+\texttt{/api/v1/status} & GET & Estado, memoria, fotograma y metadatos del modelo.\\
+\texttt{/api/v1/stream.mjpeg} & GET & Vista previa continua.\\
+\texttt{/api/v1/infer} & POST & Solicitud de inferencia manual.\\
+\texttt{/api/v1/prediction} & GET & Probabilidades y diagnóstico vigente.\\
+{\footnotesize\ttfamily /api/v1/inference-frame.rgb565} & GET & Fotograma exacto usado por la IA.\\
+\texttt{/api/v1/settings} & {\footnotesize GET/POST} & ROI, intervalo, calidad y sensor.\\
+\texttt{/api/v1/light} & POST & Brillo de la pantalla usada como iluminación.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Trazabilidad}
+
+Cada captura guarda imagen completa, ROI, tensor int8 cuando está disponible y una fila de metadatos. El registro incluye clase real, origen, espécimen, cámara, versión de firmware, hash de modelo, probabilidades, calidad y latencia. La trazabilidad permite reconstruir qué entrada produjo cada decisión.
+
+\section{Seguridad operacional}
+
+Las redes locales se utilizan únicamente durante demostración y adquisición. Las contraseñas predeterminadas deben modificarse antes de una instalación permanente. El sistema no envía imágenes a servicios externos. Esta propiedad reduce dependencia de conectividad y evita transferir datos de campo a una nube.

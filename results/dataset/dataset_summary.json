@@ -1,0 +1,67 @@
+{
+  "original_dataset": "C:\\Users\\meyke\\OneDrive\\Documentos\\Universidad\\PDS 2\\Niphad Grape Leaf Disease Dataset (NGLD)\\Niphad Grape Leaf Disease Dataset (NGLD)\\Grapes Disease Dataset",
+  "clean_all_dir": "C:\\VID_AI\\data\\clean_all",
+  "split_dir": "C:\\VID_AI\\data\\splits",
+  "random_seed": 42,
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "label_order": [
+    "bacteriana",
+    "mildiu",
+    "oidio",
+    "saludables"
+  ],
+  "class_map": {
+    "Bacterial Rot": {
+      "label": "bacteriana",
+      "display_name": "Bacterial Rot / Mancha bacteriana",
+      "note": "Confirmado por el equipo como la clase de mancha bacteriana."
+    },
+    "Downey Mildew": {
+      "label": "mildiu",
+      "display_name": "Downy Mildew / Mildiu velloso",
+      "note": "La carpeta original dice Downey; el termino usual en ingles es Downy."
+    },
+    "Healthy Leaves": {
+      "label": "saludables",
+      "display_name": "Hojas saludables",
+      "note": ""
+    },
+    "Powdery Mildew": {
+      "label": "oidio",
+      "display_name": "Powdery Mildew / Oidio",
+      "note": ""
+    }
+  },
+  "clean_counts": {
+    "bacteriana": 100,
+    "mildiu": 966,
+    "saludables": 927,
+    "oidio": 400
+  },
+  "split_counts": {
+    "val": {
+      "bacteriana": 15,
+      "mildiu": 144,
+      "saludables": 139,
+      "oidio": 60
+    },
+    "train": {
+      "bacteriana": 70,
+      "mildiu": 676,
+      "saludables": 648,
+      "oidio": 280
+    },
+    "test": {
+      "bacteriana": 15,
+      "mildiu": 146,
+      "saludables": 140,
+      "oidio": 60
+    }
+  },
+  "duplicates_removed": 333,
+  "invalid_images": 0
+}

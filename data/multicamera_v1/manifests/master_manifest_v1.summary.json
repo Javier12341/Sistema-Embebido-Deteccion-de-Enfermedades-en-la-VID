@@ -1,0 +1,120 @@
+{
+  "sample_count": 2937,
+  "unique_groups": 2138,
+  "counts": [
+    {
+      "domain": "legacy",
+      "source_device": "dataset_original",
+      "label": "bacteriana",
+      "evaluation_role": "cross_validation",
+      "count": 100
+    },
+    {
+      "domain": "legacy",
+      "source_device": "dataset_original",
+      "label": "mildiu",
+      "evaluation_role": "cross_validation",
+      "count": 966
+    },
+    {
+      "domain": "legacy",
+      "source_device": "dataset_original",
+      "label": "oidio",
+      "evaluation_role": "cross_validation",
+      "count": 400
+    },
+    {
+      "domain": "legacy",
+      "source_device": "dataset_original",
+      "label": "saludables",
+      "evaluation_role": "cross_validation",
+      "count": 927
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "esp32_s3_eye",
+      "label": "bacteriana",
+      "evaluation_role": "cross_validation",
+      "count": 60
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "esp32_s3_eye",
+      "label": "mildiu",
+      "evaluation_role": "cross_validation",
+      "count": 54
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "esp32_s3_eye",
+      "label": "no_hoja",
+      "evaluation_role": "cross_validation",
+      "count": 52
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "esp32_s3_eye",
+      "label": "oidio",
+      "evaluation_role": "cross_validation",
+      "count": 54
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "esp32_s3_eye",
+      "label": "saludables",
+      "evaluation_role": "cross_validation",
+      "count": 62
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "iphone_13",
+      "label": "bacteriana",
+      "evaluation_role": "cross_validation",
+      "count": 67
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "iphone_13",
+      "label": "mildiu",
+      "evaluation_role": "cross_validation",
+      "count": 54
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "iphone_13",
+      "label": "no_hoja",
+      "evaluation_role": "cross_validation",
+      "count": 51
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "iphone_13",
+      "label": "oidio",
+      "evaluation_role": "cross_validation",
+      "count": 24
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "iphone_13",
+      "label": "oidio",
+      "evaluation_role": "iphone_review_holdout",
+      "count": 10
+    },
+    {
+      "domain": "multicamera",
+      "source_device": "iphone_13",
+      "label": "saludables",
+      "evaluation_role": "cross_validation",
+      "count": 56
+    }
+  ],
+  "schema_version": 1,
+  "folds": 5,
+  "seed": 42,
+  "manifest": "C:\\VID_AI\\data\\multicamera_v1\\manifests\\master_manifest_v1.csv",
+  "manifest_sha256": "c1d3765624789b84baeb5e98233082f1c62a938591226052a07245de5ab16e7a",
+  "review_holdout_groups": [
+    "IPH-O03",
+    "IPH-O04"
+  ]
+}

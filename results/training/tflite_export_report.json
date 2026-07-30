@@ -1,0 +1,138 @@
+{
+  "labels": [
+    "bacteriana",
+    "mildiu",
+    "oidio",
+    "saludables"
+  ],
+  "source_model": "C:\\VID_AI\\models\\final_model.keras",
+  "inference_model": "C:\\VID_AI\\models\\inference_model.keras",
+  "float32": {
+    "path": "C:\\VID_AI\\models\\grape_leaf_mobilenetv2_float32.tflite",
+    "size_bytes": 8913832,
+    "input_details": [
+      {
+        "name": "serving_default_image:0",
+        "index": 0,
+        "shape": [
+          1,
+          160,
+          160,
+          3
+        ],
+        "shape_signature": [
+          -1,
+          160,
+          160,
+          3
+        ],
+        "dtype": "float32",
+        "quantization": [
+          0.0,
+          0
+        ],
+        "quantization_parameters": {
+          "scales": [],
+          "zero_points": [],
+          "quantized_dimension": 0,
+          "block_size": 0
+        },
+        "sparsity_parameters": {}
+      }
+    ],
+    "output_details": [
+      {
+        "name": "StatefulPartitionedCall_1:0",
+        "index": 176,
+        "shape": [
+          1,
+          4
+        ],
+        "shape_signature": [
+          -1,
+          4
+        ],
+        "dtype": "float32",
+        "quantization": [
+          0.0,
+          0
+        ],
+        "quantization_parameters": {
+          "scales": [],
+          "zero_points": [],
+          "quantized_dimension": 0,
+          "block_size": 0
+        },
+        "sparsity_parameters": {}
+      }
+    ]
+  },
+  "int8": {
+    "path": "C:\\VID_AI\\models\\grape_leaf_mobilenetv2_int8.tflite",
+    "size_bytes": 2743600,
+    "input_details": [
+      {
+        "name": "serving_default_image:0",
+        "index": 0,
+        "shape": [
+          1,
+          160,
+          160,
+          3
+        ],
+        "shape_signature": [
+          -1,
+          160,
+          160,
+          3
+        ],
+        "dtype": "int8",
+        "quantization": [
+          1.0,
+          -128
+        ],
+        "quantization_parameters": {
+          "scales": [
+            1.0
+          ],
+          "zero_points": [
+            -128
+          ],
+          "quantized_dimension": 0,
+          "block_size": 0
+        },
+        "sparsity_parameters": {}
+      }
+    ],
+    "output_details": [
+      {
+        "name": "StatefulPartitionedCall_1:0",
+        "index": 176,
+        "shape": [
+          1,
+          4
+        ],
+        "shape_signature": [
+          -1,
+          4
+        ],
+        "dtype": "int8",
+        "quantization": [
+          0.00390625,
+          -128
+        ],
+        "quantization_parameters": {
+          "scales": [
+            0.00390625
+          ],
+          "zero_points": [
+            -128
+          ],
+          "quantized_dimension": 0,
+          "block_size": 0
+        },
+        "sparsity_parameters": {}
+      }
+    ]
+  }
+}

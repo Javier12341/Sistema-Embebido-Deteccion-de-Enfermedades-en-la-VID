@@ -1,0 +1,21 @@
+﻿{
+    "profile":  "optimized",
+    "project_version":  "1.2.0",
+    "built_at":  "2026-07-29T03:50:03.9912602-05:00",
+    "esp_idf":  "6.0.2",
+    "esp_nn":  "1.2.3",
+    "model_sha256":  "A442E16BAFCE5F98EB3909DC82455508E5821474B92633D75501591B0B6BD77C",
+    "application_size_bytes":  4152496,
+    "application_partition_bytes":  6291456,
+    "free_partition_bytes":  2138960,
+    "xclk_hz":  20000000,
+    "camera_format":  "RGB565",
+    "camera_frame":  "240x240",
+    "default_roi":  {
+                        "y":  40,
+                        "width":  176,
+                        "x":  32,
+                        "height":  176,
+                        "enabled":  true
+                    }
+}

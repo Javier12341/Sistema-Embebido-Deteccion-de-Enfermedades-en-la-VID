@@ -1,0 +1,138 @@
+\chapter{Procesamiento digital de imágenes}
+\label{ch:procesamiento}
+
+\section{Cadena de procesamiento}
+
+El preprocesamiento debe ser idéntico entre entrenamiento e inferencia. La cadena general es:
+\begin{equation}
+\text{captura}\rightarrow\text{decodificación}\rightarrow\text{ROI}
+\rightarrow\text{resize}\rightarrow\text{RGB}\rightarrow\text{cuantización}
+\rightarrow\text{modelo}.
+\end{equation}
+Una diferencia de orden de canales, recorte o escala puede afectar más que el cambio de arquitectura.
+
+\section{Región de interés}
+
+La cámara EYE entrega \(240\times240\). El perfil inicial usa
+\[
+x=32,\qquad y=40,\qquad w=176,\qquad h=176.
+\]
+El recorte es real: solo esos píxeles se redimensionan y clasifican. La interfaz muestra el fotograma completo y superpone el rectángulo para ayudar a posicionar la hoja.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{roi_schematic.pdf}
+\caption{Selección y transformación de la región de interés.}
+\label{fig:roi}
+\end{figure}
+
+Para una imagen \(I\), la ROI es
+\begin{equation}
+I_{\mathrm{ROI}}(u,v)=I(x_0+u,y_0+v),
+\quad 0\leq u<w,\quad 0\leq v<h.
+\end{equation}
+La configuración es reversible mediante \texttt{roi\_enabled}. El modo de fotograma completo conserva el comportamiento anterior y permite comparaciones.
+
+\section{Conversión RGB565}
+
+Un píxel recibido como palabra de 16 bits se descompone en:
+\begin{align}
+R_5 &= (p\gg11)\ \&\ 31,\\
+G_6 &= (p\gg5)\ \&\ 63,\\
+B_5 &= p\ \&\ 31.
+\end{align}
+Luego se expande a RGB888. Debe verificarse el orden de bytes del controlador; invertirlos puede producir colores aparentes pero numéricamente incorrectos. La paridad de entrada compara los \num{76800} valores de un tensor \(160\times160\times3\) entre ESP32 y computadora.
+
+\section{Redimensionamiento}
+
+Las entradas se ajustan según plataforma:
+\begin{itemize}
+  \item modelo compacto EYE: \(128\times128\times3\);
+  \item modelo embebido seleccionado: \(160\times160\times3\);
+  \item modelo robusto de laptop: \(224\times224\times3\).
+\end{itemize}
+
+El redimensionamiento bilineal aproxima cada píxel de salida mediante cuatro vecinos:
+\begin{equation}
+I'(x',y')=\sum_{i=0}^{1}\sum_{j=0}^{1}
+w_{ij}I(x_i,y_j), \qquad \sum w_{ij}=1.
+\end{equation}
+Reducir a \(160\times160\) descarta detalle espacial fino, pero reduce activaciones, operaciones y memoria. La selección es un compromiso medido: una imagen mayor solo aporta valor si el modelo y el sensor preservan el detalle y si la plataforma puede procesarlo.
+
+\section{Preparación en iPhone}
+
+El navegador carga la fotografía en un elemento de imagen, calcula un recorte cuadrado central y lo dibuja en un \texttt{canvas} de \(160\times160\). Los canales RGB se extraen en orden y el canal alfa se descarta. El resultado son exactamente \num{76800} bytes. La interfaz permite observar el recorte antes de enviarlo.
+
+Una fotografía vertical u horizontal debe recortarse sin deformación. Estirar toda la imagen a un cuadrado cambiaría la geometría de la hoja. Por eso se utiliza un recorte central equivalente a \emph{fit shortest and crop}.
+
+\section{Cuantización int8}
+
+Los pesos y activaciones del modelo embebido se almacenan como enteros de 8 bits. La calibración usa un conjunto representativo de imágenes de la cámara objetivo \cite{tensorflow_rep_dataset,tensorflow_quant}. En la entrada seleccionada:
+\begin{equation}
+q_{\mathrm{in}}=p_{\mathrm{RGB888}}-128.
+\end{equation}
+Por ejemplo, 0 se convierte en \(-128\), 128 en 0 y 255 en 127. En la salida, una escala de aproximadamente \(1/256\) representa cambios cercanos a \(0{,}39\,\%\).
+
+La cuantización reduce tamaño y habilita operaciones enteras eficientes. Puede introducir diferencias por redondeo y saturación dentro de capas internas. Por esa razón se comparan tanto las métricas float32/int8 como la salida computadora/microcontrolador.
+
+\section{Aumentación}
+
+La aumentación aumenta variación estadística sin declarar una nueva hoja física. Se aplica únicamente al entrenamiento:
+\begin{itemize}
+  \item rotación y traslación moderadas;
+  \item zoom y perspectiva pequeños;
+  \item exposición, gamma, saturación y contraste;
+  \item desenfoque y ruido de intensidad controlada;
+  \item compresión y simulación RGB565.
+\end{itemize}
+
+Se evita cualquier transformación que borre lesiones, añada manchas artificiales o cambie la etiqueta. La simulación RGB565 cuantiza temporalmente los canales a 5--6--5 bits y vuelve a 8 bits, aproximando las bandas de color del sensor.
+
+\section{Indicadores de calidad}
+
+La aplicación calcula métricas sobre la ROI:
+\begin{description}
+  \item[Brillo:] media de luminancia.
+  \item[Contraste:] desviación estándar o rango robusto de luminancia.
+  \item[Sombras:] fracción de píxeles por debajo de un umbral.
+  \item[Sobreexposición:] fracción cercana al máximo.
+  \item[Nitidez:] energía de altas frecuencias, estimada con Laplaciano.
+\end{description}
+
+Estas métricas no diagnostican una enfermedad. Determinan si la medición puede ser informativa. Una captura desenfocada puede producir una probabilidad alta porque softmax siempre distribuye masa entre clases.
+
+\section{Decisión y rechazo}
+
+Sean \(p_{(1)}\) y \(p_{(2)}\) las dos probabilidades mayores. Se define
+\begin{equation}
+\text{confianza}=p_{(1)},\qquad
+\text{margen}=p_{(1)}-p_{(2)}.
+\end{equation}
+La interfaz muestra ``No concluyente'' si la confianza es menor de \(60\,\%\) o el margen menor de \(15\,\%\). La clase no hoja es un rechazo aprendido; el umbral es un rechazo por incertidumbre. Son mecanismos complementarios.
+
+\section{Relación con los contenidos de PDS2}
+
+\begin{table}[H]
+\centering
+\caption{Aplicación de contenidos del curso.}
+\label{tab:pds-topics}
+\begin{tabularx}{\textwidth}{L{4.2cm}Y}
+\toprule
+\textbf{Contenido} & \textbf{Aplicación en el sistema}\\
+\midrule
+Imagen digital básica & Muestreo espacial, RGB888, RGB565 e int8.\\
+Operaciones aritméticas y lógicas & Expansión de bits, normalización, umbrales y máscaras.\\
+Transformaciones geométricas & ROI, recorte, resize, rotación, escala y perspectiva.\\
+Histograma y ecualización & Calidad de iluminación y normalización analizada.\\
+Filtros espaciales & Nitidez, ruido, desenfoque y aumentación.\\
+Convolución 1D/2D & Base matemática de filtros y capas CNN.\\
+Fourier 1D/2D & Interpretación de desenfoque, ruido y variación de iluminación.\\
+Morfología matemática & Marco para limpiar máscaras de hoja segmentadas.\\
+Segmentación a color & Alternativa para ocupación y validación de ROI.\\
+RGB, HSV y Lab & Inferencia RGB y análisis cromático/iluminación.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La versión funcional implementa explícitamente adquisición, ROI, conversión de color, transformaciones geométricas, cuantización, filtros de calidad y convoluciones aprendidas. Fourier, morfología y segmentación se utilizan para interpretación y para líneas de mejora, sin afirmar que forman parte del camino de inferencia actual.
+

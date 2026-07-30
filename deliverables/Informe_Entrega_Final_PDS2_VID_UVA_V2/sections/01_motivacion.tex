@@ -1,0 +1,46 @@
+\section{Motivación y relevancia}
+\label{sec:motivacion-y-relevancia}
+
+\subsection{Problemas y motivación de la investigación}
+\label{subsec:problemas-y-motivacion-de-la-investigacion}
+
+La inspección visual constituye una de las primeras actividades para reconocer alteraciones en una planta. En hojas de vid, los cambios de color, las manchas, la necrosis y el crecimiento superficial pueden asociarse con mildiu, oídio o daño bacteriano. Sin embargo, la apariencia de los síntomas depende de la etapa de desarrollo, la cara observada, la variedad de la planta, la cámara y la iluminación. Por ello, el diagnóstico definitivo corresponde a personal especializado y puede requerir información complementaria; un clasificador de imágenes debe entenderse como una herramienta de tamizaje y documentación, no como sustituto de una evaluación fitopatológica.
+
+El problema tecnológico no consiste únicamente en entrenar una red neuronal. Para obtener un software útil se debe resolver una cadena completa: adquirir la imagen, mantener un encuadre reproducible, convertir el formato de la cámara, seleccionar una región de interés, ajustar la resolución, ejecutar el modelo en hardware limitado y presentar un resultado comprensible. Cada etapa modifica la información que recibe el clasificador y puede producir errores aunque la red haya mostrado métricas elevadas durante el entrenamiento.
+
+Una dificultad central es el cambio de dominio. Las bases públicas suelen contener fondos, sensores e iluminaciones diferentes de las que se encuentran en el prototipo. Mohanty, Hughes y Salathé mostraron que un modelo con 99,35 \% de exactitud en una base controlada descendió a 31,4 \% al evaluarse con imágenes externas \cite{mohanty2016plant}. Esta diferencia demuestra que una métrica interna alta no garantiza desempeño sobre cámaras nuevas, hojas reales o condiciones de campo.
+
+El software desarrollado responde a este problema mediante una arquitectura multicámara. La ESP32-S3-EYE utiliza su sensor OV2640; un iPhone 13 funciona como sensor externo para una segunda plataforma ESP32-S3; y la computadora permite procesar archivos locales. En los tres casos se conserva la misma definición de clases, pero se ajustan el tamaño de entrada, el formato numérico y la arquitectura del modelo según la memoria y la capacidad de cómputo disponibles.
+
+La relevancia científica y formativa se encuentra en la integración de procesamiento digital de imágenes, aprendizaje automático y sistemas embebidos. El proyecto relaciona conceptos de representación de color, transformaciones geométricas, convolución, histogramas, cuantización y evaluación estadística con una aplicación verificable. Además, la inferencia se ejecuta localmente, sin necesidad de enviar las imágenes a un servicio en la nube, lo que reduce la dependencia de conectividad y facilita la conservación de evidencia.
+
+\subsection{Principales contribuciones}
+\label{subsec:principales-contribuciones}
+
+La contribución principal no es un único modelo, sino una solución de software compuesta por datos trazables, modelos adaptados por plataforma, firmwares, interfaces y protocolos de prueba. Las contribuciones concretas son las siguientes:
+
+\begin{itemize}
+\item Una base unificada de 2937 imágenes y 2138 grupos de origen, con procedencia, clase, cámara e identificador de espécimen.
+\item Una metodología de división agrupada que mantiene juntas las diferentes vistas de una misma hoja y evita filtración entre entrenamiento y validación.
+\item Un catálogo de modelos con MobileNetV2 para ejecución embebida y EfficientNetV2-B0 para inferencia robusta en computadora.
+\item Un firmware para ESP32-S3-EYE que integra captura RGB565, región de interés real, TensorFlow Lite Micro, transmisión MJPEG y servicios HTTP.
+\item Un firmware para ESP32-S3 N16R8 que recibe fotografías desde un teléfono mediante una página web local y ejecuta la inferencia en el microcontrolador.
+\item Una aplicación PySide6 que centraliza vista en vivo, imagen local, diagnóstico embebido, diagnóstico de referencia, configuración, historial y registro de evidencia.
+\item Un mecanismo de trazabilidad basado en identificadores de fotograma, metadatos y hashes de modelos y manifiestos.
+\item La incorporación de la clase no hoja y de indicadores de calidad para evitar diagnósticos forzados sobre escenas inválidas.
+\end{itemize}
+
+Estas contribuciones pueden apoyar trabajos posteriores al proporcionar una arquitectura reproducible para comparar sensores, resoluciones y modelos. También permiten extender el sistema a nuevas enfermedades, incorporar más dominios de cámara o evaluar técnicas de normalización de color y segmentación sin modificar el flujo general del software.
+
+\subsection{Revisión de literatura}
+\label{subsec:revision-de-literatura}
+
+El procesamiento digital de imágenes proporciona las bases para representar, transformar y analizar una escena antes de la clasificación. Gonzalez y Woods describen la imagen digital como una función discreta y presentan herramientas de conversión de color, filtrado, transformación geométrica e interpretación frecuencial \cite{gonzalez2018dip}. En el sistema propuesto, estas operaciones aparecen en la conversión RGB565 a RGB888, el recorte de la región de interés, el redimensionamiento y el cálculo de indicadores de calidad.
+
+Las redes neuronales convolucionales sustituyen filtros diseñados manualmente por núcleos aprendidos a partir de ejemplos. MobileNetV2 utiliza convoluciones separables en profundidad, residuos invertidos y cuellos de botella lineales para reducir el costo computacional \cite{sandler2018mobilenetv2}. Esta característica permite disponer de versiones int8 para la familia ESP32-S3. Para la computadora se utiliza EfficientNetV2-B0, arquitectura que combina escalamiento y bloques optimizados para mejorar la eficiencia de entrenamiento y de parámetros \cite{tan2021efficientnetv2}.
+
+La ejecución de modelos en microcontroladores se relaciona con TinyML. TensorFlow Lite Micro permite realizar inferencia sin un sistema operativo completo ni dependencia permanente de una nube \cite{david2021tflm}. La cuantización postentrenamiento representa pesos y activaciones con enteros de 8 bits, reduciendo memoria y habilitando kernels enteros, aunque puede introducir pérdida de desempeño \cite{tensorflow_quant}, \cite{tensorflow_rep_dataset}.
+
+La literatura sobre enfermedades vegetales destaca la necesidad de evaluar fuera de las condiciones controladas. El trabajo de Mohanty et al. es relevante porque evidencia la disminución causada por el cambio de dominio \cite{mohanty2016plant}. En vid, el mildiu puede presentar manchas amarillentas y crecimiento blanquecino \cite{cornell_downy}, mientras que el oídio produce un recubrimiento polvoriento blanco o gris \cite{cornell_powdery}. La categoría bacteriana agrupa patrones de manchas oscuras y áreas necróticas, pero una imagen no identifica por sí sola el agente causal \cite{nhb_bacterial}.
+
+En conjunto, los trabajos revisados justifican tres decisiones del software: utilizar modelos eficientes adaptados a la plataforma, mantener trazabilidad del dominio de adquisición y reportar métricas por clase y por cámara. El objetivo no es maximizar una cifra aislada, sino verificar que el flujo completo mantenga coherencia entre entrenamiento, inferencia embebida e interacción con el usuario.

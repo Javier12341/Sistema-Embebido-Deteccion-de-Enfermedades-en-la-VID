@@ -1,0 +1,15 @@
+﻿archivo,referencia_segun_nombre,coincide_con_nombre,prediccion,confianza,segunda_clase,segunda_confianza,margen,bacteriana,mildiu,oidio,saludables
+Bacterial Leaf Spot_25.png,bacteriana,True,bacteriana,0.99609375,saludables,0.0,0.99609375,0.99609375,0.0,0.0,0.0
+Bacteriana.jpeg,bacteriana,True,bacteriana,0.9921875,mildiu,0.0078125,0.984375,0.9921875,0.0078125,0.0,0.0
+Down Mildew_25.jpg,mildiu,True,mildiu,0.95703125,oidio,0.04296875,0.9140625,0.0,0.95703125,0.04296875,0.0
+Downy Mildew_25.jpg,mildiu,True,mildiu,0.99609375,oidio,0.00390625,0.9921875,0.0,0.99609375,0.00390625,0.0
+MildiuPrueba.jfif,mildiu,True,mildiu,0.65625,oidio,0.1796875,0.4765625,0.16015625,0.65625,0.1796875,0.00390625
+Oidio.webp,oidio,True,oidio,0.9765625,saludables,0.01953125,0.95703125,0.00390625,0.0,0.9765625,0.01953125
+OIP (1).webp,,,oidio,0.9453125,saludables,0.03125,0.9140625,0.00390625,0.015625,0.9453125,0.03125
+OIP (2).webp,,,mildiu,0.98828125,oidio,0.0078125,0.98046875,0.0,0.98828125,0.0078125,0.00390625
+OIP.webp,,,saludables,0.79296875,oidio,0.19140625,0.6015625,0.0078125,0.0078125,0.19140625,0.79296875
+Powdery Mildew_1_aug_25.jpg,oidio,True,oidio,0.75390625,mildiu,0.234375,0.51953125,0.01171875,0.234375,0.75390625,0.0
+Powdery Mildew_65.jpg,oidio,True,oidio,0.9921875,bacteriana,0.0078125,0.984375,0.0078125,0.0,0.9921875,0.0
+R (1).jfif,,,bacteriana,0.875,oidio,0.125,0.75,0.875,0.0,0.125,0.0
+R (2).jfif,,,mildiu,0.71484375,oidio,0.15234375,0.5625,0.08984375,0.71484375,0.15234375,0.04296875
+R.jfif,,,bacteriana,0.6171875,saludables,0.25,0.3671875,0.6171875,0.00390625,0.12890625,0.25

@@ -1,0 +1,37 @@
+{
+  "random_seed": 42,
+  "batch_size": 16,
+  "epochs_frozen": 25,
+  "epochs_finetune": 15,
+  "learning_rate_frozen": 0.001,
+  "learning_rate_finetune": 0.0001,
+  "early_stopping_patience": 6,
+  "representative_batches": 100,
+  "labels": [
+    "bacteriana",
+    "mildiu",
+    "oidio",
+    "saludables"
+  ],
+  "candidates": {
+    "mobilenetv2_160": {
+      "architecture": "mobilenetv2",
+      "image_size": 160,
+      "alpha": 1.0,
+      "dropout": 0.25,
+      "fine_tune_last_layers": 55
+    },
+    "mobilenetv2_128_a035": {
+      "architecture": "mobilenetv2",
+      "image_size": 128,
+      "alpha": 0.35,
+      "dropout": 0.25,
+      "fine_tune_last_layers": 35
+    },
+    "compact_cnn_128": {
+      "architecture": "compact_cnn",
+      "image_size": 128,
+      "dropout": 0.3
+    }
+  }
+}

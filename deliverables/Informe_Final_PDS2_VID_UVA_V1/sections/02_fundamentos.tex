@@ -1,0 +1,151 @@
+\chapter{Fundamentos teóricos}
+\label{ch:fundamentos}
+
+\section{Categorías fitosanitarias}
+
+\subsection{Mildiu}
+
+El mildiu de la vid está asociado con \emph{Plasmopara viticola}. Entre sus signos visuales se describen manchas amarillentas o de apariencia aceitosa en el haz y crecimiento blanquecino en el envés cuando las condiciones son favorables \cite{cornell_downy}. Las lesiones pueden evolucionar a tejido necrótico. La apariencia depende del estado de desarrollo, iluminación, cara observada y variedad de la planta; por ello, una clase visual no debe reducirse a un único color.
+
+\subsection{Oídio}
+
+El oídio, asociado con \emph{Erysiphe necator}, puede producir crecimiento de aspecto polvoriento blanco o gris sobre tejidos verdes \cite{cornell_powdery}. También puede generar clorosis, deformación o zonas de color irregular. En fotografías de baja resolución, el crecimiento superficial puede confundirse con reflejos, pérdida de saturación o textura del papel; esta es una razón para incluir capturas reales de la cámara objetivo.
+
+\subsection{Mancha bacteriana}
+
+La categoría bacteriana agrupa imágenes rotuladas como mancha o pudrición bacteriana. Se consideran patrones visuales como pequeñas manchas oscuras, lesiones irregulares y áreas necróticas \cite{nhb_bacterial}. La etiqueta es operacional: un análisis visual no permite afirmar especie bacteriana ni descartar otros daños con apariencia similar.
+
+\subsection{Hoja saludable y captura sin hoja}
+
+Una hoja saludable se define según la catalogación previa y ausencia de síntomas visibles de las tres enfermedades objetivo. ``No hoja'' incluye caja vacía, objetos, manos, fondos u otras escenas no aptas. Esta quinta clase es indispensable porque una red con solo cuatro salidas siempre asignaría una enfermedad o estado saludable, aun cuando la entrada no fuera una hoja.
+
+\section{Representación de una imagen digital}
+
+Una imagen de color puede modelarse como una función discreta
+\begin{equation}
+\bm{f}(x,y)=
+\begin{bmatrix}
+R(x,y) & G(x,y) & B(x,y)
+\end{bmatrix}^{T},
+\end{equation}
+donde \(x\) e \(y\) identifican un píxel y cada componente representa una intensidad. En RGB888 se reservan 8 bits por canal, es decir, \num{16777216} combinaciones teóricas. La cámara embebida usa RGB565: 5 bits para rojo, 6 para verde y 5 para azul. Así, cada píxel ocupa 16 bits y reduce el ancho de banda, a costa de una menor resolución cromática.
+
+La conversión aproximada de RGB565 a 8 bits se realiza mediante expansión:
+\begin{align}
+R_8 &= \left\lfloor\frac{255R_5}{31}\right\rceil, &
+G_8 &= \left\lfloor\frac{255G_6}{63}\right\rceil, &
+B_8 &= \left\lfloor\frac{255B_5}{31}\right\rceil.
+\end{align}
+
+\subsection{Espacios RGB, HSV y Lab}
+
+RGB coincide con la forma de entrada de los modelos. HSV separa matiz, saturación y valor, por lo que facilita analizar cambios de iluminación y pérdida de color. CIELAB separa luminosidad \(L^\ast\) de los ejes cromáticos \(a^\ast\) y \(b^\ast\), lo que resulta útil para comparar color con menor dependencia perceptual. En este proyecto, RGB es el espacio de inferencia; HSV y Lab se utilizan en el análisis de calidad y constituyen alternativas para calibración y segmentación.
+
+\section{Histograma y ecualización}
+
+El histograma \(h_k=n_k\) cuenta los píxeles del nivel \(r_k\). La probabilidad empírica es
+\begin{equation}
+p(r_k)=\frac{n_k}{MN},
+\end{equation}
+donde \(M\times N\) es el tamaño de la imagen. A partir del histograma se estiman brillo, sombras y sobreexposición. La ecualización aplica la distribución acumulada para redistribuir intensidades. Puede mejorar contraste, pero no se aplica de forma indiscriminada antes de la inferencia porque también puede exagerar ruido o alterar síntomas. Se conserva como herramienta de diagnóstico y como transformación moderada durante aumentación.
+
+La ecualización por canal RGB puede cambiar el balance de color. Para hojas resulta preferible operar sobre luminosidad en HSV o Lab cuando se requiera normalización. Esta elección conecta directamente con los contenidos de ecualización RGB, HSV y Lab estudiados en el curso.
+
+\section{Transformaciones geométricas}
+
+Las transformaciones geométricas permiten trasladar, rotar, escalar o proyectar una imagen \cite{opencv_geometry}. En coordenadas homogéneas, una transformación afín se expresa como
+\begin{equation}
+\begin{bmatrix}x'\\y'\\1\end{bmatrix}
+=
+\begin{bmatrix}
+a_{11} & a_{12} & t_x\\
+a_{21} & a_{22} & t_y\\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}x\\y\\1\end{bmatrix}.
+\end{equation}
+
+El sistema utiliza recorte y redimensionamiento de la ROI como transformaciones deterministas. Durante el entrenamiento se agregan rotaciones, cambios de escala y perspectiva moderada. Estas variaciones simulan pequeñas diferencias de orientación sin crear síntomas inexistentes.
+
+\section{Filtrado espacial y convolución}
+
+Un filtro lineal bidimensional aplica un núcleo \(w\) sobre una vecindad:
+\begin{equation}
+g(x,y)=\sum_{i=-a}^{a}\sum_{j=-b}^{b} w(i,j)f(x-i,y-j).
+\label{eq:conv2d}
+\end{equation}
+Un suavizado reduce ruido de alta frecuencia; un filtro de realce aumenta transiciones; operadores como Sobel aproximan gradientes. La nitidez de una captura se estima a partir de contenido de alta frecuencia, por ejemplo mediante la varianza del Laplaciano. El firmware no sustituye la imagen por una versión realzada: conserva el fotograma original y registra indicadores de calidad para no introducir una transformación irreversible.
+
+\section{Transformada de Fourier}
+
+La transformada discreta bidimensional representa la imagen en frecuencia:
+\begin{equation}
+F(u,v)=\sum_{x=0}^{M-1}\sum_{y=0}^{N-1}
+f(x,y)e^{-j2\pi\left(\frac{ux}{M}+\frac{vy}{N}\right)}.
+\end{equation}
+Las variaciones lentas de iluminación se concentran cerca del origen; bordes, nervaduras y ruido aportan frecuencias mayores. Aunque la inferencia final se realiza en el dominio espacial, Fourier ofrece una base para analizar desenfoque, iluminación no uniforme y periodicidad introducida por impresiones o pantallas. No se afirma que el clasificador ejecute una FFT en el ESP32.
+
+\section{Morfología y segmentación}
+
+La erosión y dilatación de un conjunto binario \(A\) por un elemento estructurante \(B\) se definen como
+\begin{align}
+A\ominus B &= \{z\mid B_z\subseteq A\},\\
+A\oplus B &= \{z\mid \widehat{B}_z\cap A\neq\varnothing\}.
+\end{align}
+La apertura elimina componentes pequeños y el cierre rellena discontinuidades. Estas operaciones son útiles después de segmentar una hoja por color, pero en la versión implementada se prefirió una ROI fija y reproducible. Una futura máscara de hoja podría calcular ocupación, descartar fondo y normalizar el encuadre; debería validarse para no eliminar zonas enfermas de color atípico.
+
+\section{Redes neuronales convolucionales}
+
+Una CNN aplica bancos de filtros aprendidos. Para la característica de salida \(k\),
+\begin{equation}
+z_k(x,y)=b_k+\sum_c (w_{k,c}*x_c)(x,y), \qquad
+a_k(x,y)=\phi(z_k(x,y)),
+\end{equation}
+donde \(*\) es la convolución, \(c\) recorre canales y \(\phi\) es una activación. Capas iniciales responden a bordes y texturas; capas profundas combinan patrones más abstractos.
+
+La capa final produce logits \(\bm{z}\). La función softmax calcula
+\begin{equation}
+p_i=\frac{e^{z_i}}{\sum_{j=1}^{K}e^{z_j}},
+\end{equation}
+y la pérdida de entropía cruzada para una etiqueta verdadera \(\bm{y}\) es
+\begin{equation}
+\mathcal{L}=-\sum_{i=1}^{K}y_i\log p_i.
+\end{equation}
+
+\subsection{MobileNetV2}
+
+MobileNetV2 emplea convoluciones separables en profundidad, bloques residuales invertidos y cuellos de botella lineales \cite{sandler2018mobilenetv2}. Una convolución estándar cuesta aproximadamente \(D_k^2MND_f^2\) operaciones; una separable reduce el costo a
+\begin{equation}
+D_k^2MD_f^2+MND_f^2.
+\end{equation}
+Esta reducción la hace adecuada para microcontroladores.
+
+\subsection{EfficientNetV2}
+
+EfficientNetV2 combina escalamiento eficiente y bloques diseñados para mejorar velocidad de entrenamiento y eficiencia de parámetros \cite{tan2021efficientnetv2}. Su mayor capacidad es apropiada para una computadora, donde la memoria y el procesador permiten trabajar con \(224\times224\) y float32.
+
+\section{TinyML y cuantización}
+
+TensorFlow Lite Micro ejecuta inferencia sin sistema operativo completo, asignación dinámica general ni dependencia de una nube \cite{david2021tflm}. La cuantización transforma un valor real en un entero:
+\begin{equation}
+q=\operatorname{clip}\left(\operatorname{round}\left(\frac{r}{s}\right)+z,\ q_{\min},q_{\max}\right),
+\label{eq:quant}
+\end{equation}
+donde \(s\) es la escala y \(z\) el punto cero. Para int8, \(q\in[-128,127]\). En el modelo embebido la entrada cumple aproximadamente \(q=\text{píxel}_{uint8}-128\); por tanto, los 256 niveles RGB888 se representan sin una pérdida adicional en esa transformación de entrada. La reducción principal ya procede del sensor RGB565 y del redimensionamiento.
+
+RGB565 e int8 describen aspectos diferentes: RGB565 es el formato de color de la cámara; int8 es la representación numérica de tensores y pesos de la red.
+
+\section{Métricas de clasificación}
+
+Para una clase, la precisión y el recall son
+\begin{align}
+\operatorname{Precision}&=\frac{VP}{VP+FP}, &
+\operatorname{Recall}&=\frac{VP}{VP+FN}.
+\end{align}
+El F1 es su media armónica:
+\begin{equation}
+F1=2\frac{\operatorname{Precision}\cdot\operatorname{Recall}}
+{\operatorname{Precision}+\operatorname{Recall}}.
+\end{equation}
+El macro F1 promedia el F1 de todas las clases con el mismo peso. Es más informativo que la exactitud cuando la base está desbalanceada. La matriz de confusión permite localizar errores específicos, y el error esperado de calibración (ECE) compara confianza con frecuencia real de aciertos.
+

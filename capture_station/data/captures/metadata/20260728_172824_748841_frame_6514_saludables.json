@@ -1,0 +1,156 @@
+{
+  "registro": {
+    "fecha": "2026-07-28T17:28:24",
+    "capture_id": "20260728_172824_748841_frame_6514",
+    "frame_id": "6514",
+    "archivo_completo": "images\\full\\20260728_172824_748841_frame_6514_saludables.png",
+    "archivo_roi": "images\\roi\\20260728_172824_748841_frame_6514_saludables_roi.png",
+    "archivo_completo_rgb565": "raw\\full_rgb565\\20260728_172824_748841_frame_6514_saludables.rgb565",
+    "archivo_roi_rgb565": "raw\\roi_rgb565\\20260728_172824_748841_frame_6514_saludables_roi.rgb565",
+    "archivo_metadatos": "metadata\\20260728_172824_748841_frame_6514_saludables.json",
+    "etiqueta_real": "saludables",
+    "fuente": "hoja_real",
+    "plant_id": "dw",
+    "specimen_id": "dw",
+    "source_image_id": "dw",
+    "cara_hoja": "haz",
+    "orientacion": "90",
+    "tamano_hoja": "grande",
+    "environment_id": "dw",
+    "session_id": "dw",
+    "operador": "dw",
+    "brillo": "123.8311",
+    "contraste": "73.0851",
+    "nitidez": "936.1646",
+    "sombras": "1.2773",
+    "sobreexposicion": "4.5391",
+    "calidad_valida": "si",
+    "puntaje_calidad": "100.00",
+    "motivos_calidad": "",
+    "roi_enabled": "si",
+    "roi_x": "40",
+    "roi_y": "55",
+    "roi_width": "160",
+    "roi_height": "160",
+    "camera_format": "RGB565-LE",
+    "sensor_settings": "{\"available_controls\": 0, \"camera_format\": \"RGB565-LE\", \"controls\": {\"auto_white_balance\": {\"supported\": false}, \"autogain\": {\"supported\": false}, \"brightness\": {\"supported\": false}, \"contrast\": {\"supported\": false}, \"exposure_absolute\": {\"supported\": false}, \"exposure_auto\": {\"supported\": false}, \"gain\": {\"supported\": false}, \"saturation\": {\"supported\": false}}, \"height\": 240, \"width\": 240, \"xclk_hz\": 20000000}",
+    "firmware_version": "vid-capture-wifi-1.0.0",
+    "metodo_captura": "endpoint_captura",
+    "fnv1a_completo_rgb565": "92653bd3",
+    "fnv1a_roi_rgb565": "41ef82c4",
+    "notas": "dw"
+  },
+  "calidad_roi": {
+    "brightness": 123.83109283447266,
+    "contrast": 73.0851058959961,
+    "sharpness": 936.16455078125,
+    "shadows": 1.27734375,
+    "overexposed": 4.5390625,
+    "valid": true,
+    "quality_score": 100.0,
+    "reasons": [],
+    "recommendations": []
+  },
+  "roi": {
+    "enabled": true,
+    "x": 40,
+    "y": 55,
+    "width": 160,
+    "height": 160
+  },
+  "dispositivo": {
+    "device": "ESP32-S3-EYE",
+    "firmware": "vid-capture-wifi-1.0.0",
+    "ssid": "VID-ESP32-EYE",
+    "ip": "192.168.4.1",
+    "stream_url": "http://192.168.4.1:81/api/v1/stream.mjpeg",
+    "latest_frame_id": 6515,
+    "model_size_bytes": 2743600,
+    "tensor_arena_used_bytes": 939548,
+    "free_heap_bytes": 5613764,
+    "free_internal_heap_bytes": 6523,
+    "free_psram_bytes": 5607256,
+    "connected_clients": 1,
+    "settings": {
+      "auto_inference": false,
+      "inference_interval_ms": 60000,
+      "preview_fps": 8,
+      "jpeg_quality": 75,
+      "light_enabled": true,
+      "light_brightness": 45,
+      "roi": {
+        "enabled": true,
+        "x": 40,
+        "y": 55,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "prediction": {
+      "valid": false,
+      "running": false,
+      "request_id": 0,
+      "frame_id": 0,
+      "best_index": -1,
+      "class_name": "",
+      "confidence": 0,
+      "margin": 0,
+      "latency_ms": 0,
+      "completed_at_ms": 0,
+      "frame_fnv1a": "00000000",
+      "input_fnv1a": "00000000",
+      "roi": {
+        "enabled": true,
+        "x": 40,
+        "y": 55,
+        "width": 160,
+        "height": 160
+      },
+      "probabilities": {
+        "bacteriana": 0,
+        "mildiu": 0,
+        "oidio": 0,
+        "saludables": 0
+      },
+      "raw_scores_int8": {
+        "bacteriana": 0,
+        "mildiu": 0,
+        "oidio": 0,
+        "saludables": 0
+      }
+    }
+  },
+  "sensor": {
+    "camera_format": "RGB565-LE",
+    "width": 240,
+    "height": 240,
+    "xclk_hz": 20000000,
+    "controls": {
+      "brightness": {
+        "supported": false
+      },
+      "contrast": {
+        "supported": false
+      },
+      "saturation": {
+        "supported": false
+      },
+      "auto_white_balance": {
+        "supported": false
+      },
+      "autogain": {
+        "supported": false
+      },
+      "gain": {
+        "supported": false
+      },
+      "exposure_auto": {
+        "supported": false
+      },
+      "exposure_absolute": {
+        "supported": false
+      }
+    },
+    "available_controls": 0
+  }
+}

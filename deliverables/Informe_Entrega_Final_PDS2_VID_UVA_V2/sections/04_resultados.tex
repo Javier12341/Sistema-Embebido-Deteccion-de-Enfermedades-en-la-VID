@@ -1,0 +1,244 @@
+\section{Resultados y discusiones}
+\label{sec:resultados-y-discusiones}
+
+\subsection{Resultados globales de clasificación}
+\label{subsec:resultados-globales-de-clasificacion}
+
+La evaluación distingue el modelo histórico de cuatro clases, las nuevas versiones embebidas de cinco clases y la versión robusta de computadora. Los resultados no se obtuvieron con un único protocolo: los modelos embebidos nuevos se evaluaron mediante cinco particiones agrupadas, mientras el modelo de computadora utilizó una partición agrupada de 586 imágenes. Por ello, las métricas deben interpretarse junto con su alcance.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados principales de los modelos.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}YYYY@{}}
+\toprule
+\textbf{Modelo} & \textbf{Formato} & \textbf{Exactitud} & \textbf{Macro F1} & \textbf{Evaluación} \\
+\midrule
+Legacy V1 & int8, 160 $\times$ 160 & 97,23 \% & 95,44 \% & Prueba histórica, 4 clases. \\
+EYE compacto V1 & int8, 128 $\times$ 128 & 80,42 \% & 79,52 \% & 5 particiones agrupadas. \\
+Embebido V1 float & float32, 160 $\times$ 160 & 92,55 \% & 91,42 \% & 5 particiones agrupadas. \\
+Embebido V1 int8 & int8, 160 $\times$ 160 & 87,15 \% & 87,17 \% & 5 particiones agrupadas. \\
+Laptop robusto V1 & float32, 224 $\times$ 224 & 94,71 \% & 94,70 \% & Holdout agrupado. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.83\textwidth]{figures/model_performance.pdf}
+\caption{Comparación de macro F1 por arquitectura y dominio.}
+\label{fig:figura-7}
+\end{figure}
+
+El modelo de computadora alcanza el mayor desempeño global, como era esperable por su entrada de 224 $\times$ 224, aritmética float32 y mayor capacidad. El modelo embebido int8 conserva un macro F1 de 87,17 \%, valor que confirma la viabilidad de ejecutar la clasificación en la familia ESP32-S3 sin depender de una nube.
+
+El modelo compacto presenta una reducción hasta 79,52 \% de macro F1. Este resultado demuestra que disminuir simultáneamente la resolución y el ancho de la red reduce el costo, pero también la capacidad de separar las clases. Su utilidad depende de que el ahorro de memoria o latencia sea prioritario.
+
+El resultado histórico de 97,23 \% no debe compararse directamente con los modelos nuevos. Corresponde a cuatro clases de la sección pública y a una prueba anterior, sin la clase no hoja ni la diversidad multicámara. La metodología agrupada actual es más exigente y representa mejor el riesgo de evaluar vistas relacionadas.
+
+\subsection{Desempeño por clase}
+\label{subsec:desempeno-por-clase}
+
+\begin{table}[htbp]
+\centering
+\caption{Recall por clase del modelo embebido V1 int8.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}YYY@{}}
+\toprule
+\textbf{Clase} & \textbf{Recall global} & \textbf{ESP32-S3-EYE} & \textbf{iPhone 13} \\
+\midrule
+Bacteriana & 85,43 \% & 80,00 \% & 84,29 \% \\
+Mildiu & 75,74 \% & 41,67 \% & 26,67 \% \\
+Oídio & 89,54 \% & 75,00 \% & 60,00 \% \\
+Saludables & 97,03 \% & 97,14 \% & 96,18 \% \\
+No hoja & 99,00 \% & 98,00 \% & 100,00 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.67\textwidth]{figures/confusion_embedded.pdf}
+\caption{Matriz de confusión acumulada del modelo embebido int8.}
+\label{fig:figura-8}
+\end{figure}
+
+La clase no hoja obtuvo 99 \% de recall global, lo que demuestra que incorporar negativos explícitos evita que la red fuerce una enfermedad sobre una caja vacía u objeto externo. La clase saludables también alcanzó un valor alto, de 97,03 \%.
+
+La principal debilidad del modelo embebido es mildiu. Su recall global fue 75,74 \%, pero descendió a 41,67 \% en EYE y 26,67 \% en iPhone. La matriz de confusión muestra que parte del mildiu se clasifica como oídio o saludables. La sección pública, mucho más numerosa, favorece el resultado global y oculta parcialmente la dificultad de los dominios propios.
+
+Oídio alcanzó 89,54 \% global y bacteriana 85,43 \%. Estos valores son útiles, pero deben interpretarse con cautela porque la sección propia contiene pocas hojas físicas independientes. Varias orientaciones aumentan el número de archivos, aunque no sustituyen diversidad biológica.
+
+\subsection{Modelo robusto de computadora}
+\label{subsec:modelo-robusto-de-computadora}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.67\textwidth]{figures/confusion_laptop.pdf}
+\caption{Matriz de confusión del modelo EfficientNetV2-B0.}
+\label{fig:figura-9}
+\end{figure}
+
+El modelo robusto obtuvo recalls de 97,83 \% para bacteriana, 91,74 \% para mildiu, 89,13 \% para oídio, 99,04 \% para saludables y 100 \% para no hoja. El error esperado de calibración fue 2,01 \%, indicando una correspondencia razonable entre la confianza y la frecuencia de acierto en la partición evaluada.
+
+Por dominio, el macro F1 alcanzó 95,24 \% en la sección pública, 90,18 \% en EYE y 70,46 \% en iPhone. El valor del iPhone está afectado por la composición del fold, donde el recall de oídio fue cero. No se interpreta como incapacidad definitiva, sino como evidencia de que deben incorporarse más hojas y sesiones de ese dominio.
+
+La versión de computadora resulta adecuada para análisis de referencia, comparación de sensores y procesamiento de imágenes locales. Sin embargo, requiere aproximadamente 41 MB para el modelo y más recursos de cómputo, por lo que no reemplaza al modelo embebido en una aplicación autónoma.
+
+\subsection{Efecto de la cuantización}
+\label{subsec:efecto-de-la-cuantizacion}
+
+La versión MobileNetV2 $\alpha$ = 0,75 pasó de 91,42 \% de macro F1 en float32 a 87,17 \% en int8, una diferencia de 4,25 puntos porcentuales. La cuantización reduce memoria y habilita operaciones enteras, pero introduce redondeos en pesos y activaciones.
+
+La entrada int8 conserva los 256 niveles de RGB888 cuando se aplica un desplazamiento de -128; por tanto, la pérdida no se debe principalmente a esa transformación. Antes del modelo ya existe reducción cromática por RGB565 y pérdida espacial por redimensionamiento. La caída adicional aparece en las operaciones internas cuantizadas.
+
+Una mejora prioritaria es aplicar entrenamiento consciente de cuantización y ampliar el conjunto representativo con más imágenes reales de EYE e iPhone. También debe comprobarse que la aplicación y el firmware utilicen exactamente la misma escala, punto cero y orden de canales.
+
+\subsection{Recursos computacionales y latencia}
+\label{subsec:recursos-computacionales-y-latencia}
+
+\begin{table}[htbp]
+\centering
+\caption{Recursos de las versiones embebidas.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}YYYY@{}}
+\toprule
+\textbf{Plataforma} & \textbf{Modelo} & \textbf{Aplicación} & \textbf{Arena usada} & \textbf{Partición} \\
+\midrule
+ESP32-S3-EYE & 1,77 MB & 3,18 MB & \textasciitilde{}910 kB & 6,29 MB \\
+ESP32-S3 N16R8 & 1,77 MB & 2,74 MB & \textasciitilde{}910 kB & 8,39 MB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/resource_footprint.pdf}
+\caption{Huella de almacenamiento de modelos y firmwares.}
+\label{fig:figura-10}
+\end{figure}
+
+La ESP32-S3-EYE dejó aproximadamente 3,11 MB libres en su partición y la N16R8 alrededor de 5,65 MB. La arena de 910 kB confirma que la PSRAM es necesaria para mantener los tensores y buffers de cámara.
+
+La inferencia física en la EYE se observó entre 1,59 y 1,61 s. En computadora, el modelo robusto presentó alrededor de 48 ms por imagen durante inferencia caliente. Esta diferencia refleja la capacidad de cómputo de las plataformas, pero la latencia embebida sigue siendo compatible con un diagnóstico bajo demanda.
+
+El resultado muestra que el software debe diseñar perfiles diferentes en lugar de intentar ejecutar el mismo modelo en todos los dispositivos. La portabilidad se logra conservando las clases, el preprocesamiento y la estructura de salida, no necesariamente la misma arquitectura neuronal.
+
+\subsection{Influencia de la iluminación y el color}
+\label{subsec:influencia-de-la-iluminacion-y-el-color}
+
+Las pruebas demostraron que la iluminación forma parte del sistema de medición. Las capturas iniciales de EYE presentaron saturación media menor que las imágenes públicas. Además, hojas saludables fotografiadas con una dominante magenta fueron clasificadas como oídio, mientras que con luz neutra regresaron a la clase saludables.
+
+Este comportamiento no significa que el modelo utilice únicamente el color; indica que combina color y textura. Cuando una dominante cromática aparece correlacionada con una clase, la red puede aprovecharla. Por ello, la adquisición propia debe fijar la iluminación dentro de una sesión, registrar el ambiente y utilizar aumentación moderada para representar variaciones realistas.
+
+La interfaz calcula indicadores de sobreexposición, brillo, saturación y nitidez. No se aplica una ecualización agresiva antes de la inferencia porque podría alterar síntomas o introducir diferencias respecto del entrenamiento. Los indicadores se utilizan para advertir al usuario y conservar la imagen original.
+
+\subsection{Región de interés y clase no hoja}
+\label{subsec:region-de-interes-y-clase-no-hoja}
+
+La ROI real eliminó paredes, fuentes luminosas y elementos laterales de la entrada. Al aumentar la proporción ocupada por la hoja, el modelo utiliza más píxeles relevantes y reduce correlaciones con el recinto.
+
+No obstante, la ROI no determina por sí sola si existe una hoja. Una caja vacía aún produce un tensor válido y un clasificador de cuatro clases siempre seleccionaría una salida. La incorporación de no hoja resolvió ese vacío conceptual y permitió rechazar escenas inválidas con alta sensibilidad.
+
+La configuración fija funciona en el ambiente actual. Para escenarios menos controlados podría evaluarse una ROI adaptable o segmentación de hoja, pero cualquier etapa adicional debe validarse para asegurar que no elimine lesiones atípicas ni introduzca un preprocesamiento diferente entre entrenamiento e inferencia.
+
+\subsection{Generalización, dominio y cantidad de muestras}
+\label{subsec:generalizacion-dominio-y-cantidad-de-muestras}
+
+La base contiene 2937 imágenes, pero la sección propia reúne entre 9 y 11 hojas físicas independientes por enfermedad. Las orientaciones y cámaras aportan diversidad geométrica y de sensor, aunque siguen representando los mismos especímenes. El siguiente incremento de calidad debe centrarse en nuevas plantas y hojas, especialmente de mildiu.
+
+La diferencia entre imágenes públicas, EYE e iPhone es consistente con el cambio de dominio descrito en la literatura \cite{mohanty2016plant}. La red puede aprender fondos, exposición o respuesta espectral si esas variables coinciden con una clase. Por ello, el manifiesto conserva el dispositivo y permite calcular métricas separadas por dominio.
+
+La metodología agrupada evita que diferentes vistas de una hoja aparezcan simultáneamente en entrenamiento y validación. Esta decisión puede disminuir las métricas frente a una división aleatoria, pero produce una estimación más honesta de la generalización hacia especímenes no vistos.
+
+\subsection{Verificación funcional del software}
+\label{subsec:verificacion-funcional-del-software}
+
+Además de las métricas, se verificaron las siguientes funciones: captura estable con XCLK de 20 MHz, ROI efectiva, transmisión y reconexión, inferencia manual y automática, control de iluminación, análisis local y embebido, página móvil sin Internet, registro de capturas y restauración de binarios anteriores. La prueba continua de 600 s completó 101 inferencias sin reinicios.
+
+La paridad numérica merece una consideración separada. Se obtuvo identidad de entrada entre computadora y EYE en pruebas diagnósticas, pero algunos kernels optimizados produjeron diferencias de salida int8 mayores que dos unidades. Un perfil de referencia redujo la ambigüedad a costa de elevar la latencia. En consecuencia, desempeño de clasificación y paridad bit a bit se documentan como objetivos diferentes.
+
+\subsection{Comparación por plataforma y escenario de uso}
+\label{subsec:comparacion-por-plataforma-y-escenario-de-uso}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación funcional de las plataformas de inferencia.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}YYYY@{}}
+\toprule
+\textbf{Plataforma} & \textbf{Entrada} & \textbf{Modelo} & \textbf{Ventaja principal} & \textbf{Limitación principal} \\
+\midrule
+ESP32-S3-EYE & OV2640, ROI 160 $\times$ 160 & MobileNetV2 int8 & Captura e inferencia integradas en un único dispositivo. & Menor calidad óptica y latencia cercana a 1,6 s. \\
+ESP32-S3 N16R8 + iPhone & Fotografía móvil 160 $\times$ 160 & MobileNetV2 int8 & Mejor enfoque y color; interfaz web sin instalación. & Dependencia del dominio fotográfico del teléfono. \\
+Computadora & Archivo local 224 $\times$ 224 & EfficientNetV2-B0 float32 & Mayor exactitud, velocidad y capacidad de análisis. & Mayor tamaño de modelo y menor autonomía operativa. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las tres plataformas no deben interpretarse como versiones redundantes, sino como perfiles de uso. La ESP32-S3-EYE ofrece el flujo más integrado: cámara, preprocesamiento y clasificación se encuentran en el mismo dispositivo. Esta integración reduce conexiones externas, pero la OV2640 presenta enfoque fijo, menor resolución cromática y una respuesta distinta a la de las imágenes públicas.
+
+La combinación iPhone-ESP32-S3 separa sensor e inferencia. El teléfono aporta una cámara de mayor calidad, mientras que el microcontrolador conserva la decisión local. El resultado demuestra que el software puede desacoplar la fuente de imagen del motor de inferencia. No obstante, el iPhone constituye un dominio propio y debe estar representado en la base; de lo contrario, el mejor sensor no garantiza una mejor clasificación.
+
+La computadora proporciona la referencia de mayor capacidad. Su tiempo cercano a 48 ms permite procesar lotes, revisar capturas y comparar configuraciones. Sin embargo, utilizar exclusivamente la computadora eliminaría una contribución central del proyecto: demostrar que una red cuantizada puede ejecutarse dentro del presupuesto de memoria de un microcontrolador.
+
+La selección de plataforma depende del escenario. Para una estación fija con supervisión, la computadora ofrece mayor desempeño. Para demostraciones autónomas, la EYE reduce la cantidad de equipos. Para captura flexible, la interfaz móvil permite utilizar una cámara de mejor calidad sin transferir la inferencia a una nube. La arquitectura común mantiene las clases, la estructura de probabilidades y la trazabilidad, lo cual facilita comparar resultados entre perfiles.
+
+\subsection{Confianza, margen y calibración}
+\label{subsec:confianza-margen-y-calibracion}
+
+La salida Softmax se interpreta como una distribución relativa entre las cinco clases. La confianza principal es la probabilidad de la clase ganadora y el margen puede calcularse como la diferencia entre la primera y la segunda probabilidad. Un margen elevado indica que la red separa claramente la clase dominante; un margen pequeño revela competencia entre categorías visualmente semejantes.
+
+Es importante diferenciar confianza y exactitud. Una salida de 95 \% no significa automáticamente que el diagnóstico sea correcto en 95 \% de los casos. Para evaluar esa relación se utilizó el error esperado de calibración. El modelo robusto obtuvo un ECE de 2,01 \% en la partición analizada, resultado que sugiere una correspondencia razonable entre confianza y frecuencia de acierto.
+
+La calibración del modelo embebido debe estudiarse por separado, especialmente después de la cuantización. Los redondeos pueden alterar la distancia entre logits aunque la clase final permanezca igual. Por esta razón, la interfaz conserva probabilidades completas y no solo la etiqueta, permitiendo revisar casos de confianza baja o margen reducido.
+
+La clase no hoja y los indicadores de calidad actúan antes o junto a la decisión. Si la escena no contiene una muestra, la salida no debe registrarse como enfermedad. De forma similar, una imagen sobreexpuesta o desenfocada puede rechazarse aunque el modelo entregue alta confianza. Esta combinación evita utilizar Softmax como único criterio de validez.
+
+Para una versión de campo se recomienda definir umbrales con un conjunto de validación congelado, reportar curvas de confiabilidad y conservar una categoría de resultado incierto. El objetivo no es ocultar los casos difíciles, sino identificarlos para que el usuario repita la captura o solicite una evaluación especializada.
+
+\subsection{Tamaño de entrada y conservación de información}
+\label{subsec:tamano-de-entrada-y-conservacion-de-informacion}
+
+La entrada de 128 $\times$ 128 contiene 16 384 píxeles; la de 160 $\times$ 160 contiene 25 600; y la de 224 $\times$ 224 alcanza 50 176. El incremento de resolución conserva más detalle, pero aumenta memoria, operaciones y tiempo. El modelo compacto confirma el costo de reducir demasiado la información: su macro F1 fue casi ocho puntos menor que el modelo embebido principal.
+
+En 160 $\times$ 160 se preservan la forma general, el color y la textura media de la hoja, pero las lesiones pequeñas pueden desaparecer durante el redimensionamiento. El modelo de computadora aprovecha 224 $\times$ 224 y obtiene una mejora global. Sin embargo, elevar la entrada en la ESP32 no es automáticamente conveniente, porque la arena de tensores y la latencia crecerían.
+
+La información también se reduce antes del resize. La OV2640 utiliza RGB565, por lo que cada píxel posee menos niveles cromáticos que RGB888. La conversión expande los valores a ocho bits, pero no recupera los niveles que el sensor no representó. En cambio, las fotografías del iPhone parten de una respuesta de color y resolución distinta.
+
+La selección de la ROI compensa parcialmente esta pérdida al concentrar los píxeles sobre la hoja. Una ROI demasiado amplia desperdicia resolución en el fondo; una ROI demasiado estrecha recorta bordes o lesiones. Por ello, el recuadro se muestra en la interfaz y se conserva en los metadatos de cada sesión.
+
+Antes de aumentar la resolución se deben corregir enfoque, iluminación y ocupación de la ROI. Una imagen grande desenfocada no aporta más información útil. La secuencia recomendada es estabilizar el dominio de captura, medir el error por clase y, después, evaluar si el aumento de tamaño justifica el costo computacional.
+
+\subsection{Reproducibilidad, mantenimiento e impacto del software}
+\label{subsec:reproducibilidad-mantenimiento-e-impacto-del-software}
+
+La reproducibilidad se sustenta en el manifiesto maestro, los hashes SHA-256, las versiones de firmware y los metadatos de los modelos. El hash permite comprobar que una métrica corresponde exactamente al conjunto o al archivo TFLite documentado. Sin esta identificación, dos versiones con el mismo nombre podrían producir resultados distintos.
+
+Los servicios HTTP desacoplan la interfaz del firmware. La computadora consulta estado, transmisión, configuración, predicción y fotogramas mediante rutas definidas. Esta separación facilita modificar la interfaz sin reescribir la captura o la inferencia, y permite que otros clientes compatibles utilicen el mismo dispositivo.
+
+El almacenamiento de frame\_id evita una fuente frecuente de error: asociar una predicción con un fotograma posterior de la transmisión. La evidencia guardada contiene la imagen utilizada realmente por la IA, su ROI, el tensor cuando está disponible y el resultado. Esta trazabilidad es necesaria para depurar clasificaciones inesperadas y construir nuevas muestras de entrenamiento.
+
+El funcionamiento local también tiene implicaciones de privacidad y disponibilidad. Las imágenes no se envían a servicios externos y el sistema puede operar sin Internet. Las redes SoftAP y las contraseñas de demostración deben protegerse antes de una instalación permanente, pero la arquitectura reduce la exposición de datos frente a un servicio en la nube.
+
+El versionado y la recuperación de binarios disminuyen el riesgo durante el desarrollo. Cada placa posee un perfil específico y no debe recibir el firmware de otra plataforma. Conservar modelos anteriores, información de compilación y hashes permite regresar a una versión funcional cuando una optimización introduce errores.
+
+En términos de impacto, el software proporciona una base reutilizable para nuevos cultivos o categorías. La cámara, el preprocesamiento y las interfaces pueden mantenerse mientras se sustituye el modelo y el catálogo de etiquetas. La contribución más transferible es la arquitectura completa de adquisición, inferencia, registro y evaluación, no una cifra aislada de exactitud.
+
+\subsection{Limitaciones y mejoras prioritarias}
+\label{subsec:limitaciones-y-mejoras-prioritarias}
+
+\begin{itemize}
+\item Las categorías visuales no identifican por sí solas el agente causal ni reemplazan una evaluación especializada.
+\item La sección propia contiene pocos especímenes independientes y no representa toda la variabilidad de campo.
+\item Mildiu presenta recall bajo en los dominios propios para el modelo int8.
+\item El recinto controlado no representa todas las condiciones de iluminación y fondo.
+\item La comparación entre protocolos debe considerar que los modelos embebidos usan cinco folds y el robusto un holdout agrupado.
+\item La paridad exacta con kernels optimizados requiere comparar tensores intermedios y versiones de TFLM/ESP-NN.
+\end{itemize}
+
+Las mejoras prioritarias son capturar al menos 30 hojas independientes por clase como siguiente nivel, ampliar especialmente mildiu real, registrar cartas de color o referencia por sesión, aplicar entrenamiento consciente de cuantización, congelar conjuntos externos de prueba y evaluar segmentación o normalización de color únicamente cuando demuestren una mejora medible.

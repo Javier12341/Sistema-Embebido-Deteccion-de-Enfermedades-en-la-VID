@@ -1,0 +1,27 @@
+{
+  "connection": {
+    "host": "192.168.4.1",
+    "control_port": 80,
+    "stream_port": 81
+  },
+  "camera": {
+    "preview_fps": 8,
+    "jpeg_quality": 75,
+    "light_enabled": true,
+    "light_brightness": 45,
+    "roi": {
+      "enabled": true,
+      "x": 40,
+      "y": 55,
+      "width": 160,
+      "height": 160
+    },
+    "display_mode": "roi"
+  },
+  "registration": {
+    "operator": "",
+    "session_id": "",
+    "environment_id": "",
+    "source": "hoja_real"
+  }
+}

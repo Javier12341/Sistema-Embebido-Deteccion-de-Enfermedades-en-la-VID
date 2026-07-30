@@ -1,0 +1,137 @@
+\chapter{Resultados}
+\label{ch:resultados}
+
+\section{Resultados de clasificación}
+
+La \cref{tab:main-results} resume las versiones. El modelo anterior se evalúa en su prueba histórica de cuatro clases. Los modelos embebidos nuevos utilizan cinco particiones agrupadas. El modelo robusto corresponde a una validación agrupada de \num{586} imágenes.
+
+\begin{table}[H]
+\centering
+\caption{Resultados principales de los modelos.}
+\label{tab:main-results}
+\small
+\begin{tabularx}{\textwidth}{L{2.7cm}L{2.6cm}C{1.7cm}C{1.7cm}L{2.3cm}Y}
+\toprule
+\textbf{Modelo} & \textbf{Formato} & \textbf{Exactitud} & \textbf{Macro F1} & \textbf{Evaluación} & \textbf{Alcance}\\
+\midrule
+Legacy V1 & int8, \(160^2\) & \(97{,}23\%\) & \(95{,}44\%\) & Prueba histórica & 4 clases, sección pública.\\
+EYE compacto V1 & int8, \(128^2\) & \(80{,}42\%\) & \(79{,}52\%\) & 5 particiones & 5 clases, base unificada.\\
+Embebido V1 float & float32, \(160^2\) & \(92{,}55\%\) & \(91{,}42\%\) & 5 particiones & Referencia antes de cuantizar.\\
+Embebido V1 int8 & int8, \(160^2\) & \(87{,}15\%\) & \(87{,}17\%\) & 5 particiones & Versión para ESP32-S3.\\
+Laptop robusto V1 & float32, \(224^2\) & \(94{,}71\%\) & \(94{,}70\%\) & Holdout agrupado & Versión para computadora.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{model_performance.pdf}
+\caption{Comparación de exactitud y macro F1. Los protocolos se indican en la \cref{tab:main-results}.}
+\label{fig:model-performance}
+\end{figure}
+
+\section{Modelo embebido int8}
+
+Las predicciones agregadas de cinco particiones produjeron los recalls globales:
+
+\begin{table}[H]
+\centering
+\caption{Recall por clase del modelo embebido V1 int8.}
+\label{tab:embedded-recall}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Clase} & \textbf{Global} & \textbf{ESP32-S3-EYE} & \textbf{iPhone}\\
+\midrule
+Bacteriana & \(85{,}43\%\) & \(80{,}00\%\) & \(84{,}29\%\)\\
+Mildiu & \(75{,}74\%\) & \(41{,}67\%\) & \(26{,}67\%\)\\
+Oídio & \(89{,}54\%\) & \(75{,}00\%\) & \(60{,}00\%\)\\
+Saludables & \(97{,}03\%\) & \(97{,}14\%\) & \(96{,}18\%\)\\
+No hoja & \(99{,}00\%\) & \(98{,}00\%\) & \(100{,}00\%\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{recall_by_class.pdf}
+\caption{Recall por clase de los modelos seleccionados.}
+\label{fig:recall}
+\end{figure}
+
+La principal debilidad es mildiu en los dominios propios. Esto indica que el resultado global está favorecido por la sección pública, y justifica ampliar hojas reales de mildiu. Saludables y no hoja presentan alta sensibilidad.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{confusion_embedded.pdf}
+\caption{Matriz de confusión agregada del modelo embebido V1 int8.}
+\label{fig:conf-embedded}
+\end{figure}
+
+\section{Modelo robusto}
+
+En la partición agrupada del modelo robusto, la matriz fue:
+\[
+\begin{bmatrix}
+45&1&0&0&0\\
+2&200&8&8&0\\
+4&5&82&1&0\\
+1&1&0&207&0\\
+0&0&0&0&21
+\end{bmatrix}.
+\]
+Los recalls globales fueron \(97{,}83\,\%\), \(91{,}74\,\%\), \(89{,}13\,\%\), \(99{,}04\,\%\) y \(100\,\%\), respectivamente. El ECE fue \(2{,}01\,\%\), lo que indica una correspondencia razonable entre confianza y frecuencia de acierto en esa partición.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{confusion_laptop.pdf}
+\caption{Matriz de confusión del modelo robusto en validación agrupada.}
+\label{fig:conf-laptop}
+\end{figure}
+
+Por dominio, el macro F1 fue \(95{,}24\,\%\) en la sección pública, \(90{,}18\,\%\) en EYE y \(70{,}46\,\%\) en iPhone. El valor iPhone está afectado por la composición del fold, donde el recall de oídio fue cero. Por ello no se interpreta como incapacidad definitiva, sino como señal de que la cantidad y distribución de hojas de oídio deben aumentar.
+
+\section{Efecto de cuantización}
+
+La versión MobileNetV2 \(\alpha=0{,}75\) pasó de macro F1 \(91{,}42\,\%\) en float32 a \(87{,}17\,\%\) en int8: una diferencia de \(4{,}25\) puntos. La reducción permite disminuir el modelo y ejecutarlo con kernels enteros. Una etapa de entrenamiento consciente de cuantización puede recuperar parte de la pérdida.
+
+\section{Recursos}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{resource_footprint.pdf}
+\caption{Tamaño de los modelos publicados.}
+\label{fig:resources}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Recursos de las versiones embebidas.}
+\label{tab:resources}
+\begin{tabularx}{\textwidth}{L{3.4cm}C{2.3cm}C{2.5cm}C{2.4cm}Y}
+\toprule
+\textbf{Plataforma} & \textbf{Modelo} & \textbf{Aplicación} & \textbf{Arena usada} & \textbf{Partición}\\
+\midrule
+ESP32-S3-EYE & \SI{1.77}{\mega\byte} & \SI{3.18}{\mega\byte} & \(\sim\)\SI{910}{\kilo\byte} & \SI{6.29}{\mega\byte}\\
+ESP32-S3 N16R8 & \SI{1.77}{\mega\byte} & \SI{2.74}{\mega\byte} & \(\sim\)\SI{910}{\kilo\byte} & \SI{8.39}{\mega\byte}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La EYE dejó aproximadamente \SI{3.11}{\mega\byte} libres en su partición; la tarjeta genérica dejó \SI{5.65}{\mega\byte}. La inferencia física EYE se observó entre \SI{1.59}{\second} y \SI{1.61}{\second}. El modelo robusto de laptop presentó aproximadamente \SI{48}{\milli\second} por imagen en inferencia caliente durante su evaluación.
+
+\section{Verificaciones funcionales}
+
+Las verificaciones finales incluyeron:
+\begin{itemize}
+  \item XCLK a \SI{20}{\mega\hertz} y captura estable;
+  \item ROI efectiva y guardado del recorte;
+  \item transmisión de cámara y reconexión;
+  \item ejecución automática y manual;
+  \item control de iluminación LCD;
+  \item inferencia local, embebida y comparación;
+  \item página iPhone sin recursos de Internet;
+  \item restauración de binarios anteriores.
+\end{itemize}
+
+Una verificación continua anterior de \SI{600}{\second} registró 101 inferencias sin reinicios, abortos ni errores, lo que demostró estabilidad del flujo de cámara y red en la configuración usada.
+

@@ -1,0 +1,198 @@
+{
+  "registro": {
+    "fecha": "2026-07-28T12:49:38",
+    "frame_id": "16077",
+    "archivo": "images\\20260728_124938_744952_frame_16077_saludables.png",
+    "archivo_rgb565": "rgb565\\20260728_124938_744952_frame_16077_saludables.rgb565",
+    "archivo_roi": "roi_images\\20260728_124938_744952_frame_16077_saludables_roi.png",
+    "archivo_roi_rgb565": "roi_rgb565\\20260728_124938_744952_frame_16077_saludables_roi.rgb565",
+    "archivo_tensor_esp": "tensors\\esp32\\20260728_124938_744952_frame_16077_saludables.int8",
+    "archivo_tensor_laptop": "tensors\\laptop\\20260728_124938_744952_frame_16077_saludables.int8",
+    "archivo_metadatos": "metadata\\20260728_124938_744952_frame_16077_saludables.json",
+    "etiqueta_real": "saludables",
+    "fuente": "hoja_real",
+    "source_image_id": "P-SAL-001",
+    "specimen_id": "P-SAL-001-H02",
+    "prediccion_esp": "oidio",
+    "confianza_esp": "0.85937500",
+    "prediccion_laptop": "oidio",
+    "confianza_laptop": "0.84375000",
+    "coincidencia": "si",
+    "cuatro_probabilidades_esp": "{\"bacteriana\": 0.140625, \"mildiu\": 0, \"oidio\": 0.859375, \"saludables\": 0}",
+    "cuatro_probabilidades_laptop": "{\"bacteriana\": 0.15625, \"mildiu\": 0.0, \"oidio\": 0.84375, \"saludables\": 0.0}",
+    "brillo": "141.2110",
+    "contraste": "60.2279",
+    "nitidez": "497.7293",
+    "sombras": "0.3789",
+    "sobreexposicion": "0.3203",
+    "brillo_lcd": "45",
+    "latencia_esp_ms": "12120",
+    "diferencia_int8_maxima": "4",
+    "entrada_identica": "si",
+    "valores_entrada_diferentes": "0",
+    "diferencia_int8_entrada_maxima": "0",
+    "fnv1a_rgb565": "6dd130bf",
+    "fnv1a_roi_rgb565": "1906d519",
+    "fnv1a_tensor_esp": "3cb5b94f",
+    "fnv1a_tensor_laptop": "3cb5b94f",
+    "fnv1a_tensor_firmware": "3cb5b94f",
+    "calidad_valida": "si",
+    "puntaje_calidad": "96.21",
+    "motivos_calidad": "",
+    "roi_enabled": "si",
+    "roi_x": "40",
+    "roi_y": "55",
+    "roi_width": "160",
+    "roi_height": "160",
+    "camera_format": "RGB565-LE",
+    "sensor_settings": "{\"available_controls\": 0, \"camera_format\": \"RGB565-LE\", \"controls\": {\"auto_white_balance\": {\"supported\": false}, \"autogain\": {\"supported\": false}, \"brightness\": {\"supported\": false}, \"contrast\": {\"supported\": false}, \"exposure_absolute\": {\"supported\": false}, \"exposure_auto\": {\"supported\": false}, \"gain\": {\"supported\": false}, \"saturation\": {\"supported\": false}}, \"height\": 240, \"width\": 240, \"xclk_hz\": 20000000}",
+    "firmware_version": "grape-ai-wifi-1.2.1-roi",
+    "model_sha256": "a442e16bafce5f98eb3909dc82455508e5821474b92633d75501591b0b6bd77c",
+    "laptop_backend": "tensorflow_builtin_without_default_delegates",
+    "notas": "campana=ROI_REAL_V1; prueba=05; toma=01; tamano=mediana; posicion=centrada; cara=haz; apoyo=bajo_fijo; diagnostico=experto_confirmado"
+  },
+  "prediccion_esp32": {
+    "valid": true,
+    "running": false,
+    "request_id": 10,
+    "frame_id": 16077,
+    "best_index": 2,
+    "class_name": "oidio",
+    "confidence": 0.859375,
+    "margin": 0.71875,
+    "latency_ms": 12120,
+    "completed_at_ms": 691446,
+    "frame_fnv1a": "6dd130bf",
+    "input_fnv1a": "3cb5b94f",
+    "roi": {
+      "enabled": true,
+      "x": 40,
+      "y": 55,
+      "width": 160,
+      "height": 160
+    },
+    "probabilities": {
+      "bacteriana": 0.140625,
+      "mildiu": 0,
+      "oidio": 0.859375,
+      "saludables": 0
+    },
+    "raw_scores_int8": {
+      "bacteriana": -92,
+      "mildiu": -128,
+      "oidio": 92,
+      "saludables": -128
+    }
+  },
+  "prediccion_laptop": {
+    "best_label": "oidio",
+    "confidence": 0.84375,
+    "margin": 0.6875,
+    "scores": {
+      "bacteriana": 0.15625,
+      "mildiu": 0.0,
+      "oidio": 0.84375,
+      "saludables": 0.0
+    },
+    "raw_scores": {
+      "bacteriana": -88,
+      "mildiu": -128,
+      "oidio": 88,
+      "saludables": -128
+    },
+    "inconclusive": false,
+    "diagnosis": "oidio"
+  },
+  "comparacion": {
+    "same_class": true,
+    "raw_differences": {
+      "bacteriana": 4,
+      "mildiu": 0,
+      "oidio": 4,
+      "saludables": 0
+    },
+    "max_raw_difference": 4,
+    "input_exact": true,
+    "input_different_values": 0,
+    "input_max_difference": 0,
+    "input_mean_difference": 0.0,
+    "esp_input_fnv1a": "3cb5b94f",
+    "laptop_input_fnv1a": "3cb5b94f",
+    "firmware_input_fnv1a": "3cb5b94f",
+    "firmware_hash_matches_download": true
+  },
+  "calidad": {
+    "brightness": 141.21099853515625,
+    "contrast": 60.22791290283203,
+    "sharpness": 497.7293395996094,
+    "shadows": 0.37890625,
+    "overexposed": 0.3203125,
+    "light_status": "adecuada",
+    "focus_status": "buena",
+    "valid": true,
+    "quality_score": 96.21389282226563,
+    "reasons": [],
+    "recommendations": []
+  },
+  "roi": {
+    "enabled": true,
+    "x": 40,
+    "y": 55,
+    "width": 160,
+    "height": 160
+  },
+  "dispositivo": {
+    "device": "ESP32-S3-EYE",
+    "firmware": "grape-ai-wifi-1.2.1-roi",
+    "model_size_bytes": 2743600,
+    "settings": {
+      "auto_inference": false,
+      "inference_interval_ms": 4000,
+      "preview_fps": 8,
+      "jpeg_quality": 65,
+      "light_enabled": true,
+      "light_brightness": 45,
+      "roi": {
+        "enabled": true,
+        "x": 40,
+        "y": 55,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "sensor": {
+      "camera_format": "RGB565-LE",
+      "width": 240,
+      "height": 240,
+      "xclk_hz": 20000000,
+      "controls": {
+        "brightness": {
+          "supported": false
+        },
+        "contrast": {
+          "supported": false
+        },
+        "saturation": {
+          "supported": false
+        },
+        "auto_white_balance": {
+          "supported": false
+        },
+        "autogain": {
+          "supported": false
+        },
+        "gain": {
+          "supported": false
+        },
+        "exposure_auto": {
+          "supported": false
+        },
+        "exposure_absolute": {
+          "supported": false
+        }
+      },
+      "available_controls": 0
+    }
+  },
+  "model_sha256": "a442e16bafce5f98eb3909dc82455508e5821474b92633d75501591b0b6bd77c"
+}

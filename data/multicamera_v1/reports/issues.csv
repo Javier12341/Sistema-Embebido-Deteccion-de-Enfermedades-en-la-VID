@@ -1,0 +1,81 @@
+﻿severity,image_id,source_device,label,status,split_group_id,notes
+medium,EYE-0085,esp32_s3_eye,oidio,review_quality,UVA_P004-H014,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0099,esp32_s3_eye,oidio,review_quality,UVA_P004-H017,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0100,esp32_s3_eye,oidio,review_quality,UVA_P004-H017,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0123,esp32_s3_eye,mildiu,review_quality,UVA_P005-H021,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0124,esp32_s3_eye,mildiu,review_quality,UVA_P005-H021,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0127,esp32_s3_eye,mildiu,review_quality,UVA_P005-H021,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0128,esp32_s3_eye,mildiu,review_quality,UVA_P005-H021,INCLINACION=-15; Quality warning: sobreexposicion
+medium,EYE-0129,esp32_s3_eye,mildiu,review_quality,UVA_P005-H022,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0130,esp32_s3_eye,mildiu,review_quality,UVA_P005-H022,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0131,esp32_s3_eye,mildiu,review_quality,UVA_P005-H022,INCLINACION=+15; Quality warning: sobreexposicion
+medium,EYE-0132,esp32_s3_eye,mildiu,review_quality,UVA_P005-H022,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0133,esp32_s3_eye,mildiu,review_quality,UVA_P005-H022,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0134,esp32_s3_eye,mildiu,review_quality,UVA_P005-H022,INCLINACION=-15; Quality warning: sobreexposicion
+medium,EYE-0135,esp32_s3_eye,mildiu,review_quality,UVA_P005-H023,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0136,esp32_s3_eye,mildiu,review_quality,UVA_P005-H023,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0137,esp32_s3_eye,mildiu,review_quality,UVA_P005-H023,INCLINACION=+15; Quality warning: sobreexposicion
+medium,EYE-0138,esp32_s3_eye,mildiu,review_quality,UVA_P005-H023,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0139,esp32_s3_eye,mildiu,review_quality,UVA_P005-H023,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0142,esp32_s3_eye,mildiu,review_quality,UVA_P005-H024,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0171,esp32_s3_eye,bacteriana,review_quality,UVA_P006-H029,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0195,esp32_s3_eye,bacteriana,review_quality,UVA_P007-H033,FRONTAL; Quality warning: sobreexposicion
+medium,EYE-0231,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH001
+medium,EYE-0232,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH002
+medium,EYE-0233,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH001
+medium,EYE-0234,esp32_s3_eye,no_hoja,review_quality,NEG_HAND,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH003
+medium,EYE-0235,esp32_s3_eye,no_hoja,review_quality,NEG_HAND,NO HOJA; Quality warning: sombras excesivas; sobreexposicion; Negative scene grouped from UVA_P008-NH004
+medium,EYE-0236,esp32_s3_eye,no_hoja,review_quality,NEG_HAND,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH005
+medium,EYE-0237,esp32_s3_eye,no_hoja,review_quality,NEG_HAND,NO HOJA; Quality warning: sombras excesivas; Negative scene grouped from UVA_P008-NH007
+medium,EYE-0238,esp32_s3_eye,no_hoja,review_quality,NEG_BAG,NO HOJA; Quality warning: sombras excesivas; sobreexposicion; Negative scene grouped from UVA_P008-NH006
+medium,EYE-0239,esp32_s3_eye,no_hoja,review_quality,NEG_BAG,NO HOJA; Quality warning: sombras excesivas; sobreexposicion; Negative scene grouped from UVA_P008-NH007
+medium,EYE-0240,esp32_s3_eye,no_hoja,review_quality,NEG_MATCHBOX,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH008
+medium,EYE-0241,esp32_s3_eye,no_hoja,review_quality,NEG_RING,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH009
+medium,EYE-0242,esp32_s3_eye,no_hoja,review_quality,NEG_RING,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH010
+medium,EYE-0243,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH011
+medium,EYE-0244,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH012
+medium,EYE-0245,esp32_s3_eye,no_hoja,review_quality,NEG_BLACK_PAPER,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH013
+medium,EYE-0246,esp32_s3_eye,no_hoja,review_quality,NEG_BLACK_PAPER,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH014
+medium,EYE-0247,esp32_s3_eye,no_hoja,review_quality,NEG_BLACK_PAPER,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH015
+medium,EYE-0248,esp32_s3_eye,no_hoja,review_quality,NEG_PURPLE_PAPER,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH016
+medium,EYE-0249,esp32_s3_eye,no_hoja,review_quality,NEG_PURPLE_PAPER,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH017}
+medium,EYE-0250,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH018
+medium,EYE-0251,esp32_s3_eye,no_hoja,review_quality,NEG_BILL10,Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH019
+medium,EYE-0252,esp32_s3_eye,no_hoja,review_quality,NEG_BILL10,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH020
+medium,EYE-0253,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH021
+medium,EYE-0254,esp32_s3_eye,no_hoja,review_quality,NEG_HAND,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH022
+medium,EYE-0255,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH023
+medium,EYE-0256,esp32_s3_eye,no_hoja,review_quality,NEG_RED_CHIP,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH024
+medium,EYE-0258,esp32_s3_eye,no_hoja,review_quality,NEG_BLACK_DEBRIS,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH026
+medium,EYE-0259,esp32_s3_eye,no_hoja,review_quality,NEG_BLACK_DEBRIS,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH027
+medium,EYE-0260,esp32_s3_eye,no_hoja,review_quality,NEG_TINY_OBJECT,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH028
+medium,EYE-0261,esp32_s3_eye,no_hoja,review_quality,NEG_ELECTRONIC_PARTS,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH029
+medium,EYE-0262,esp32_s3_eye,no_hoja,review_quality,NEG_ELECTRONIC_PARTS,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH030
+medium,EYE-0263,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH031
+medium,EYE-0265,esp32_s3_eye,no_hoja,review_quality,NEG_MARK,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH033
+medium,EYE-0266,esp32_s3_eye,no_hoja,review_quality,NEG_COIN,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH034
+medium,EYE-0267,esp32_s3_eye,no_hoja,review_quality,NEG_OTHER_LEAF_COIN,NO HOJA; Quality warning: sobreexposicion; Negative contains a non-target leaf and a coin; confirm scope of no_hoja; Negative scene grouped from UVA_P008-NH035
+medium,EYE-0270,esp32_s3_eye,no_hoja,review_quality,NEG_ELECTRONIC_PARTS,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH039
+medium,EYE-0271,esp32_s3_eye,no_hoja,review_quality,NEG_ELECTRONIC_PARTS,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH038
+medium,EYE-0272,esp32_s3_eye,no_hoja,review_quality,NEG_HAND,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH040
+medium,EYE-0273,esp32_s3_eye,no_hoja,review_quality,NEG_BRACELET,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH041
+medium,EYE-0274,esp32_s3_eye,no_hoja,review_quality,NEG_BRACELET,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH042
+medium,EYE-0275,esp32_s3_eye,no_hoja,review_quality,NEG_GLASSES,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH043
+medium,EYE-0276,esp32_s3_eye,no_hoja,review_quality,NEG_LIGHTER,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH044
+medium,EYE-0277,esp32_s3_eye,no_hoja,review_quality,NEG_RECTANGLES,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH045
+medium,EYE-0278,esp32_s3_eye,no_hoja,review_quality,NEG_ID_CARD,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH046
+medium,EYE-0279,esp32_s3_eye,no_hoja,review_quality,NEG_MONEY,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH047
+medium,EYE-0280,esp32_s3_eye,no_hoja,review_quality,NEG_STRIP,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH048
+medium,EYE-0281,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH049
+medium,EYE-0282,esp32_s3_eye,no_hoja,review_quality,NEG_EMPTY_BASE,NO HOJA; Quality warning: sobreexposicion; Negative scene grouped from UVA_P008-NH050
+medium,IPH-0134,iphone_13,oidio,ready_local_group_unpaired,IPH-O03,Original filename: photo_2026-07-29_00-33-24.jpg
+medium,IPH-0135,iphone_13,oidio,ready_local_group_unpaired,IPH-O03,Original filename: photo_2026-07-29_00-33-26.jpg
+medium,IPH-0136,iphone_13,oidio,ready_local_group_unpaired,IPH-O03,Original filename: photo_2026-07-29_00-33-27.jpg
+medium,IPH-0137,iphone_13,oidio,ready_local_group_unpaired,IPH-O03,Original filename: photo_2026-07-29_00-33-29.jpg
+medium,IPH-0138,iphone_13,oidio,ready_local_group_unpaired,IPH-O04,Original filename: photo_2026-07-29_00-33-31.jpg
+medium,IPH-0139,iphone_13,oidio,ready_local_group_unpaired,IPH-O04,Original filename: photo_2026-07-29_00-33-32.jpg
+medium,IPH-0140,iphone_13,oidio,ready_local_group_unpaired,IPH-O04,Original filename: photo_2026-07-29_00-33-34.jpg
+medium,IPH-0141,iphone_13,oidio,ready_local_group_unpaired,IPH-O04,Original filename: photo_2026-07-29_00-33-36.jpg
+medium,IPH-0142,iphone_13,oidio,ready_local_group_unpaired,IPH-O04,Original filename: photo_2026-07-29_00-33-38.jpg
+medium,IPH-0143,iphone_13,oidio,ready_local_group_unpaired,IPH-O04,Original filename: photo_2026-07-29_00-33-39.jpg
+low,IPH-0204,iphone_13,saludables,exact_duplicate,UVA_P002-H09,Original filename: photo_2026-07-29_00-40-11 (2).jpg; exact duplicate of IPH-0203

@@ -1,0 +1,22 @@
+idf_component_register(
+    SRCS
+        "main.cc"
+        "app_video.c"
+        "grape_camera.c"
+        "network_api.cc"
+        "model/grape_leaf_model_data.cc"
+    INCLUDE_DIRS
+        "."
+        "model"
+    REQUIRES
+        esp_event
+        esp_http_server
+        esp_netif
+        esp_new_jpeg
+        esp_system
+        esp_timer
+        esp_wifi
+        heap
+        cjson
+        nvs_flash
+)

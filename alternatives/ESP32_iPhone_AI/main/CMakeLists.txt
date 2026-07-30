@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "main.cc"
+        "model/grape_leaf_model_data.cc"
+    INCLUDE_DIRS
+        "."
+        "model"
+    REQUIRES
+        esp_event
+        esp_http_server
+        esp_netif
+        esp_system
+        esp_timer
+        esp_wifi
+        heap
+        nvs_flash
+        esp-nn
+        esp-tflite-micro
+)

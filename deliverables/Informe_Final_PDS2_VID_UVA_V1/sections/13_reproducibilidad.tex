@@ -1,0 +1,109 @@
+\chapter{Reproducibilidad y organización}
+\label{ch:reproducibilidad}
+
+\section{Estructura}
+
+La zona de trabajo utiliza una raíz corta para evitar errores de rutas en Windows:
+
+\begin{lstlisting}[style=vidcode,caption={Estructura lógica del proyecto.}]
+C:\VID_AI
+|-- data
+|   |-- original
+|   |-- multicamera_v1
+|   |   |-- manifests
+|   |   `-- captures
+|   `-- captures
+|-- models
+|   |-- registry.json
+|   |-- legacy_v1
+|   |-- embedded_v1
+|   `-- laptop_robust_v1
+|-- python
+|   |-- src
+|   |-- notebooks
+|   `-- .venv
+|-- firmware
+|-- alternatives
+|   `-- ESP32_iPhone_AI
+|-- tools
+|-- archive
+`-- deliverables
+\end{lstlisting}
+
+Los datos originales no se modifican. Los resultados derivados se identifican mediante manifiesto y hash. Entornos virtuales y compilaciones no forman parte de las entregas.
+
+\section{Entorno Python}
+
+En Windows:
+\begin{lstlisting}[style=vidcode,language=bash,caption={Creación de entorno y dependencias.}]
+cd C:\VID_AI\python
+py -3.11 -m venv .venv
+.\.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install tensorflow pyside6 numpy pillow pandas
+pip install scikit-learn matplotlib seaborn jupyter
+\end{lstlisting}
+
+La versión exacta instalada debe registrarse:
+\begin{lstlisting}[style=vidcode,language=bash]
+python --version
+pip freeze > requirements-lock.txt
+\end{lstlisting}
+
+\section{Aplicación}
+
+La aplicación se inicia desde el lanzador proporcionado o directamente:
+\begin{lstlisting}[style=vidcode,language=bash]
+cd C:\VID_AI
+python\.\.venv\Scripts\python.exe python\src\app.py
+\end{lstlisting}
+
+El selector de modelos consulta el registro. Si un hash no coincide, la versión debe marcarse como no válida para paridad.
+
+\section{Firmware}
+
+Con una terminal ESP-IDF:
+\begin{lstlisting}[style=vidcode,language=bash]
+cd C:\VID_AI\firmware\esp32_s3_eye
+idf.py set-target esp32s3
+idf.py build
+idf.py -p COM12 flash monitor
+\end{lstlisting}
+
+Para la tarjeta genérica se usa su proyecto correspondiente. Debe confirmarse el puerto en el Administrador de dispositivos:
+\begin{lstlisting}[style=vidcode,language=bash]
+python -m serial.tools.list_ports
+\end{lstlisting}
+
+\section{Compilación del informe}
+
+La carpeta del informe se abre directamente en TeXstudio. Se selecciona XeLaTeX como compilador y Biber como bibliografía. En consola:
+\begin{lstlisting}[style=vidcode,language=bash]
+latexmk -xelatex -interaction=nonstopmode main.tex
+\end{lstlisting}
+
+Si la bibliografía no aparece:
+\begin{lstlisting}[style=vidcode,language=bash]
+xelatex main.tex
+biber main
+xelatex main.tex
+xelatex main.tex
+\end{lstlisting}
+
+\section{Lista de verificación}
+
+\begin{enumerate}
+  \item Confirmar hash de manifiesto y modelo.
+  \item Confirmar orden de etiquetas.
+  \item Registrar ROI, cámara y firmware.
+  \item Mantener juntos todos los registros del mismo espécimen.
+  \item Evaluar por clase y por dominio.
+  \item Verificar tamaño de partición y arena.
+  \item Guardar matrices, historia y configuración.
+  \item Conservar binario anterior antes de flashear.
+\end{enumerate}
+
+\begin{keybox}[Principio de reproducibilidad]
+Un resultado no queda definido únicamente por el porcentaje final. Deben conservarse la entrada, el grupo de datos, el preprocesamiento, el archivo de pesos, el hash, el entorno y la configuración de evaluación.
+\end{keybox}
+

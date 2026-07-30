@@ -1,0 +1,92 @@
+\chapter{Modelos de inteligencia artificial}
+\label{ch:modelos}
+
+\section{Diseño por plataforma}
+
+No existe un único modelo óptimo para todos los dispositivos. ``Más robusto'' significa mejor generalización y calibración dentro de un presupuesto, no solamente más parámetros. Se definieron tres niveles:
+
+\begin{enumerate}
+  \item \textbf{Compacto EYE:} minimiza memoria y tamaño.
+  \item \textbf{Embebido V1:} aumenta capacidad sin exceder flash ni latencia.
+  \item \textbf{Robusto laptop:} prioriza desempeño y utiliza float32.
+\end{enumerate}
+
+El modelo anterior se conserva como \texttt{legacy\_v1}. Es una versión verificable de cuatro clases y sirve para comparar compatibilidad con imágenes públicas y de Internet. Las versiones multicámara añaden no hoja.
+
+\section{Catálogo}
+
+\begin{table}[H]
+\centering
+\caption{Versiones verificables de modelos.}
+\label{tab:model-catalog}
+\small
+\begin{tabularx}{\textwidth}{L{3.3cm}L{2.8cm}L{1.9cm}L{1.4cm}Y}
+\toprule
+\textbf{ID} & \textbf{Arquitectura} & \textbf{Entrada} & \textbf{Formato} & \textbf{Destino}\\
+\midrule
+{\scriptsize\ttfamily legacy\_v1} & MobileNetV2 & \(160\times160\) & int8 & Compatibilidad, cuatro clases.\\
+{\scriptsize\ttfamily eye\_compact\_v1} & MobileNetV2 \(\alpha=0{,}35\) & \(128\times128\) & int8 & ESP32-S3-EYE con mínima huella.\\
+{\scriptsize\ttfamily embedded\_v1} & MobileNetV2 \(\alpha=0{,}75\) & \(160\times160\) & int8 & EYE y ESP32-S3 N16R8.\\
+{\scriptsize\ttfamily laptop\_robust\_v1} & EfficientNetV2-B0 & \(224\times224\) & float32 & Diagnóstico local en computadora.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modelo anterior de cuatro clases}
+
+El modelo anterior pesa \num{2743600} bytes y reconoce bacteriana, mildiu, oídio y saludables. Su entrada es int8 de \(160\times160\). Alcanzó \(97{,}23\,\%\) de exactitud y \(95{,}44\,\%\) de macro F1 en la prueba histórica. El resultado es útil dentro de su dominio, pero la presencia de imágenes muy similares entre particiones y la ausencia de no hoja justificaron una metodología nueva.
+
+Su SHA-256 es:
+\begin{center}
+\scriptsize\ttfamily
+A442E16BAFCE5F98EB3909DC82455508E5821474B92633D75501591B0B6BD77C
+\end{center}
+
+\section{Modelo compacto para EYE}
+
+MobileNetV2 \(\alpha=0{,}35\) reduce canales en los bloques. La entrada de \(128\times128\) disminuye activaciones y operaciones. El TFLite int8 ocupa \num{649856} bytes. Su función principal es ofrecer una versión de reserva pequeña y rápida que mantenga las cinco clases.
+
+La reducción de resolución puede perder lesiones pequeñas. Sin embargo, conserva contornos, distribución de color y texturas de escala media. Su utilidad se determina mediante macro F1 por dominio, no solo por tamaño.
+
+\section{Modelo embebido V1}
+
+MobileNetV2 \(\alpha=0{,}75\) y \(160\times160\) fue seleccionado como versión embebida principal. El archivo TFLite ocupa \num{1772432} bytes. Su multiplicador de ancho conserva más canales que el modelo compacto y todavía cabe en ambas placas.
+
+SHA-256:
+\begin{center}
+\scriptsize\ttfamily
+4D03F8FA4FB5E382AB162DD294AC7D60986EB5AD6021CDAC3C1F05B7560DEBC3
+\end{center}
+
+La cuantización es completamente entera. Esto permite usar TensorFlow Lite Micro y kernels optimizados. El mismo archivo puede cargarse en la computadora para paridad.
+
+\section{Modelo robusto de laptop}
+
+EfficientNetV2-B0 recibe \(224\times224\) y mantiene pesos float32. Su archivo Keras ocupa \num{43003646} bytes. La mayor entrada ayuda a preservar nervaduras, bordes y lesiones finas; el mayor número de parámetros mejora capacidad de representación. Su costo no es adecuado para la partición de una EYE, pero es razonable en una computadora.
+
+SHA-256:
+\begin{center}
+\scriptsize\ttfamily
+AD62196BD19991CC9C8A37461186A9C0211505DE80CBFCA005334E0D20C24ABC
+\end{center}
+
+\section{Transferencia de aprendizaje}
+
+Los modelos parten de pesos ImageNet. Las capas iniciales ya contienen detectores generales de bordes, colores y texturas. Se sustituye la cabeza por una salida de cinco clases. Primero se congela el \emph{backbone}; después se ajusta una parte de las capas superiores con una tasa de aprendizaje menor.
+
+Esta estrategia es adecuada cuando hay miles de archivos, pero pocas hojas físicas. Entrenar todos los pesos desde cero incrementaría riesgo de memorizar fondo, cámara o iluminación.
+
+\section{Metadatos y compatibilidad}
+
+Cada versión se describe mediante:
+\begin{itemize}
+  \item ID, arquitectura y formato;
+  \item forma y tipo de entrada;
+  \item etiquetas y orden exacto;
+  \item preprocesamiento;
+  \item hash de modelo y manifiesto;
+  \item métricas globales y por dominio;
+  \item destino, tamaño y latencia.
+\end{itemize}
+
+El orden de clases forma parte del contrato. Una salida numérica correcta con una lista de etiquetas diferente produciría un diagnóstico incorrecto. Por ello el firmware publica \texttt{model\_id}, \texttt{model\_sha256}, \texttt{input\_shape}, \texttt{labels} y \texttt{quantization}.

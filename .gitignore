@@ -1,0 +1,73 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Compilaciones y dependencias regenerables
+firmware/source/build/
+firmware/source/managed_components/
+alternatives/**/build/
+capture_station/**/build/
+firmware/experiments/multicamera5_fold0_exp/
+
+# Entrenamientos completos y resultados temporales
+models/candidates/
+results/candidates/
+results/training_multicamera_v1/
+data/grouped_splits/
+*.h5
+*.ckpt
+
+# Modelos históricos no publicados
+models/*.keras
+models/*.tflite
+!models/grape_leaf_mobilenetv2_int8.tflite
+
+# Modelos seleccionados para reproducción
+!models/releases/
+!models/releases/**
+
+# Imágenes y tensores locales. Publicar el dataset propio con Git LFS
+# o mediante el paquete de datos enlazado desde data/README.md.
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.bmp
+data/**/*.webp
+data/**/*.pdf
+data/**/*.rgb565
+data/**/*.tensor
+data/incoming/
+data/print_tests/
+**/*.rgb565
+**/*.tensor
+**/*.int8
+
+# Los manifiestos son pequeños y deben quedar versionados.
+!data/multicamera_v1/manifests/
+!data/multicamera_v1/manifests/*.csv
+!data/multicamera_v1/manifests/*.json
+
+# Binarios y productos de compilación
+firmware/**/*.bin
+firmware/**/*.elf
+firmware/**/*.map
+firmware/**/main/model/*_model_data.cc
+alternatives/**/*.bin
+alternatives/**/*.elf
+alternatives/**/*.map
+alternatives/**/main/model/*_model_data.cc
+baselines/**/*.zip
+deliverables/**/*.zip
+*.bin
+*.elf
+*.log
+
+# Gráficos de resultados regenerables
+results/**/*.png
+results/**/*.jpg
+results/**/*.jpeg
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

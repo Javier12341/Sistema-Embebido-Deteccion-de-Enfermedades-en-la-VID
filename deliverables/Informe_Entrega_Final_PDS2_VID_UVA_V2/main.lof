@@ -1,0 +1,11 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Arquitectura lógica multicámara del software.}}{4}{figure.caption.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Distribución de la base unificada por clase y procedencia.}}{5}{figure.caption.4}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Ejemplos representativos de clases y dominios de adquisición.}}{6}{figure.caption.5}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Selección y transformación de la región de interés.}}{8}{figure.caption.6}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Aplicación de computadora para adquisición, inferencia y registro.}}{10}{figure.caption.8}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Interfaz móvil alojada en la ESP32-S3.}}{11}{figure.caption.9}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Comparación de macro F1 por arquitectura y dominio.}}{15}{figure.caption.13}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Matriz de confusión acumulada del modelo embebido int8.}}{16}{figure.caption.15}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Matriz de confusión del modelo EfficientNetV2-B0.}}{17}{figure.caption.16}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Huella de almacenamiento de modelos y firmwares.}}{18}{figure.caption.18}%

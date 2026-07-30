@@ -1,0 +1,29 @@
+\chapter{Conclusiones}
+\label{ch:conclusiones}
+
+\begin{enumerate}
+  \item Se desarrolló un sistema multicámara funcional para clasificación visual de hojas de vid en cinco estados operativos: bacteriana, mildiu, oídio, saludables y no hoja. La solución ejecuta inferencia en computadora, ESP32-S3-EYE y ESP32-S3 N16R8.
+
+  \item La base se consolidó como un único conjunto de \num{2937} imágenes y \num{2138} grupos, con secciones pública y propia. La agrupación por hoja o imagen de origen evita que diferentes vistas del mismo espécimen se distribuyan entre entrenamiento y validación.
+
+  \item El modelo embebido MobileNetV2 \(\alpha=0{,}75\), \(160\times160\), int8 alcanzó \(87{,}15\,\%\) de exactitud y \(87{,}17\,\%\) de macro F1 en validación cruzada agrupada. Su tamaño de \SI{1.77}{\mega\byte}, arena aproximada de \SI{910}{\kilo\byte} y latencia EYE cercana a \SI{1.6}{\second} demuestran que la clasificación es viable dentro de las restricciones de la placa.
+
+  \item El modelo robusto EfficientNetV2-B0 obtuvo \(94{,}71\,\%\) de exactitud y \(94{,}70\,\%\) de macro F1 en una validación agrupada. Su resultado justifica mantener una versión de computadora, mientras el ESP32 utiliza una arquitectura adaptada a memoria y latencia.
+
+  \item La incorporación de una ROI real redujo fondo y fuentes LED dentro de la inferencia. La clase no hoja evitó que la red asignara obligatoriamente una enfermedad a escenas inválidas. Ambos cambios corrigen problemas distintos y son necesarios.
+
+  \item Las pruebas con las mismas hojas bajo iluminaciones diferentes demostraron que color, exposición y sensor influyen de manera sustancial. La iluminación controlada y el registro de dominio no son detalles de presentación, sino variables del sistema de medición.
+
+  \item La cuantización int8 permite almacenar y ejecutar la red en el microcontrolador, pero produjo una pérdida medible frente a float32. Esta pérdida puede reducirse mediante calibración representativa y entrenamiento consciente de cuantización.
+
+  \item El proyecto aplica contenidos de PDS2 en una cadena real: representación digital, operaciones binarias, transformaciones geométricas, histogramas, filtrado, convolución, análisis frecuencial, color, cuantización y evaluación estadística.
+
+  \item Las versiones obtenidas son verificables y reproducibles. No obstante, el incremento de calidad más importante será capturar más hojas físicas independientes, especialmente de mildiu, bajo condiciones documentadas. Aumentar archivos de una misma hoja no sustituye diversidad biológica.
+
+  \item El sistema debe entenderse como herramienta de apoyo a la inspección. La predicción visual no reemplaza la confirmación de un especialista ni identifica por sí sola el agente causal.
+\end{enumerate}
+
+\section*{Resultado final del curso}
+
+El trabajo alcanzó el objetivo de llevar una solución de visión artificial desde Python/Jupyter hasta hardware embebido. No se produjo únicamente un modelo: se obtuvo una base trazable, una metodología de evaluación, firmwares, interfaces, protocolos de captura y versiones recuperables. Esta integración constituye el resultado principal del proyecto.
+

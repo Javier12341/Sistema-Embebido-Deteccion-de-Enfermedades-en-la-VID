@@ -1,0 +1,94 @@
+\chapter{Hardware del sistema}
+\label{ch:hardware}
+
+\section{Criterios de selección}
+
+El hardware debía cumplir cuatro condiciones: cámara o recepción de imágenes, memoria externa suficiente para tensores, conectividad local y posibilidad de inferencia sin Internet. El ESP32-S3 fue seleccionado por integrar Wi-Fi, instrucciones vectoriales y un procesador Xtensa LX7 de dos núcleos con frecuencia de hasta \SI{240}{\mega\hertz} \cite{espressif_s3_datasheet}. La familia permite construir dos variantes complementarias: una unidad autónoma con cámara y una unidad que recibe imágenes de un teléfono.
+
+\section{ESP32-S3-EYE}
+
+La ESP32-S3-EYE utilizada está formada por una tarjeta principal MB V2.2 y una tarjeta frontal ESP32-S3-EYE-SUB V1.1. La guía oficial identifica un módulo ESP32-S3-WROOM-1 con \SI{8}{\mega\byte} de flash y \SI{8}{\mega\byte} de PSRAM octal, cámara de 2 megapíxeles, pantalla LCD, micrófono, acelerómetro, botones y lector microSD \cite{espressif_eye_guide}. La memoria PSRAM es decisiva: el fotograma, el modelo y la arena de tensores superan la SRAM interna disponible.
+
+\begin{table}[H]
+\centering
+\caption{Características relevantes de la ESP32-S3-EYE.}
+\label{tab:eye-hw}
+\begin{tabularx}{\textwidth}{L{4.2cm}Y}
+\toprule
+\textbf{Elemento} & \textbf{Especificación y función en el proyecto}\\
+\midrule
+SoC & ESP32-S3, dos núcleos Xtensa LX7, hasta \SI{240}{\mega\hertz}; aceleración vectorial para inferencia.\\
+Módulo & ESP32-S3-WROOM-1 con antena integrada.\\
+Memoria & \SI{8}{\mega\byte} flash y \SI{8}{\mega\byte} PSRAM octal.\\
+Cámara & OV2640, hasta \(1600\times1200\), usada en RGB565 a \(240\times240\).\\
+Óptica & Campo de visión nominal aproximado de \(66{,}5^\circ\).\\
+Pantalla & LCD SPI de \SI{1.3}{\inch}; se utiliza como fuente de luz blanca regulable.\\
+Interacción & Seis botones físicos disponibles; USB Serial/JTAG para programación y monitor.\\
+Periféricos & Micrófono MEMS digital, acelerómetro QMA7981 y ranura microSD.\\
+Alimentación & USB y opción de batería externa según la placa.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Sensor OV2640}
+
+El OV2640 entrega datos paralelos y admite formatos como RGB565, YUV422 y JPEG mediante controladores compatibles \cite{espressif_camera}. Se configuró un reloj XCLK de \SI{20}{\mega\hertz}. En la verificación más reciente la captura se mantuvo alrededor de 24 fotogramas por segundo antes de las tareas de codificación e inferencia, sin errores de sincronización.
+
+El formato de inferencia es RGB565 sin compresión. La vista para la computadora se codifica en JPEG de forma separada; por ello, cambiar la calidad JPEG modifica la observación remota, pero no el tensor que recibe la red.
+
+\section{ESP32-S3 N16R8}
+
+La segunda plataforma es una tarjeta genérica con un módulo ESP32-S3-WROOM-1-N16R8. La designación indica \SI{16}{\mega\byte} de flash y \SI{8}{\mega\byte} de PSRAM octal \cite{espressif_wroom_datasheet}. La inspección de memoria del dispositivo confirmó esas capacidades. Esta tarjeta no contiene cámara; funciona como servidor Wi-Fi y motor de inferencia para fotografías enviadas desde el iPhone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{esp32_s3_n16r8.jpg}
+\caption{ESP32-S3 N16R8 utilizado como procesador de inferencia para fotografías del teléfono.}
+\label{fig:s3-board}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Comparación funcional de los dos microcontroladores.}
+\label{tab:boards}
+\begin{tabularx}{\textwidth}{L{3.1cm}YY}
+\toprule
+ & \textbf{ESP32-S3-EYE} & \textbf{ESP32-S3 N16R8}\\
+\midrule
+Flash & \SI{8}{\mega\byte} & \SI{16}{\mega\byte}\\
+PSRAM & \SI{8}{\mega\byte} octal & \SI{8}{\mega\byte} octal\\
+Adquisición & OV2640 incorporada & Fotografía recibida del iPhone\\
+Interfaz & PySide6 en laptop y LCD & Página web alojada en el ESP32\\
+Conexión & SoftAP y USB & SoftAP y USB\\
+Modelo asignado & Compacto o embebido int8 & Embebido int8 de mayor capacidad\\
+Uso previsto & Dispositivo autónomo de campo & Cámara móvil de mayor calidad\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{iPhone 13}
+
+El iPhone 13 se utiliza como sensor externo y cliente web. El navegador obtiene la imagen mediante la API de cámara o fototeca, realiza el recorte central y genera un lienzo RGB de \(160\times160\). A continuación envía \num{76800} bytes al ESP32-S3. La inferencia no se ejecuta en el teléfono: el microcontrolador recibe la entrada y devuelve las probabilidades.
+
+Esta separación aporta dos ventajas. Primero, mejora resolución, enfoque y color respecto de la OV2640. Segundo, demuestra que el ESP32 puede operar como un nodo de IA independiente del sensor. La limitación es que la respuesta fotográfica del iPhone constituye un dominio propio y debe estar representada en el entrenamiento.
+
+\section{Computadora}
+
+La computadora cumple cuatro funciones: entrenamiento, inferencia robusta, visualización de la ESP32-S3-EYE y almacenamiento de capturas. El entrenamiento utiliza TensorFlow/Keras y puede ejecutarse localmente o en un entorno con GPU. La inferencia robusta opera con float32 y una entrada mayor. La aplicación PySide6 mantiene trabajos de red e inferencia fuera del hilo de interfaz para evitar bloqueos.
+
+\section{Ambiente controlado de adquisición}
+
+La base de adquisición mantiene constante la distancia entre cámara y muestra. Un fondo claro y mate reduce reflejos y facilita distinguir el contorno. La hoja debe ocupar aproximadamente entre 65 y \(90\,\%\) de la ROI. Las fuentes LED deben quedar fuera de la región inferida; un punto luminoso directo puede saturar el sensor y alterar la exposición de toda la escena.
+
+La iluminación es parte del sistema de medición. Las pruebas con el mismo grupo de hojas mostraron que una iluminación con dominante magenta indujo predicciones de oídio, mientras que una iluminación neutra produjo la clase saludable. Por ello se fijó un modo de luz, se uniformizó la base y se documentó la orientación de cada toma.
+
+\begin{keybox}[Condiciones de captura adoptadas]
+\begin{itemize}
+  \item Altura física fija y apoyo blanco solo cuando el tamaño de la hoja lo requiere.
+  \item Fondo claro, mate y sin dibujos dentro de la ROI.
+  \item Una sola hoja por toma, sin manos ni fuentes LED directas.
+  \item Cara y orientación registradas; exposición estable antes de capturar.
+  \item Enfoque verificado sobre nervaduras y bordes, no únicamente sobre el fondo.
+\end{itemize}
+\end{keybox}
+

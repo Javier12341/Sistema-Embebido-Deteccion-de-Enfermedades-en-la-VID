@@ -1,0 +1,148 @@
+\chapter{Base de datos unificada}
+\label{ch:datos}
+
+\section{Definición}
+
+Para este proyecto se considera \textbf{una sola base de datos}, descrita mediante un manifiesto maestro. La unidad física de almacenamiento puede estar repartida en carpetas, pero cada archivo pertenece al mismo catálogo y conserva procedencia, clase, cámara y grupo de origen. La base contiene dos secciones:
+
+\begin{enumerate}
+  \item \textbf{Sección pública:} imágenes obtenidas de un conjunto disponible en Internet, depuradas y organizadas para las cuatro clases originales.
+  \item \textbf{Sección propia:} fotografías de hojas y escenas sin hoja capturadas con ESP32-S3-EYE e iPhone 13 bajo un protocolo controlado.
+\end{enumerate}
+
+Esta definición evita hablar de bases incompatibles. Los dominios representan condiciones de adquisición dentro de un conjunto único. El modelo puede aprender información común y la evaluación puede revelar diferencias entre sensores.
+
+\section{Composición}
+
+El manifiesto contiene \num{2937} imágenes utilizables y \num{2138} grupos. La sección pública aporta \num{2393} imágenes. La sección propia aporta \num{544}: \num{282} de ESP32-S3-EYE y \num{262} de iPhone.
+
+\begin{table}[H]
+\centering
+\caption{Composición global por clase y dominio.}
+\label{tab:dataset-counts}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Clase} & \textbf{Pública} & \textbf{ESP32-S3-EYE} & \textbf{iPhone 13} & \textbf{Total}\\
+\midrule
+Bacteriana & 100 & 60 & 67 & 227\\
+Mildiu & 966 & 54 & 54 & 1074\\
+Oídio & 400 & 54 & 34 & 488\\
+Saludables & 927 & 62 & 56 & 1045\\
+No hoja & 0 & 52 & 51 & 103\\
+\midrule
+\textbf{Total} & \textbf{2393} & \textbf{282} & \textbf{262} & \textbf{2937}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.58\textwidth}
+\centering
+\includegraphics[width=\textwidth]{dataset_composition.pdf}
+\caption{Distribución por clase y dominio.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.38\textwidth}
+\centering
+\includegraphics[width=\textwidth]{dataset_domains.pdf}
+\caption{Participación de cada fuente.}
+\end{subfigure}
+\caption{Composición de la base unificada.}
+\label{fig:dataset}
+\end{figure}
+
+La clase mildiu tiene mucha mayor representación pública que bacteriana. En la sección propia la distribución es más uniforme y se añade no hoja. Durante el entrenamiento se utiliza muestreo o ponderación para que una clase numerosa no determine por sí sola la función de pérdida.
+
+\section{Sección pública}
+
+La colección inicial se auditó antes del entrenamiento. Se verificó que los archivos pudieran abrirse, se normalizaron etiquetas y se eliminaron \num{333} duplicados exactos. No se detectaron imágenes inválidas en el conjunto final. Su división histórica fue:
+
+\begin{table}[H]
+\centering
+\caption{División histórica de la sección pública de cuatro clases.}
+\label{tab:legacy-split}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Clase} & \textbf{Entrenamiento} & \textbf{Validación} & \textbf{Prueba} & \textbf{Total}\\
+\midrule
+Bacteriana & 70 & 15 & 15 & 100\\
+Mildiu & 676 & 144 & 146 & 966\\
+Oídio & 280 & 60 & 60 & 400\\
+Saludables & 648 & 139 & 140 & 927\\
+\midrule
+\textbf{Total} & \textbf{1674} & \textbf{358} & \textbf{361} & \textbf{2393}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Una revisión posterior identificó \num{154} pares potencialmente casi duplicados entre particiones históricas, que involucraban \num{300} imágenes. La nueva metodología no utiliza el nombre del archivo como única unidad: asigna un grupo de origen y conserva juntas todas las variantes relacionadas.
+
+\section{Sección propia multicámara}
+
+La sección propia se obtuvo con hojas reales previamente separadas por categoría. Para cada hoja se registraron cara, orientación, tamaño y condición de iluminación. La EYE capturó el fotograma completo y su ROI. El iPhone fotografió las mismas condiciones con mayor detalle y color. Las escenas de no hoja incluyeron caja vacía y objetos variados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{sample_grid.pdf}
+\caption{Ejemplos de las clases y dominios presentes en la base unificada.}
+\label{fig:samples}
+\end{figure}
+
+El conjunto propio contiene entre 9 y 11 hojas físicas independientes por enfermedad. Una misma hoja produce varias imágenes debido a cara, orientación o cámara; esas imágenes aumentan la variación observada, pero no equivalen a especímenes independientes. Esta distinción se mantiene en el manifiesto.
+
+\section{Manifiesto maestro}
+
+Cada fila incluye, según disponibilidad:
+\begin{itemize}
+  \item ruta y hash del archivo;
+  \item etiqueta normalizada;
+  \item dominio y dispositivo;
+  \item identificador de sesión, operador y ambiente;
+  \item identificador de espécimen e imagen de origen;
+  \item cara y orientación;
+  \item grupo de división;
+  \item advertencias de calidad y estado de inclusión.
+\end{itemize}
+
+El manifiesto V1 tiene SHA-256:
+\begin{center}
+\small\ttfamily
+c1d3765624789b84baeb5e98233082f1c62a938591226052a07245de5ab16e7a
+\end{center}
+
+El hash permite comprobar que los resultados corresponden exactamente al catálogo documentado.
+
+\section{Control de calidad}
+
+La auditoría multicámara marcó \num{69} capturas EYE para revisión visual y \num{36} candidatos a casi duplicado. Las advertencias no implican eliminación automática: una imagen oscura puede ser útil si representa una condición real, pero debe revisarse para evitar archivos movidos, desenfocados o sin la hoja correcta. Un registro de iPhone quedó excluido por no cumplir las condiciones.
+
+\section{División agrupada}
+
+Se utiliza \texttt{StratifiedGroupKFold} con cinco particiones y semilla 42 \cite{sklearn_grouped}. El algoritmo busca equilibrar clases, pero impone que un \texttt{split\_group\_id} aparezca en una sola partición. Esto evita filtración entre entrenamiento y validación.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+cell/.style={draw=vidborder,minimum width=18mm,minimum height=8mm,font=\small},
+arr/.style={-{Latex[length=2mm]},thick,vidgreen}
+]
+\node[cell,fill=bacterial!12] (a1) {Hoja A, cara 1};
+\node[cell,fill=bacterial!12,right=0pt of a1] (a2) {Hoja A, cara 2};
+\node[cell,fill=bacterial!12,right=0pt of a2] (a3) {Hoja A, iPhone};
+\node[cell,fill=vidsoft,right=8mm of a3] (b1) {Hoja B, EYE};
+\node[cell,fill=vidsoft,right=0pt of b1] (b2) {Hoja B, iPhone};
+\node[below=10mm of a2,font=\bfseries\color{bacterial}] (train) {Partición de entrenamiento};
+\node[below=10mm of b1,font=\bfseries\color{vidgreen}] (val) {Partición de validación};
+\draw[arr] (a2) -- (train);
+\draw[arr] (b1) -- (val);
+\end{tikzpicture}
+\caption{Principio de división por grupos: todas las vistas de una misma hoja permanecen juntas.}
+\label{fig:group-split}
+\end{figure}
+
+Los grupos iPhone \texttt{IPH-O03} e \texttt{IPH-O04} se mantienen como revisión externa. La aumentación se aplica después de dividir, solo sobre entrenamiento. De esta manera una transformación de una imagen de validación no puede aparecer en el aprendizaje.
+
+\section{Limitaciones de la base}
+
+La cantidad total de archivos es suficiente para producir modelos verificables, pero el número de plantas independientes limita la diversidad biológica. Las métricas se interpretan como desempeño dentro de los dominios documentados. Para aumentar generalización se requiere incorporar más plantas, parcelas, etapas de enfermedad, variedades, fondos y condiciones de luz, manteniendo la agrupación por espécimen.
+

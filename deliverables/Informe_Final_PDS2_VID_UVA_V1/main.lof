@@ -1,0 +1,30 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces ESP32-S3 N16R8 utilizado como procesador de inferencia para fotografías del teléfono.}}{10}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Arquitectura lógica multicámara.}}{12}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Composición de la base unificada.}}{16}{figure.caption.12}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Ejemplos de las clases y dominios presentes en la base unificada.}}{17}{figure.caption.14}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Principio de división por grupos: todas las vistas de una misma hoja permanecen juntas.}}{18}{figure.caption.15}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Selección y transformación de la región de interés.}}{21}{figure.caption.16}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Curvas de entrenamiento registradas para el modelo robusto de computadora.}}{29}{figure.caption.19}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Interfaz de computadora para adquisición, inferencia y registro.}}{32}{figure.caption.20}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces Interfaz móvil alojada en el ESP32-S3.}}{34}{figure.caption.21}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces Comparación de exactitud y macro F1. Los protocolos se indican en la \cref {tab:main-results}.}}{37}{figure.caption.23}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces Recall por clase de los modelos seleccionados.}}{38}{figure.caption.25}%
+\contentsline {figure}{\numberline {10.3}{\ignorespaces Matriz de confusión agregada del modelo embebido V1 int8.}}{38}{figure.caption.26}%
+\contentsline {figure}{\numberline {10.4}{\ignorespaces Matriz de confusión del modelo robusto en validación agrupada.}}{39}{figure.caption.27}%
+\contentsline {figure}{\numberline {10.5}{\ignorespaces Tamaño de los modelos publicados.}}{40}{figure.caption.28}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

@@ -1,0 +1,121 @@
+{
+  "registro": {
+    "fecha": "2026-07-19T04:06:10",
+    "frame_id": "15844",
+    "archivo": "images\\20260719_040610_207020_frame_15844_mildiu.png",
+    "archivo_rgb565": "rgb565\\20260719_040610_207020_frame_15844_mildiu.rgb565",
+    "archivo_tensor_esp": "tensors\\esp32\\20260719_040610_207020_frame_15844_mildiu.int8",
+    "archivo_tensor_laptop": "tensors\\laptop\\20260719_040610_207020_frame_15844_mildiu.int8",
+    "archivo_metadatos": "metadata\\20260719_040610_207020_frame_15844_mildiu.json",
+    "etiqueta_real": "mildiu",
+    "fuente": "otra",
+    "prediccion_esp": "bacteriana",
+    "confianza_esp": "0.82421875",
+    "prediccion_laptop": "mildiu",
+    "confianza_laptop": "0.99609375",
+    "coincidencia": "no",
+    "cuatro_probabilidades_esp": "{\"bacteriana\": 0.82421875, \"mildiu\": 0.00390625, \"oidio\": 0.15234375, \"saludables\": 0.01953125}",
+    "cuatro_probabilidades_laptop": "{\"bacteriana\": 0.00390625, \"mildiu\": 0.99609375, \"oidio\": 0.0, \"saludables\": 0.0}",
+    "brillo": "135.4257",
+    "contraste": "85.5530",
+    "nitidez": "326.8325",
+    "sombras": "26.4080",
+    "sobreexposicion": "10.9566",
+    "brillo_lcd": "40",
+    "latencia_esp_ms": "2035",
+    "diferencia_int8_maxima": "254",
+    "entrada_identica": "si",
+    "valores_entrada_diferentes": "0",
+    "diferencia_int8_entrada_maxima": "0",
+    "fnv1a_rgb565": "328a1db4",
+    "fnv1a_tensor_esp": "50b2ce26",
+    "fnv1a_tensor_laptop": "50b2ce26",
+    "fnv1a_tensor_firmware": "50b2ce26",
+    "calidad_valida": "no",
+    "puntaje_calidad": "58.64",
+    "motivos_calidad": "exceso de sombras; reflejos o zonas quemadas",
+    "notas": ""
+  },
+  "prediccion_esp32": {
+    "valid": true,
+    "running": false,
+    "request_id": 79,
+    "frame_id": 15844,
+    "best_index": 0,
+    "class_name": "bacteriana",
+    "confidence": 0.82421875,
+    "margin": 0.671875,
+    "latency_ms": 2035,
+    "completed_at_ms": 665987,
+    "frame_fnv1a": "328a1db4",
+    "input_fnv1a": "50b2ce26",
+    "probabilities": {
+      "bacteriana": 0.82421875,
+      "mildiu": 0.00390625,
+      "oidio": 0.15234375,
+      "saludables": 0.01953125
+    },
+    "raw_scores_int8": {
+      "bacteriana": 83,
+      "mildiu": -127,
+      "oidio": -89,
+      "saludables": -123
+    }
+  },
+  "prediccion_laptop": {
+    "best_label": "mildiu",
+    "confidence": 0.99609375,
+    "margin": 0.9921875,
+    "scores": {
+      "bacteriana": 0.00390625,
+      "mildiu": 0.99609375,
+      "oidio": 0.0,
+      "saludables": 0.0
+    },
+    "raw_scores": {
+      "bacteriana": -127,
+      "mildiu": 127,
+      "oidio": -128,
+      "saludables": -128
+    },
+    "inconclusive": false,
+    "diagnosis": "mildiu"
+  },
+  "comparacion": {
+    "same_class": false,
+    "raw_differences": {
+      "bacteriana": 210,
+      "mildiu": 254,
+      "oidio": 39,
+      "saludables": 5
+    },
+    "max_raw_difference": 254,
+    "input_exact": true,
+    "input_different_values": 0,
+    "input_max_difference": 0,
+    "input_mean_difference": 0.0,
+    "esp_input_fnv1a": "50b2ce26",
+    "laptop_input_fnv1a": "50b2ce26",
+    "firmware_input_fnv1a": "50b2ce26",
+    "firmware_hash_matches_download": true
+  },
+  "calidad": {
+    "brightness": 135.4257354736328,
+    "contrast": 85.55296325683594,
+    "sharpness": 326.83245849609375,
+    "shadows": 26.40798611111111,
+    "overexposed": 10.956597222222223,
+    "light_status": "adecuada",
+    "focus_status": "buena",
+    "valid": false,
+    "quality_score": 58.64446319580078,
+    "reasons": [
+      "exceso de sombras",
+      "reflejos o zonas quemadas"
+    ],
+    "recommendations": [
+      "ilumine la hoja de manera mas uniforme",
+      "reduzca el brillo y cambie el angulo de la placa"
+    ]
+  }
+}

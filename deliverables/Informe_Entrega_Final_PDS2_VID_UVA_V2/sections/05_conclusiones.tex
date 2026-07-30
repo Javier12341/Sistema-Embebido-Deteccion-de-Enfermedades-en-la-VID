@@ -1,0 +1,15 @@
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+\begin{enumerate}
+\item Se adaptó una solución de clasificación visual de hojas de vid a tres escalas de cómputo: computadora, ESP32-S3-EYE y ESP32-S3 N16R8. El software integra adquisición, preprocesamiento, inferencia, presentación y registro.
+\item La base unificada contiene 2937 imágenes y 2138 grupos de origen. La separación agrupada mantiene juntas las vistas de un mismo espécimen y reduce la filtración entre entrenamiento y validación.
+\item El modelo embebido MobileNetV2 $\alpha$ = 0,75, 160 $\times$ 160 e int8 alcanzó 87,15 \% de exactitud y 87,17 \% de macro F1. Su tamaño de 1,77 MB, arena aproximada de 910 kB y latencia cercana a 1,6 s demuestran viabilidad en ESP32-S3.
+\item El modelo EfficientNetV2-B0 para computadora obtuvo 94,71 \% de exactitud y 94,70 \% de macro F1. Su mayor desempeño justifica mantener una versión robusta para análisis local y comparación.
+\item La ROI real reduce información de fondo, mientras que la clase no hoja evita diagnósticos forzados sobre escenas inválidas. Ambas funciones resuelven problemas diferentes y complementarios.
+\item La iluminación, el sensor y el color influyen de manera significativa. Por ello, el control del ambiente y el registro del dominio son componentes del software y del proceso de medición, no detalles secundarios.
+\item La cuantización int8 habilitó la ejecución embebida, pero redujo 4,25 puntos el macro F1 frente a la versión float32. El entrenamiento consciente de cuantización y un conjunto representativo más amplio pueden reducir esta pérdida.
+\item Las pruebas demostraron conectividad local, inferencia sin nube, trazabilidad, operación móvil y estabilidad durante 600 s. El software no se limita al modelo, sino que incluye interfaces, servicios, registros y mecanismos de recuperación.
+\item La principal limitación es el número de hojas físicas independientes, especialmente para mildiu. Aumentar capturas de una misma hoja no sustituye la diversidad entre plantas, variedades y etapas de enfermedad.
+\item El resultado debe utilizarse como apoyo a la inspección. Una confianza alta expresa la preferencia del modelo entre las clases aprendidas, pero no equivale a una confirmación agronómica.
+\end{enumerate}

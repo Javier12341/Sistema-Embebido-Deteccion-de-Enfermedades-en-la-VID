@@ -1,0 +1,115 @@
+{
+  "registro": {
+    "fecha": "2026-07-19T04:16:26",
+    "frame_id": "30664",
+    "archivo": "images\\20260719_041626_323357_frame_30664_saludables.png",
+    "archivo_rgb565": "rgb565\\20260719_041626_323357_frame_30664_saludables.rgb565",
+    "archivo_tensor_esp": "tensors\\esp32\\20260719_041626_323357_frame_30664_saludables.int8",
+    "archivo_tensor_laptop": "tensors\\laptop\\20260719_041626_323357_frame_30664_saludables.int8",
+    "archivo_metadatos": "metadata\\20260719_041626_323357_frame_30664_saludables.json",
+    "etiqueta_real": "saludables",
+    "fuente": "otra",
+    "prediccion_esp": "saludables",
+    "confianza_esp": "0.67968750",
+    "prediccion_laptop": "oidio",
+    "confianza_laptop": "0.59375000",
+    "coincidencia": "no",
+    "cuatro_probabilidades_esp": "{\"bacteriana\": 0.2421875, \"mildiu\": 0, \"oidio\": 0.07421875, \"saludables\": 0.6796875}",
+    "cuatro_probabilidades_laptop": "{\"bacteriana\": 0.00390625, \"mildiu\": 0.0, \"oidio\": 0.59375, \"saludables\": 0.40234375}",
+    "brillo": "139.6021",
+    "contraste": "75.4700",
+    "nitidez": "129.8353",
+    "sombras": "21.2517",
+    "sobreexposicion": "1.4549",
+    "brillo_lcd": "40",
+    "latencia_esp_ms": "2033",
+    "diferencia_int8_maxima": "133",
+    "entrada_identica": "si",
+    "valores_entrada_diferentes": "0",
+    "diferencia_int8_entrada_maxima": "0",
+    "fnv1a_rgb565": "ec74bb4f",
+    "fnv1a_tensor_esp": "c2a20a3b",
+    "fnv1a_tensor_laptop": "c2a20a3b",
+    "fnv1a_tensor_firmware": "c2a20a3b",
+    "calidad_valida": "si",
+    "puntaje_calidad": "77.83",
+    "motivos_calidad": "",
+    "notas": ""
+  },
+  "prediccion_esp32": {
+    "valid": true,
+    "running": false,
+    "request_id": 155,
+    "frame_id": 30664,
+    "best_index": 3,
+    "class_name": "saludables",
+    "confidence": 0.6796875,
+    "margin": 0.4375,
+    "latency_ms": 2033,
+    "completed_at_ms": 1282854,
+    "frame_fnv1a": "ec74bb4f",
+    "input_fnv1a": "c2a20a3b",
+    "probabilities": {
+      "bacteriana": 0.2421875,
+      "mildiu": 0,
+      "oidio": 0.07421875,
+      "saludables": 0.6796875
+    },
+    "raw_scores_int8": {
+      "bacteriana": -66,
+      "mildiu": -128,
+      "oidio": -109,
+      "saludables": 46
+    }
+  },
+  "prediccion_laptop": {
+    "best_label": "oidio",
+    "confidence": 0.59375,
+    "margin": 0.19140625,
+    "scores": {
+      "bacteriana": 0.00390625,
+      "mildiu": 0.0,
+      "oidio": 0.59375,
+      "saludables": 0.40234375
+    },
+    "raw_scores": {
+      "bacteriana": -127,
+      "mildiu": -128,
+      "oidio": 24,
+      "saludables": -25
+    },
+    "inconclusive": true,
+    "diagnosis": "no_concluyente"
+  },
+  "comparacion": {
+    "same_class": false,
+    "raw_differences": {
+      "bacteriana": 61,
+      "mildiu": 0,
+      "oidio": 133,
+      "saludables": 71
+    },
+    "max_raw_difference": 133,
+    "input_exact": true,
+    "input_different_values": 0,
+    "input_max_difference": 0,
+    "input_mean_difference": 0.0,
+    "esp_input_fnv1a": "c2a20a3b",
+    "laptop_input_fnv1a": "c2a20a3b",
+    "firmware_input_fnv1a": "c2a20a3b",
+    "firmware_hash_matches_download": true
+  },
+  "calidad": {
+    "brightness": 139.60208129882812,
+    "contrast": 75.46996307373047,
+    "sharpness": 129.8352813720703,
+    "shadows": 21.25173611111111,
+    "overexposed": 1.4548611111111112,
+    "light_status": "adecuada",
+    "focus_status": "buena",
+    "valid": true,
+    "quality_score": 77.82740322536893,
+    "reasons": [],
+    "recommendations": []
+  }
+}

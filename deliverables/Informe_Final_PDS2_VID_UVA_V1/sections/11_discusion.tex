@@ -1,0 +1,83 @@
+\chapter{Discusión}
+\label{ch:discusion}
+
+\section{Interpretación general}
+
+Los resultados confirman que el problema puede resolverse en tres escalas de cómputo. La computadora alcanza el mayor desempeño; el modelo int8 conserva una métrica global superior al \(87\,\%\) y cabe en el ESP32-S3. El modelo compacto ofrece una alternativa menor. Esto demuestra que no es necesario ejecutar la red en una nube.
+
+La exactitud no es uniforme entre dominios. La diferencia entre sección pública y capturas propias es coherente con el cambio de dominio descrito en literatura \cite{mohanty2016plant}. Un modelo puede aprender correlaciones útiles con el fondo, iluminación o tipo de cámara si esas variables coinciden con una clase.
+
+\section{Iluminación y color}
+
+Las capturas iniciales EYE presentaron saturación media cercana a 10--\(12\,\%\), mientras que las imágenes públicas se situaban aproximadamente entre 29 y \(37\,\%\). Esta diferencia no significa por sí sola mala cámara; refleja iluminación, balance de blancos, impresión y RGB565.
+
+Las fotografías de iPhone con iluminación magenta indujeron predicciones de oídio en hojas saludables. Al cambiar a luz neutra, las mismas hojas fueron clasificadas como saludables. La red estaba respondiendo a una combinación de color y textura, no únicamente a lesiones. El aprendizaje obtenido es metodológicamente importante: la iluminación debe tratarse como variable controlada y también representarse mediante aumentación moderada.
+
+\section{ROI}
+
+El ROI eliminó LEDs y paredes de la entrada y aumentó la proporción ocupada por la hoja. Sin embargo, una ROI por sí sola no reconoce si hay hoja. Una caja vacía puede recibir alta confianza si el modelo carece de negativos. La clase no hoja resolvió ese vacío conceptual.
+
+La configuración fija funciona en el recinto actual. En campo, una ROI adaptable o segmentación de hoja podría mejorar ocupación. Su incorporación debe mantener el recorte reproducible y no eliminar lesiones.
+
+\section{Tamaño de entrada}
+
+\(160\times160\) reduce una imagen a \num{25600} píxeles, \num{76800} valores RGB. A esta escala se conservan forma general, color y textura media, pero lesiones pequeñas pueden desaparecer. \(224\times224\) conserva casi el doble de píxeles y beneficia a la laptop. \(128\times128\) reduce a \num{16384} píxeles y prioriza eficiencia.
+
+El tamaño mayor no garantiza mejor resultado si la cámara está desenfocada. Primero deben corregirse enfoque, exposición y dominio; después se justifica elevar resolución o capacidad.
+
+\section{Cuantización}
+
+Int8 redujo memoria y habilitó inferencia eficiente, pero el macro F1 disminuyó 4,25 puntos frente a la versión float del mismo candidato. La pérdida es mayor que el objetivo ideal de dos puntos. Esto sugiere entrenar con cuantización consciente y usar un conjunto representativo más amplio de EYE/iPhone.
+
+La entrada int8 no pierde niveles respecto del RGB888 porque se desplaza en \(-128\). La pérdida aparece en redondeos internos, pesos y activaciones; además, RGB565 ya redujo color antes de la red.
+
+\section{Generalización y cantidad de muestras}
+
+La base tiene \num{2937} imágenes, pero el conjunto propio contiene solo entre 9 y 11 hojas independientes por enfermedad. Varias orientaciones de una hoja ayudan a estabilidad geométrica, pero no capturan variación entre plantas. El siguiente incremento de calidad debe centrarse en nuevos especímenes, no en repetir indefinidamente la misma hoja.
+
+La clase bacteriana pública contiene 100 imágenes frente a 966 de mildiu y 927 saludables. La sección propia reduce esa desigualdad, pero aún se requieren más plantas. La agrupación evita que la métrica se infle por vistas casi idénticas.
+
+\section{Paridad numérica}
+
+Se consiguió identidad de entrada entre computadora y EYE en pruebas diagnósticas. Sin embargo, algunas configuraciones optimizadas presentaron diferencias de salida int8 mayores que dos unidades. Un perfil ANSI redujo ambigüedad, pero elevó el tiempo a aproximadamente \SI{12}{\second}. Por ello, el desempeño de clasificación y la paridad bit a bit se consideran verificaciones separadas.
+
+Para una demostración se utiliza el perfil que cumple memoria y latencia. Para una publicación definitiva de paridad se debe identificar el operador que difiere, verificar versiones de ESP-NN/TFLM y comparar tensores intermedios. No se atribuye la diferencia al modelo sin esa comprobación.
+
+\section{Vinculación con PDS2}
+
+El proyecto demuestra una cadena completa del curso:
+\begin{itemize}
+  \item el sensor muestrea y cuantiza una escena;
+  \item RGB565 representa una codificación binaria de color;
+  \item la ROI y el resize son transformaciones geométricas;
+  \item histogramas y filtros caracterizan la calidad;
+  \item una CNN ejecuta convoluciones espaciales aprendidas;
+  \item la cuantización int8 adapta la señal a hardware limitado;
+  \item las matrices de confusión cuantifican la salida del sistema.
+\end{itemize}
+
+Fourier y morfología aportan herramientas para analizar desenfoque y segmentar la hoja. Su inclusión futura sería válida si se demuestra una mejora frente a la cadena actual, no solo por añadir etapas.
+
+\section{Limitaciones}
+
+\begin{enumerate}
+  \item Las categorías visuales no sustituyen identificación del agente causal.
+  \item La sección propia tiene pocos especímenes independientes.
+  \item El recinto controlado no representa toda la iluminación de campo.
+  \item La evaluación robusta reportada corresponde a un holdout agrupado, mientras los modelos embebidos agregan cinco folds.
+  \item Mildiu presenta recall bajo en dominios propios para el modelo int8.
+  \item La paridad exacta con kernels optimizados requiere trabajo adicional.
+\end{enumerate}
+
+\section{Mejoras prioritarias}
+
+\begin{enumerate}
+  \item Capturar al menos 30 hojas independientes por clase como siguiente nivel y 100 por clase como meta.
+  \item Incluir hojas de distintas plantas, edades, variedades y parcelas.
+  \item Registrar una carta gris/color por sesión y fijar exposición y balance cuando el controlador lo permita.
+  \item Aplicar entrenamiento consciente de cuantización al modelo embebido.
+  \item Ampliar especialmente mildiu real en EYE/iPhone.
+  \item Evaluar segmentación de hoja y normalización Lab sin alterar síntomas.
+  \item Mantener un conjunto externo de Internet y otro de campo completamente congelados.
+\end{enumerate}
+

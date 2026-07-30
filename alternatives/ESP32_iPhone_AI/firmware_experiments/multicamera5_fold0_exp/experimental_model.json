@@ -1,0 +1,27 @@
+﻿{
+    "warning":  "EXPERIMENTAL: candidato fold_0 rechazado para publicacion; usar solo para integracion fisica",
+    "board":  "ESP32-S3 N16R8 16MB flash / 8MB PSRAM",
+    "model_id":  "multicamera5_mnv2_160_a075_fold0_exp",
+    "model_sha256":  "4D03F8FA4FB5E382AB162DD294AC7D60986EB5AD6021CDAC3C1F05B7560DEBC3",
+    "model_bytes":  1772432,
+    "input_shape":  [
+                        1,
+                        160,
+                        160,
+                        3
+                    ],
+    "input_dtype":  "int8",
+    "labels":  [
+                   "bacteriana",
+                   "mildiu",
+                   "oidio",
+                   "saludables",
+                   "no_hoja"
+               ],
+    "tensor_arena_reserved_bytes":  2621440,
+    "source_fold":  0,
+    "application_bytes":  2738656,
+    "application_partition_bytes":  8388608,
+    "free_partition_bytes":  5649952,
+    "built_at":  "2026-07-29T12:36:36.5196533-05:00"
+}

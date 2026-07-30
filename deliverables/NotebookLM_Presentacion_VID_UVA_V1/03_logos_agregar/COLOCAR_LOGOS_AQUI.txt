@@ -1,0 +1,12 @@
+Agregar en esta carpeta:
+
+1. Logo oficial de la Universidad Nacional de Piura.
+2. Logo oficial de la Facultad de Ciencias.
+3. Logo oficial de la Escuela Profesional de Ingeniería Electrónica y
+   Telecomunicaciones.
+
+Formato recomendado: PNG con fondo transparente, mínimo 1000 px en su lado
+mayor. No usar capturas pequeñas ni imágenes con marcas de agua.
+
+Después, subir los tres logos como fuentes al notebook junto con el informe y
+los documentos de apoyo.

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "folds": 5,
+  "labels": ["bacteriana", "mildiu", "oidio", "saludables", "no_hoja"],
+  "training": {
+    "batch_size": 16,
+    "epochs_head": 24,
+    "epochs_finetune": 16,
+    "learning_rate_head": 0.001,
+    "learning_rate_finetune": 0.0001,
+    "early_stopping_patience": 6
+  },
+  "targets": {
+    "eye": {
+      "primary_domain": "esp32_s3_eye",
+      "format": "int8",
+      "max_model_bytes": 3500000,
+      "candidates": [
+        {"id": "mnv2_128_a035", "architecture": "mobilenetv2", "input_size": 128, "alpha": 0.35, "dropout": 0.25, "fine_tune_layers": 35},
+        {"id": "mnv3s_128_a075", "architecture": "mobilenetv3small", "input_size": 128, "alpha": 0.75, "dropout": 0.25, "fine_tune_layers": 35},
+        {"id": "separable_128", "architecture": "separable_cnn", "input_size": 128, "dropout": 0.30, "fine_tune_layers": 0}
+      ]
+    },
+    "s3": {
+      "primary_domain": "iphone_13",
+      "format": "int8",
+      "max_model_bytes": 3500000,
+      "candidates": [
+        {"id": "mnv2_160_a075", "architecture": "mobilenetv2", "input_size": 160, "alpha": 0.75, "dropout": 0.25, "fine_tune_layers": 50},
+        {"id": "mnv2_160_a100", "architecture": "mobilenetv2", "input_size": 160, "alpha": 1.0, "dropout": 0.25, "fine_tune_layers": 55},
+        {"id": "mnv3s_160_a075", "architecture": "mobilenetv3small", "input_size": 160, "alpha": 0.75, "dropout": 0.25, "fine_tune_layers": 45}
+      ]
+    },
+    "laptop": {
+      "primary_domain": "balanced_multidomain",
+      "format": "float32",
+      "max_model_bytes": 150000000,
+      "candidates": [
+        {"id": "efficientnetv2b0_224", "architecture": "efficientnetv2b0", "input_size": 224, "dropout": 0.30, "fine_tune_layers": 60},
+        {"id": "mobilenetv3large_224", "architecture": "mobilenetv3large", "input_size": 224, "alpha": 1.0, "dropout": 0.30, "fine_tune_layers": 60},
+        {"id": "efficientnetb0_224", "architecture": "efficientnetb0", "input_size": 224, "dropout": 0.30, "fine_tune_layers": 60}
+      ]
+    }
+  },
+  "acceptance": {
+    "minimum_recall_each_leaf_class": 0.70,
+    "minimum_no_leaf_recall": 0.90,
+    "minimum_macro_f1_gain": 0.05,
+    "maximum_legacy_drop": 0.03,
+    "maximum_int8_f1_drop": 0.02
+  }
+}

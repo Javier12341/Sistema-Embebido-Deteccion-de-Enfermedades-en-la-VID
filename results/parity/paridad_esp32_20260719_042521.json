@@ -1,0 +1,549 @@
+{
+  "tests": 20,
+  "exact_input_rate": 1.0,
+  "same_class_rate": 0.0,
+  "maximum_int8_difference": 253,
+  "acceptance": false,
+  "rows": [
+    {
+      "test": 1,
+      "request_id": 242,
+      "frame_id": 42396,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 242,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "e3c29a48",
+      "laptop_input_fnv1a": "e3c29a48",
+      "firmware_input_fnv1a": "e3c29a48",
+      "esp_raw": {
+        "bacteriana": -90,
+        "mildiu": -119,
+        "oidio": -99,
+        "saludables": 51
+      },
+      "laptop_raw": {
+        "bacteriana": -127,
+        "mildiu": 123,
+        "oidio": -124,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 2,
+      "request_id": 243,
+      "frame_id": 42458,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 243,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "61651ca8",
+      "laptop_input_fnv1a": "61651ca8",
+      "firmware_input_fnv1a": "61651ca8",
+      "esp_raw": {
+        "bacteriana": -88,
+        "mildiu": -120,
+        "oidio": -107,
+        "saludables": 59
+      },
+      "laptop_raw": {
+        "bacteriana": -127,
+        "mildiu": 123,
+        "oidio": -124,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 3,
+      "request_id": 244,
+      "frame_id": 42522,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 247,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "b0a16790",
+      "laptop_input_fnv1a": "b0a16790",
+      "firmware_input_fnv1a": "b0a16790",
+      "esp_raw": {
+        "bacteriana": -104,
+        "mildiu": -120,
+        "oidio": -120,
+        "saludables": 89
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -127,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 4,
+      "request_id": 245,
+      "frame_id": 42590,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 252,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "140562ae",
+      "laptop_input_fnv1a": "140562ae",
+      "firmware_input_fnv1a": "140562ae",
+      "esp_raw": {
+        "bacteriana": -90,
+        "mildiu": -125,
+        "oidio": -119,
+        "saludables": 77
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 5,
+      "request_id": 246,
+      "frame_id": 42653,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 248,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "e0584bb0",
+      "laptop_input_fnv1a": "e0584bb0",
+      "firmware_input_fnv1a": "e0584bb0",
+      "esp_raw": {
+        "bacteriana": -104,
+        "mildiu": -121,
+        "oidio": -116,
+        "saludables": 85
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 6,
+      "request_id": 247,
+      "frame_id": 42718,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 252,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "666f36fb",
+      "laptop_input_fnv1a": "666f36fb",
+      "firmware_input_fnv1a": "666f36fb",
+      "esp_raw": {
+        "bacteriana": -96,
+        "mildiu": -126,
+        "oidio": -125,
+        "saludables": 91
+      },
+      "laptop_raw": {
+        "bacteriana": -127,
+        "mildiu": 126,
+        "oidio": -127,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 7,
+      "request_id": 248,
+      "frame_id": 42784,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 253,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "6c6e02cb",
+      "laptop_input_fnv1a": "6c6e02cb",
+      "firmware_input_fnv1a": "6c6e02cb",
+      "esp_raw": {
+        "bacteriana": -108,
+        "mildiu": -126,
+        "oidio": -125,
+        "saludables": 103
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 8,
+      "request_id": 249,
+      "frame_id": 42847,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 253,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "5e3bdbb2",
+      "laptop_input_fnv1a": "5e3bdbb2",
+      "firmware_input_fnv1a": "5e3bdbb2",
+      "esp_raw": {
+        "bacteriana": -108,
+        "mildiu": -126,
+        "oidio": -125,
+        "saludables": 103
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 9,
+      "request_id": 250,
+      "frame_id": 42918,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 248,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "f4c05a83",
+      "laptop_input_fnv1a": "f4c05a83",
+      "firmware_input_fnv1a": "f4c05a83",
+      "esp_raw": {
+        "bacteriana": -98,
+        "mildiu": -122,
+        "oidio": -117,
+        "saludables": 81
+      },
+      "laptop_raw": {
+        "bacteriana": -127,
+        "mildiu": 126,
+        "oidio": -127,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 10,
+      "request_id": 251,
+      "frame_id": 42984,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 245,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "1af9c973",
+      "laptop_input_fnv1a": "1af9c973",
+      "firmware_input_fnv1a": "1af9c973",
+      "esp_raw": {
+        "bacteriana": -66,
+        "mildiu": -119,
+        "oidio": -116,
+        "saludables": 46
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 126,
+        "oidio": -127,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 11,
+      "request_id": 252,
+      "frame_id": 43047,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 251,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "77ad7488",
+      "laptop_input_fnv1a": "77ad7488",
+      "firmware_input_fnv1a": "77ad7488",
+      "esp_raw": {
+        "bacteriana": -111,
+        "mildiu": -124,
+        "oidio": -122,
+        "saludables": 101
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 12,
+      "request_id": 253,
+      "frame_id": 43109,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 246,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "50790ec6",
+      "laptop_input_fnv1a": "50790ec6",
+      "firmware_input_fnv1a": "50790ec6",
+      "esp_raw": {
+        "bacteriana": -101,
+        "mildiu": -120,
+        "oidio": -117,
+        "saludables": 82
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 126,
+        "oidio": -126,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 13,
+      "request_id": 254,
+      "frame_id": 43178,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 247,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "977ed2b4",
+      "laptop_input_fnv1a": "977ed2b4",
+      "firmware_input_fnv1a": "977ed2b4",
+      "esp_raw": {
+        "bacteriana": -95,
+        "mildiu": -120,
+        "oidio": -115,
+        "saludables": 74
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 14,
+      "request_id": 255,
+      "frame_id": 43242,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 252,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "f6cd6f4c",
+      "laptop_input_fnv1a": "f6cd6f4c",
+      "firmware_input_fnv1a": "f6cd6f4c",
+      "esp_raw": {
+        "bacteriana": -113,
+        "mildiu": -125,
+        "oidio": -124,
+        "saludables": 105
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 15,
+      "request_id": 256,
+      "frame_id": 43309,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 241,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "665d7272",
+      "laptop_input_fnv1a": "665d7272",
+      "firmware_input_fnv1a": "665d7272",
+      "esp_raw": {
+        "bacteriana": -63,
+        "mildiu": -114,
+        "oidio": -112,
+        "saludables": 33
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 16,
+      "request_id": 257,
+      "frame_id": 43371,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 249,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "f54de318",
+      "laptop_input_fnv1a": "f54de318",
+      "firmware_input_fnv1a": "f54de318",
+      "esp_raw": {
+        "bacteriana": -97,
+        "mildiu": -123,
+        "oidio": -122,
+        "saludables": 86
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 126,
+        "oidio": -127,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 17,
+      "request_id": 258,
+      "frame_id": 43436,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 246,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "60d0d8b0",
+      "laptop_input_fnv1a": "60d0d8b0",
+      "firmware_input_fnv1a": "60d0d8b0",
+      "esp_raw": {
+        "bacteriana": -98,
+        "mildiu": -124,
+        "oidio": -117,
+        "saludables": 83
+      },
+      "laptop_raw": {
+        "bacteriana": -126,
+        "mildiu": 122,
+        "oidio": -124,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 18,
+      "request_id": 259,
+      "frame_id": 43507,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 246,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "261a85d1",
+      "laptop_input_fnv1a": "261a85d1",
+      "firmware_input_fnv1a": "261a85d1",
+      "esp_raw": {
+        "bacteriana": -104,
+        "mildiu": -119,
+        "oidio": -124,
+        "saludables": 91
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 19,
+      "request_id": 260,
+      "frame_id": 43571,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 246,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "0fc6ce1c",
+      "laptop_input_fnv1a": "0fc6ce1c",
+      "firmware_input_fnv1a": "0fc6ce1c",
+      "esp_raw": {
+        "bacteriana": -98,
+        "mildiu": -119,
+        "oidio": -117,
+        "saludables": 78
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    },
+    {
+      "test": 20,
+      "request_id": 261,
+      "frame_id": 43633,
+      "esp_class": "saludables",
+      "laptop_class": "mildiu",
+      "same_class": false,
+      "max_raw_difference": 250,
+      "input_exact": true,
+      "input_different_values": 0,
+      "input_max_difference": 0,
+      "esp_input_fnv1a": "2b9277dc",
+      "laptop_input_fnv1a": "2b9277dc",
+      "firmware_input_fnv1a": "2b9277dc",
+      "esp_raw": {
+        "bacteriana": -93,
+        "mildiu": -123,
+        "oidio": -123,
+        "saludables": 83
+      },
+      "laptop_raw": {
+        "bacteriana": -128,
+        "mildiu": 127,
+        "oidio": -128,
+        "saludables": -128
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+\section{Pruebas del software}
+\label{sec:pruebas-del-software}
+
+Las pruebas se diseñaron para demostrar las funciones principales del software y no solo la calidad estadística del modelo. Se verificaron la integridad de los datos, la inferencia embebida, la interacción de las interfaces, la trazabilidad y la estabilidad continua.
+
+\subsection{Prueba de integridad y separación agrupada}
+\label{subsec:prueba-de-integridad-y-separacion-agrupada}
+
+Objetivo: comprobar que el manifiesto pueda abrir todas las imágenes, mantenga etiquetas válidas y evite que vistas de una misma hoja aparezcan en particiones distintas.
+
+Procedimiento: se calcularon hashes, se verificó la apertura de archivos, se eliminaron 333 duplicados exactos de la sección pública y se asignó un split\_group\_id. Después se ejecutó StratifiedGroupKFold con cinco particiones y semilla 42. La aumentación se aplicó únicamente después de la separación.
+
+Resultado: el catálogo final contiene 2937 imágenes utilizables y 2138 grupos. La agrupación conservó juntas las vistas relacionadas. Se identificaron 69 capturas EYE para revisión visual y 36 candidatos a casi duplicado; las advertencias quedaron registradas sin eliminar automáticamente datos potencialmente útiles.
+
+\subsection{Prueba de inferencia embebida en ESP32-S3-EYE}
+\label{subsec:prueba-de-inferencia-embebida-en-esp32-s3-eye}
+
+Objetivo: verificar que el firmware capture una imagen, aplique la ROI, ejecute MobileNetV2 int8 y entregue probabilidades dentro de la memoria disponible.
+
+Procedimiento: se configuró la OV2640 en RGB565 a 240 $\times$ 240, XCLK de 20 MHz y ROI efectiva. Se solicitó inferencia manual y automática, se consultó el estado HTTP y se registraron arena de tensores, tamaño de aplicación y latencia.
+
+Resultado: el modelo embebido de 1,77 MB utilizó una arena cercana a 910 kB. La aplicación ocupó 3,18 MB dentro de una partición de 6,29 MB y mantuvo aproximadamente 3,11 MB libres. La inferencia física se observó entre 1,59 y 1,61 s.
+
+\subsection{Prueba de aplicación de escritorio y trazabilidad}
+\label{subsec:prueba-de-aplicacion-de-escritorio-y-trazabilidad}
+
+Objetivo: demostrar que la aplicación recibe la vista en vivo, controla el ROI, ejecuta análisis y conserva la evidencia asociada al resultado correcto.
+
+Procedimiento: se conectó la aplicación a la red local de la EYE, se solicitó la transmisión MJPEG, se ejecutó una inferencia y se descargó el fotograma identificado por frame\_id. Después se guardaron imagen, ROI, probabilidades, versión de firmware y hash del modelo.
+
+Resultado: la interfaz mostró el diagnóstico, permitió reconexión y conservó la relación entre resultado e imagen. La comparación de paridad utilizó el mismo tensor de entrada; se identificó que la igualdad de entrada y la igualdad bit a bit de salida deben tratarse como verificaciones separadas cuando se emplean kernels optimizados.
+
+\subsection{Prueba del flujo iPhone-ESP32-S3}
+\label{subsec:prueba-del-flujo-iphone-esp32-s3}
+
+Objetivo: verificar que el teléfono funcione como sensor externo y que la inferencia permanezca en la ESP32-S3 N16R8.
+
+Procedimiento: el ESP32 creó un punto de acceso, el iPhone abrió la página local, tomó o seleccionó una fotografía, generó el lienzo RGB y envió la entrada mediante HTTP POST. La respuesta JSON se visualizó en la misma página.
+
+Resultado: el flujo funcionó sin recursos de Internet. La ESP32 recibió la imagen, ejecutó el modelo int8 y devolvió probabilidades. La aplicación móvil permitió repetir la captura o seleccionar otro archivo sin reinstalar software en el teléfono.
+
+\subsection{Prueba de estabilidad continua}
+\label{subsec:prueba-de-estabilidad-continua}
+
+Objetivo: comprobar que la cámara, la red y la inferencia periódica permanezcan operativas durante una sesión prolongada.
+
+Procedimiento: se mantuvo el sistema durante 600 s con inferencias periódicas y transmisión activa. Se registraron reinicios, abortos, errores de cámara y pérdida de conexión.
+
+Resultado: se completaron 101 inferencias sin reinicios, abortos ni errores. La prueba demostró estabilidad funcional en la configuración documentada, aunque no reemplaza ensayos de duración prolongada en condiciones de campo.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen de las pruebas funcionales.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}YY@{}}
+\toprule
+\textbf{Prueba} & \textbf{Criterio de aceptación} & \textbf{Resultado} \\
+\midrule
+Integridad del dataset & Todos los archivos utilizables y grupos sin filtración & Cumplido: 2937 imágenes y 2138 grupos. \\
+Inferencia EYE & Modelo carga, ejecuta y cabe en memoria & Cumplido: \textasciitilde{}910 kB de arena y 1,59-1,61 s. \\
+Interfaz y trazabilidad & Resultado asociado al fotograma correcto & Cumplido mediante frame\_id y metadatos. \\
+Flujo móvil & Captura, envío, inferencia y respuesta sin Internet & Cumplido en SoftAP local. \\
+Estabilidad & Sin reinicios ni errores durante 600 s & Cumplido: 101 inferencias. \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,136 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Resumen}{\es@scroman {i}}{chapter*.1}%
+\contentsline {chapter}{Abstract}{\es@scroman {ii}}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contexto}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Planteamiento del problema}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objetivos}{2}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Objetivo general}{2}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Objetivos específicos}{2}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}Alcance}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Contribuciones}{3}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Organización del informe}{3}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Fundamentos teóricos}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Categorías fitosanitarias}{4}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Mildiu}{4}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Oídio}{4}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Mancha bacteriana}{4}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Hoja saludable y captura sin hoja}{4}{subsection.2.1.4}%
+\contentsline {section}{\numberline {2.2}Representación de una imagen digital}{5}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Espacios RGB, HSV y Lab}{5}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3}Histograma y ecualización}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Transformaciones geométricas}{5}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Filtrado espacial y convolución}{6}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Transformada de Fourier}{6}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Morfología y segmentación}{6}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Redes neuronales convolucionales}{7}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}MobileNetV2}{7}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}EfficientNetV2}{7}{subsection.2.8.2}%
+\contentsline {section}{\numberline {2.9}TinyML y cuantización}{7}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Métricas de clasificación}{8}{section.2.10}%
+\contentsline {chapter}{\numberline {3}Hardware del sistema}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Criterios de selección}{9}{section.3.1}%
+\contentsline {section}{\numberline {3.2}ESP32-S3-EYE}{9}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Sensor OV2640}{10}{subsection.3.2.1}%
+\contentsline {section}{\numberline {3.3}ESP32-S3 N16R8}{10}{section.3.3}%
+\contentsline {section}{\numberline {3.4}iPhone 13}{11}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Computadora}{11}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Ambiente controlado de adquisición}{11}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Arquitectura del sistema}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visión general}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Flujo en ESP32-S3-EYE}{12}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Flujo iPhone--ESP32-S3}{13}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Flujo en computadora}{13}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Comunicaciones}{13}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Trazabilidad}{13}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Seguridad operacional}{14}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Base de datos unificada}{15}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Definición}{15}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Composición}{15}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Sección pública}{16}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Sección propia multicámara}{16}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Manifiesto maestro}{18}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Control de calidad}{18}{section.5.6}%
+\contentsline {section}{\numberline {5.7}División agrupada}{18}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Limitaciones de la base}{19}{section.5.8}%
+\contentsline {chapter}{\numberline {6}Procesamiento digital de imágenes}{20}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Cadena de procesamiento}{20}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Región de interés}{20}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Conversión RGB565}{21}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Redimensionamiento}{21}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Preparación en iPhone}{22}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Cuantización int8}{22}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Aumentación}{22}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Indicadores de calidad}{23}{section.6.8}%
+\contentsline {section}{\numberline {6.9}Decisión y rechazo}{23}{section.6.9}%
+\contentsline {section}{\numberline {6.10}Relación con los contenidos de PDS2}{23}{section.6.10}%
+\contentsline {chapter}{\numberline {7}Modelos de inteligencia artificial}{25}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Diseño por plataforma}{25}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Catálogo}{25}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Modelo anterior de cuatro clases}{25}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Modelo compacto para EYE}{26}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Modelo embebido V1}{26}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Modelo robusto de laptop}{26}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Transferencia de aprendizaje}{26}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Metadatos y compatibilidad}{27}{section.7.8}%
+\contentsline {chapter}{\numberline {8}Metodología de entrenamiento y evaluación}{28}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Preparación}{28}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Validación agrupada}{28}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Balance}{28}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Optimización}{29}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Conversión int8}{29}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Evaluación}{30}{section.8.6}%
+\contentsline {section}{\numberline {8.7}Reproducibilidad}{30}{section.8.7}%
+\contentsline {chapter}{\numberline {9}Implementación}{31}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Entorno de desarrollo}{31}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Firmware ESP32-S3-EYE}{31}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}Modelo incorporado}{31}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}Captura e inferencia}{31}{subsection.9.2.2}%
+\contentsline {subsection}{\numberline {9.2.3}Pantalla e iluminación}{32}{subsection.9.2.3}%
+\contentsline {subsection}{\numberline {9.2.4}Transmisión}{32}{subsection.9.2.4}%
+\contentsline {section}{\numberline {9.3}Aplicación de computadora}{32}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Paridad}{33}{subsection.9.3.1}%
+\contentsline {section}{\numberline {9.4}Registro de capturas}{33}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Firmware ESP32-S3 N16R8}{33}{section.9.5}%
+\contentsline {section}{\numberline {9.6}Versionado y recuperación}{35}{section.9.6}%
+\contentsline {chapter}{\numberline {10}Resultados}{36}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Resultados de clasificación}{36}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Modelo embebido int8}{37}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Modelo robusto}{39}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Efecto de cuantización}{39}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Recursos}{40}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Verificaciones funcionales}{40}{section.10.6}%
+\contentsline {chapter}{\numberline {11}Discusión}{41}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Interpretación general}{41}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Iluminación y color}{41}{section.11.2}%
+\contentsline {section}{\numberline {11.3}ROI}{41}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Tamaño de entrada}{42}{section.11.4}%
+\contentsline {section}{\numberline {11.5}Cuantización}{42}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Generalización y cantidad de muestras}{42}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Paridad numérica}{42}{section.11.7}%
+\contentsline {section}{\numberline {11.8}Vinculación con PDS2}{43}{section.11.8}%
+\contentsline {section}{\numberline {11.9}Limitaciones}{43}{section.11.9}%
+\contentsline {section}{\numberline {11.10}Mejoras prioritarias}{43}{section.11.10}%
+\contentsline {chapter}{\numberline {12}Conclusiones}{44}{chapter.12}%
+\contentsline {chapter}{\numberline {13}Reproducibilidad y organización}{46}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Estructura}{46}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Entorno Python}{46}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Aplicación}{47}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Firmware}{47}{section.13.4}%
+\contentsline {section}{\numberline {13.5}Compilación del informe}{47}{section.13.5}%
+\contentsline {section}{\numberline {13.6}Lista de verificación}{48}{section.13.6}%
+\contentsline {chapter}{\numberline {A}Formulación matemática complementaria}{49}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Matriz de confusión}{49}{appendix.A.1}%
+\contentsline {section}{\numberline {A.2}Macro F1}{49}{appendix.A.2}%
+\contentsline {section}{\numberline {A.3}Calibración}{49}{appendix.A.3}%
+\contentsline {section}{\numberline {A.4}Complejidad de convolución}{50}{appendix.A.4}%
+\contentsline {section}{\numberline {A.5}Interpolación y muestreo}{50}{appendix.A.5}%
+\contentsline {section}{\numberline {A.6}Cuantización afín}{50}{appendix.A.6}%
+\contentsline {chapter}{\numberline {B}Configuración técnica de referencia}{51}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Redes locales}{51}{appendix.B.1}%
+\contentsline {section}{\numberline {B.2}Configuración EYE}{51}{appendix.B.2}%
+\contentsline {section}{\numberline {B.3}Orden de etiquetas}{51}{appendix.B.3}%
+\contentsline {section}{\numberline {B.4}Registro recomendado}{52}{appendix.B.4}%
+\contentsline {section}{\numberline {B.5}Hashes principales}{52}{appendix.B.5}%
+\contentsline {section}{\numberline {B.6}Protocolo mínimo de captura}{52}{appendix.B.6}%
+\contentsline {chapter}{Referencias}{53}{appendix*.32}%

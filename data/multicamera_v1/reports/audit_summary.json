@@ -1,0 +1,61 @@
+{
+  "dataset_version": "multicamera_v1",
+  "generated_at": "2026-07-29T02:17:00",
+  "grain": "one image per manifest row",
+  "sources": {
+    "esp32_s3_eye": {
+      "rows": 282,
+      "included": 282,
+      "class_counts": {
+        "bacteriana": 60,
+        "mildiu": 54,
+        "no_hoja": 52,
+        "oidio": 54,
+        "saludables": 62
+      },
+      "quality_review_count": 69,
+      "roi_sizes": {
+        "160x160": 222,
+        "167x160": 60
+      }
+    },
+    "iphone_13": {
+      "rows": 263,
+      "included": 262,
+      "class_counts_raw": {
+        "bacteriana": 67,
+        "mildiu": 54,
+        "no_hoja": 51,
+        "oidio": 34,
+        "saludables": 57
+      },
+      "class_counts_included": {
+        "bacteriana": 67,
+        "mildiu": 54,
+        "no_hoja": 51,
+        "oidio": 34,
+        "saludables": 56
+      },
+      "unresolved_cross_camera_rows": 10
+    }
+  },
+  "combined": {
+    "rows": 545,
+    "included": 544,
+    "class_counts_included": {
+      "bacteriana": 127,
+      "mildiu": 108,
+      "no_hoja": 103,
+      "oidio": 88,
+      "saludables": 118
+    },
+    "exact_duplicate_groups": 1,
+    "near_duplicate_candidates": 36,
+    "unique_split_groups": 64
+  },
+  "known_metadata_corrections": {
+    "UVA_P007-H034": "UVA_P008-H034",
+    "UVA_P003-H013": "UVA_P004-H013",
+    "UVA_P008-NH017}": "UVA_P008-NH017"
+  }
+}

@@ -1,0 +1,97 @@
+\chapter{Metodología de entrenamiento y evaluación}
+\label{ch:entrenamiento}
+
+\section{Preparación}
+
+El entrenamiento parte del manifiesto maestro, no de una enumeración libre de carpetas. Cada registro se verifica, se asigna a un grupo y se transforma a la etiqueta normalizada. La secuencia es:
+
+\begin{enumerate}
+  \item cargar y validar el manifiesto;
+  \item excluir registros no aprobados;
+  \item construir cinco particiones estratificadas por grupo;
+  \item ajustar el muestreo por clase y dominio;
+  \item crear aumentación solo para entrenamiento;
+  \item entrenar cabeza y luego capas superiores;
+  \item seleccionar el mejor punto por validación;
+  \item convertir y calibrar int8 cuando corresponda;
+  \item evaluar globalmente y por dominio.
+\end{enumerate}
+
+\section{Validación agrupada}
+
+Sea \(\mathcal{G}=\{g_1,\ldots,g_m\}\) el conjunto de grupos de origen. La condición es:
+\begin{equation}
+\mathcal{G}_{\mathrm{train}}^{(k)}
+\cap \mathcal{G}_{\mathrm{val}}^{(k)}=\varnothing
+\qquad\forall k.
+\end{equation}
+Se utilizan cinco particiones. Cada grupo actúa una vez como validación. Se agregan las predicciones para calcular la matriz de confusión y macro F1 global. La separación por dominio permite determinar si el modelo funciona por igual en imágenes públicas, EYE e iPhone.
+
+\section{Balance}
+
+La sección pública está desbalanceada. Un lote puramente aleatorio presentaría muchas más muestras de mildiu y saludables que bacterianas. Para contrarrestarlo se utilizan pesos o muestreo equilibrado. Además, los dominios propios reciben representación suficiente para que la base pública no domine la función de pérdida.
+
+El balance no crea información. Repetir una hoja bacteriana aumenta su contribución durante la optimización, pero no sustituye fotografías de nuevas plantas. Esta diferencia se considera en la interpretación.
+
+\section{Optimización}
+
+Se usa entropía cruzada y optimización por gradiente. El entrenamiento tiene dos fases:
+\begin{description}
+  \item[Fase 1:] \emph{backbone} congelado; se aprende la cabeza clasificadora.
+  \item[Fase 2:] ajuste fino de capas superiores con tasa de aprendizaje reducida; las capas BatchNormalization se conservan en modo estable para evitar estimaciones poco confiables con lotes pequeños.
+\end{description}
+
+Se aplican parada temprana y reducción de tasa de aprendizaje. Las semillas y parámetros quedan registrados. La curva de pérdida permite identificar sobreajuste cuando la pérdida de entrenamiento disminuye mientras la de validación aumenta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{training_curves_laptop.pdf}
+\caption{Curvas de entrenamiento registradas para el modelo robusto de computadora.}
+\label{fig:training-curves}
+\end{figure}
+
+\section{Conversión int8}
+
+Después de entrenar el modelo float32 embebido, el conversor recorre imágenes representativas. Se estiman rangos de activación y se calculan escalas y puntos cero. La conversión exige operadores enteros para evitar que partes de la red vuelvan a float32.
+
+\begin{lstlisting}[style=vidcode,language=Python,caption={Esquema de calibración int8.}]
+def representative_dataset():
+    for image in calibration_images:
+        x = preprocess_for_target(image)
+        yield [x.astype("float32")]
+
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_dataset
+converter.target_spec.supported_ops = [
+    tf.lite.OpsSet.TFLITE_BUILTINS_INT8
+]
+converter.inference_input_type = tf.int8
+converter.inference_output_type = tf.int8
+\end{lstlisting}
+
+Se evalúa la versión int8 nuevamente; no se asume que conserva todas las métricas. El modelo embebido mostró una reducción respecto de float32, pero mantuvo una relación adecuada entre tamaño, latencia y macro F1.
+
+\section{Evaluación}
+
+Se reportan:
+\begin{itemize}
+  \item exactitud global;
+  \item precisión, recall y F1 por clase;
+  \item macro F1;
+  \item matriz de confusión;
+  \item resultados por dominio;
+  \item ECE en la versión robusta;
+  \item tamaño, arena y tiempo de inferencia.
+\end{itemize}
+
+Para el modelo robusto se presenta una partición agrupada de \num{586} imágenes y \num{427} grupos. Para los modelos MobileNetV2 nuevos se presentan predicciones agregadas de cinco particiones. Las dos evaluaciones son verificables, pero no deben compararse como si utilizaran exactamente el mismo protocolo agregado.
+
+\section{Reproducibilidad}
+
+Cada ejecución conserva configuración, manifiesto, historia, matriz de confusión, métricas y hash. No se publica un modelo únicamente por su nombre: se publica junto con su evidencia. El valor de una métrica depende de:
+\[
+\text{modelo}+\text{pesos}+\text{preprocesamiento}+
+\text{datos}+\text{partición}+\text{criterio}.
+\]
+Cambiar uno de esos elementos produce una evaluación distinta.
+
